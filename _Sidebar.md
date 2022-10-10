@@ -1,0 +1,6 @@
+* [Home](https://github.com/serlo/documentation/wiki)
+* [Serlo Infrastructure](https://github.com/serlo/documentation/wiki/Serlo-Infrastructure)
+* [Serlo Infrastructure for Non programmers](https://github.com/serlo/documentation/wiki/Serlo-Infrastructure-for-Non-programmers)
+* [How to: Data Dump](https://github.com/serlo/documentation/wiki/How-To:-Data-Dump)
+* [Resources for new programmers](https://github.com/serlo/documentation/wiki/Resources-for-new-Programmers)
+* [Setup of the toolchain](https://github.com/serlo/documentation/wiki/Setup-toolchain)
