@@ -44,5 +44,8 @@ Clone the repository you want to work in. Follow the instructions in the `README
 ## Setup of editor
 
 * VSCode for TypeScript: https://github.com/serlo/frontend/wiki/VS-Code
+* WebStorm for TypeScript: https://www.jetbrains.com/webstorm/
+
+In WebStorm you can install a plugin for GraphQL.
 
 TODO: Write instructions for setting up VScode / intelij / nvim
