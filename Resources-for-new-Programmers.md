@@ -21,6 +21,8 @@ The official Atlassian documentation is very helpful. [This section](https://www
 
 # Serlo Ecosystem
 We are in the process of creating a wiki on github for all active repositories in the Serlo ecosystem. Relevant information, tutorials and more will be included.
+## Design
+The most recent [Design Guide](https://de.serlo.org/___design) can be found here.
 
 # General Resources
 ## Youtube Channels
