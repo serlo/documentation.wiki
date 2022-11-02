@@ -3,7 +3,7 @@ Formerly, all requests would go through a monolith written in php (serlo.org). T
 
 <img width="554" alt="Bildschirmfoto 2021-03-03 um 15 06 08" src="https://user-images.githubusercontent.com/69151407/109817284-0cce7c80-7c32-11eb-8df3-e6961c34b74f.png">
 
-# Current (Planned) Infrastructure
+# Current Infrastructure
 Since then, we have switched to a microservice architecture that looks like this:
 
 <img width="801" alt="Bildschirmfoto 2021-03-03 um 15 05 51" src="https://user-images.githubusercontent.com/69151407/109817440-3b4c5780-7c32-11eb-94c5-60ed11684488.png">
