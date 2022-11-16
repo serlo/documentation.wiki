@@ -8,6 +8,10 @@ This page includes various resources that were recommended from our community to
 # Typescript
 The first point of contact for Typescript is the [Typescript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html). Typescript can be challenging to learn, so don't be discouraged if some of the concepts are difficult to grasp. The handbook is also worth re-visiting after some hands-on programming experience. 
 [This video](https://www.youtube.com/watch?v=NjN00cM18Z4&t=2414s) is helpful if you already have some experience with JavaScript.
+To play around with TypeScript use the [TypeScript Playground](https://www.typescriptlang.org/play).
+
+## React
+To get a good introduction to React have a look at the [documentation](https://beta.reactjs.org/learn).
 
 # Rust
  * [The official Rust landing page](https://www.rust-lang.org/learn) is a great place to get started. It contains a guide ('the book'), a course and examples.
