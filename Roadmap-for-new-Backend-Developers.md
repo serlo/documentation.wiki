@@ -11,5 +11,5 @@ If you are new at serlo and want to contribute in the backend, we recommend you 
 2.3. When ready with DB layer go to the API, now you should have a basic understanding of GraphQL.  
 2.4. Read our wiki regarding API
 
-3. Other services are also important part of the backend stack, particularly Ory Kratos.
-3.1. Clone serlo/local-dev-env and see other services we are going to work with. Read their docs.
+3. Other services are also important part of the backend stack, particularly Ory Kratos.  
+3.1. Clone [serlo/local-dev-env](https://github.com/serlo/local-dev-env) and see other services we are going to work on. Read their docs.
