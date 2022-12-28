@@ -1,0 +1,1 @@
+If you are new at serlo and want to contribute in the backend, we recommend you to start with the following steps
