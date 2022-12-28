@@ -3,3 +3,5 @@
 * [Serlo Infrastructure for Non programmers](https://github.com/serlo/documentation/wiki/Serlo-Infrastructure-for-Non-programmers)
 * [Resources for new programmers](https://github.com/serlo/documentation/wiki/Resources-for-new-Programmers)
 * [Setup of the toolchain](https://github.com/serlo/documentation/wiki/Setup-toolchain)
+* [Database Explained](https://github.com/serlo/documentation/wiki/Database-Explained)
+* [Database Layer](https://github.com/serlo/documentation/wiki/Database-Layer)
