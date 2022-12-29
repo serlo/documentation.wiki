@@ -1,10 +1,21 @@
+## Necessary tools
+You will need the following tools:
+
+* `nodejs` 
+* `yarn`
+* `rust` (when you work on the repo [database-layer](https://github.com/serlo/database-layer))  
+
+Take the following versions:
+
+* `nodejs`: Use the most recent version of the version which is mentioned in `package.json` in the keyword `engines` (see https://github.com/serlo/cloudflare-worker/blob/1bcbd91ec943daeecb042937b633c437ed7538c8/package.json#L92-L94 for an example which mentioned `16.x`)
+* `yarn`: Use the most recent version
+* `rust`: Use `stable`
+
+See how to install each one of these for your OS.
+
 ## Installing asdf
 
-We recommend using [asdf-vm](https://asdf-vm.com/) for installing the tools you need (like NodeJS or Rust). Follow the instructions to install `asdf` on their site ["Getting started"](https://asdf-vm.com/guide/getting-started.html#getting-started). You will need the following tools:
-
-* `nodejs`
-* `yarn`
-* `rust` (when you work on the repo [database-layer](https://github.com/serlo/database-layer))
+You could use [asdf-vm](https://asdf-vm.com/) for installing the tools you need (like NodeJS or Rust). Follow the instructions to install `asdf` on their site ["Getting started"](https://asdf-vm.com/guide/getting-started.html#getting-started). 
 
 In order to install a tool you need to run the following commands:
 
@@ -18,13 +29,6 @@ asdf list all <tool-name>
 # Install the tool in the version you need
 asdf install <tool-name> <version>
 ```
-
-Take the following versions:
-
-* `nodejs`: Use the most recent version of the version which is mentioned in `package.json` in the keyword `engines` (see https://github.com/serlo/cloudflare-worker/blob/1bcbd91ec943daeecb042937b633c437ed7538c8/package.json#L92-L94 for an example which mentioned `16.x`)
-* `yarn`: Use the most recent version
-* `rust`: Use `stable`
-* `terraform`: Use the most recent version
 
 Make yourself familiar on how you can [set a version with asdf](https://asdf-vm.com/guide/getting-started.html#_6-set-a-version). When you use the `asdf local` variant make sure, that you have `.tool-versions` in your global `.gitignore` file.
 
