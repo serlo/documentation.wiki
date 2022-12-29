@@ -47,9 +47,16 @@ Clone the repository you want to work in. Follow the instructions in the `README
 
 ## Setup of editor
 
-* VSCode for TypeScript: https://github.com/serlo/frontend/wiki/VS-Code
-* WebStorm for TypeScript: https://www.jetbrains.com/webstorm/
+### VSCode 
+- TypeScript: https://github.com/serlo/frontend/wiki/VS-Code
+- [Rust plugin](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+- [Git plugin](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
 
-In WebStorm you can install a plugin for GraphQL.
 
-TODO: Write instructions for setting up VScode / intelij / nvim
+### Intellij 
+- [Typescript](https://www.jetbrains.com/help/idea/typescript-support.html)  
+- [GraphQL plugin](https://plugins.jetbrains.com/plugin/8097-graphql)  
+- [Rust plugin](https://www.jetbrains.com/rust/)  
+- [Git plugin](https://plugins.jetbrains.com/plugin/7499-gittoolbox)   
+
+_Note: WebStorm = Intellij + JavaScript plugins out of the box_
