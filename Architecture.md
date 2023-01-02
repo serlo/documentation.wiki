@@ -107,7 +107,7 @@ As you have seen in the above example the function `currentRevision()` uses a sp
 
 ![](https://user-images.githubusercontent.com/1327215/110949885-6fff9380-8343-11eb-892d-f322478ba130.png)
 
-For each of the used services we have a data source. They all live inside the directory [`~/model`](https://github.com/serlo/api.serlo.org/tree/master/packages/server/src/model). There is for example `~/model/serlo` for requests to our database layer and `~/model/google-spreadsheet-api` for accessing the Google Spreadsheet API. For more details about data sources see also [this article](https://github.com/serlo/documentation/wiki/Data-sources)
+For each of the used services we have a data source. They all live inside the directory [`~/model`](https://github.com/serlo/api.serlo.org/blob/main/packages/server/src/model). There is for example `~/model/serlo` for requests to our database layer and `~/model/google-spreadsheet-api` for accessing the Google Spreadsheet API. For more details about data sources see also [this article](https://github.com/serlo/documentation/wiki/Data-sources)
 
 # Conclusion
 

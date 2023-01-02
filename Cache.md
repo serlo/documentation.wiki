@@ -25,13 +25,13 @@ createThread = createMutation({
 })
 ```
 
-See https://github.com/serlo/api.serlo.org/blob/master/packages/server/src/model/serlo.ts for some examples.
+See https://github.com/serlo/api.serlo.org/blob/main/packages/server/src/model/serlo.ts for some examples.
 
 ## Listeners at legacy serlo.org
 
 We are still in the process of migrating from the legacy monolithic serlo.org system to our new infrastructure. Thus there are some mutating requests which are directly handled by the legacy system and which are not passed through the API. In this case the API cannot update its cache directly and needs to be informed otherwise that there has been a change.
 
-For this case the api exposes mutation endpoints for updating the cache, see [`~/schema/cache/types.graphql`](https://github.com/serlo/api.serlo.org/blob/master/packages/server/src/schema/cache/types.graphql):
+For this case the api exposes mutation endpoints for updating the cache, see [`~/schema/cache/types.graphql`](https://github.com/serlo/api.serlo.org/blob/main/packages/server/src/schema/cache/types.graphql):
 
 ```graphql
 type Mutation {

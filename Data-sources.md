@@ -51,8 +51,8 @@ resolverFunction(parent, args, { dataSources }) {
 
 Have a look in the source code of each data source to see which functions they have defined. Currently we have the following data sources:
 
-* [`serlo`](https://github.com/serlo/api.serlo.org/blob/master/packages/server/src/model/serlo.ts): gives access the database layer and thus to the Serlo database
-* [`googleSpreadsheetApi`](https://github.com/serlo/api.serlo.org/blob/master/packages/server/src/model/google-spreadsheet-api.ts): gives access to the Google Spreadsheet API and thus to certain Google spreadsheets
+* [`serlo`](https://github.com/serlo/api.serlo.org/blob/main/packages/server/src/model/serlo.ts): gives access the database layer and thus to the Serlo database
+* [`googleSpreadsheetApi`](https://github.com/serlo/api.serlo.org/blob/main/packages/server/src/model/google-spreadsheet-api.ts): gives access to the Google Spreadsheet API and thus to certain Google spreadsheets
 
 # Payload types
 
@@ -108,15 +108,15 @@ Service endpoints can be divided into two different types:
 
 To create such endpoints we have the following helper functions (see the documentation in the source code to see how to use those functions):
 
-* [`createQuery()`](https://github.com/serlo/api.serlo.org/blob/model-improve/packages/server/src/internals/data-source-helper/query.ts)
-* [`createRequest()`](https://github.com/serlo/api.serlo.org/blob/model-improve/packages/server/src/internals/data-source-helper/request.ts)
-* [`createMutation()`](https://github.com/serlo/api.serlo.org/blob/model-improve/packages/server/src/internals/data-source-helper/mutation.ts)
+* [`createQuery()`](https://github.com/serlo/api.serlo.org/blob/main/packages/server/src/internals/data-source-helper/query.ts)
+* [`createRequest()`](https://github.com/serlo/api.serlo.org/blob/main/packages/server/src/internals/data-source-helper/request.ts)
+* [`createMutation()`](https://github.com/serlo/api.serlo.org/blob/main/packages/server/src/internals/data-source-helper/mutation.ts)
 
 We also have a detailed example how you can add data source endpoints:
 
-* [How to add a mutation](https://github.com/serlo/api.serlo.org/blob/master/__tests__/examples/data-sources/how-to-create-a-mutation.ts)
+* [How to add a mutation](https://github.com/serlo/api.serlo.org/blob/main/__tests__/examples/data-sources/how-to-create-a-mutation.ts)
 
 # How to add new data sources
 
-You can just copy & paste the implementation of other data sources. Note that you need to register the new data source at https://github.com/serlo/api.serlo.org/blob/master/src/model/index.ts in the dictionary `modelFactories`.
+You can just copy & paste the implementation of other data sources. Note that you need to register the new data source at https://github.com/serlo/api.serlo.org/blob/main/src/model/index.ts in the dictionary `modelFactories`.
 
