@@ -3,6 +3,17 @@
 * [Serlo Infrastructure for Non programmers](https://github.com/serlo/documentation/wiki/Serlo-Infrastructure-for-Non-programmers)
 * [Resources for new programmers](https://github.com/serlo/documentation/wiki/Resources-for-new-Programmers)
 * [Setup of the toolchain](https://github.com/serlo/documentation/wiki/Setup-toolchain)
-* [Roadmap for new Backend Developers](https://github.com/serlo/documentation/wiki/Roadmap-for-new-Backend-Developers)
+# Backend
+* [RoadMap for new Backend Developers](https://github.com/serlo/documentation/wiki/RoadMap-for-new-Backend-Developers)
+## Database Layer
 * [Database Explained](https://github.com/serlo/documentation/wiki/Database-Explained)
 * [Database Layer](https://github.com/serlo/documentation/wiki/Database-Layer)
+## API
+* [Introduction to api.serlo.org](https://github.com/serlo/documentation/wiki/Introduction-to-api.serlo.org)
+* [Overview of architecture](https://github.com/serlo/documentation/wiki/Architecture)
+* [How a GraphQL request is resolved](https://github.com/serlo/documentation/wiki/How-a-GraphQL-request-is-resolved)
+* [Working with the cache](https://github.com/serlo/documentation/wiki/Cache)
+* [Data sources](https://github.com/serlo/documentation/wiki/Data-sources)
+* [Resolvers](https://github.com/serlo/documentation/wiki/Resolvers)
+* [Testing](https://github.com/serlo/documentation/wiki/Testing)
+* [Overview of type system](https://github.com/serlo/documentation/wiki/Overview-of-type-system)
