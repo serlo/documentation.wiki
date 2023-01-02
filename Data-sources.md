@@ -1,8 +1,8 @@
 # Requirements
 
-* You should already have a basic understanding of the [architecture of the API](https://github.com/serlo/api.serlo.org/wiki/Architecture).
+* You should already have a basic understanding of the [architecture of the API](https://github.com/serlo/documentation/wiki/Architecture).
 * You need to understand the package [io-ts](https://github.com/gcanti/io-ts/blob/master/index.md). We refer to those objects as *decoders*.
-* You need to understand our [cache system](https://github.com/serlo/api.serlo.org/wiki/Cache).
+* You need to understand our [cache system](https://github.com/serlo/documentation/wiki/Cache).
 * When you want to add new endpoints you need to know how to work with [node-fetch](https://github.com/node-fetch/node-fetch) in order to make HTTP requests. See also the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) for an introduction.
 
 # What is a data source?

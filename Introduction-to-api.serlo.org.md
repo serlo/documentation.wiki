@@ -20,11 +20,11 @@ Before you start reading this document you should already have a basic understan
     * [Unions and Interfaces](https://www.apollographql.com/docs/apollo-server/schema/unions-interfaces/)
     * [Resolvers](https://www.apollographql.com/docs/apollo-server/data/resolvers/)
 
-*Note:* Apollo Server document another way to implement [data sources](https://www.apollographql.com/docs/apollo-server/data/data-sources/) as we do. We have decided to use our own implementation in order to have a better control over the cache handling.
+*Note:* Apollo Server documents another way to implement [data sources](https://www.apollographql.com/docs/apollo-server/data/data-sources/) as we do. We have decided to use our own implementation in order to have a better control over the cache handling.
 
-# Repetition: The API in Serlo's software architecture
+# The API in Serlo's software architecture in a nut shell
 
-In order to understand this repository we need to repeat the role of api.serlo.org in the software architecture of Serlo. The job of api.serlo.org is to provide a unified API to Serlo which clients like our frontend (frontend.serlo.org) or bots can use to access or modify our (learning) content. Thereby clients access the API via [GraphQL](https://de.wikipedia.org/wiki/GraphQL).
+The job of api.serlo.org is to provide a unified API to Serlo which clients like our frontend (frontend.serlo.org) or bots can use to access or modify our (learning) content. Thereby clients access the API via [GraphQL](https://de.wikipedia.org/wiki/GraphQL).
 
 api.serlo.org uses different other APIs of services. Such services are for example the database layer (which gives an API to our database) or the Google Spreadsheet API (we store the IDs of donors in a special spreadsheet). So api.serlo.org unifies the APIs of all used services into a single one. Therefore clients of Serlo only need to deal with api.serlo.org:
 
@@ -116,4 +116,4 @@ This results in a response with the current title and content:
 You can test the request by yourself at https://api.serlo.org/___graphql
 
 
-The next article in this series is [this one](https://github.com/serlo/api.serlo.org/wiki/Architecture) about the architecture of the type system.
+The next article in this series is [this one](https://github.com/serlo/documentation/wiki/Architecture) about the architecture of the type system.
