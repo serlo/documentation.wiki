@@ -62,6 +62,7 @@ sequenceDiagram
     Note over Edusharing: Checks: <br/>Does state match what was sent? <br/>Is id_token signature valid? <br/>Does nonce value in id_token match what was sent? <br/>Is iss allowed? 
     Edusharing->>Editor: GET /platform/keys
     Editor->>Edusharing: Public keys to check it_token signature
+    Note over Edusharing: Edusharing might present the user with possible resources to embed. Blocks until user made a selection. 
     Edusharing->>Browser: "LTI Deep Linking Response" auto form<br/>+jwt, +state
     Browser->>Editor: Form is automatically submitted<br/>POST /platform/done<br/>+cookie:deeplinkFlowId
     Note over Editor: Checks: <br/>jwt param is present and valid? <br/>deeplinkFlowId can be found in database session info? <br/>State is valid? <br/>Then: <br/>Delete deeplinkFlowId session in database
@@ -156,7 +157,7 @@ Example content:
   "exp": 1673960865
 }
 ```
-- **jwt**: JWT coming from edusharing that contains the deep linking response.
+- **jwt**: JWT coming from edusharing that contains the deep linking response after the user selected a resource to embed. Array content_items lists all resources on Edusharing that should be embedded. In the example, the nodeID 960c48d0-5e01-45ca-aaf6-d648269f0db2 should be embedded. 
 
 Content example: 
 ```json
