@@ -1,16 +1,14 @@
 **This page is still a work in progress and content may change soon!**
 
-This wiki page provides documentation for the integration of the Serlo Editor on the Edusharing platform. [Project repository](https://github.com/serlo/ece-as-a-service)
-
-Edusharing is a learning platform in Rheinland-Pfalz. Edusharing offers a folder & file structure to organize learning content. 
+This wiki page provides documentation for the integration of the Serlo Editor in the edu-sharing platform (Repository: https://github.com/serlo/ece-as-a-service). [Edu-sharing](https://edu-sharing.com/) is a learning platform which is for example deployed in the LMS of Rheinland-Pfalz. Edu-sharing offers a folder & file structure to organize and to index & search learning content. 
 
 # Usage perspective of the Serlo Editor integration
 
-The following user stories describe how the editor will be integrated into Edusharing: A user on the platform Edusharing can create a new file or modify an existing one and select the Serlo Editor for editing. This will launch the Serlo Editor in a new browser tab and display the content of the selected resource. There, the user can modify the content using features provided by the editor such as rich text editing. Within the editor, the user can also embed other resources from Edusharing, like for example an image. Finally the content can be saved and is stored on the Edusharing platform. 
+The following user stories describe how the editor will be integrated into edu-sharing: A user on the platform can create a new file or modify an existing one and select the Serlo Editor for editing. This will launch the Serlo Editor in a new browser tab and display the content of the selected resource. There, the user can modify the content using features provided by the editor such as rich text editing. Within the editor, the user can also embed other resources from edu-sharing, like for example an image or H5p files. Finally the content can be saved and is stored on the edu-sharing platform. 
 
 # Technical perspective of the Serlo Editor integration
 
-When a user on Edusharing opens a file using the editor, Edusharing will launch the Serlo Editor as an LTI tool. Edusharing acts as a LTI platform in this case. 
+When a user on edu-sharing opens a file using the editor, edu-sharing will launch the Serlo Editor as an LTI tool. edu-sharing acts as a LTI platform in this case. 
 
 LTI is a standard that allows a learning platform and a learning tool to exchange data. See this short [introduction to LTI](https://www.youtube.com/playlist?list=PLb5mG7w3UZkPKHODmz5YCkIqnWQEsjMkd). 
 
