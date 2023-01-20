@@ -1,5 +1,3 @@
-**This page is still a work in progress and content may change soon!**
-
 This wiki page provides documentation for the integration of the Serlo Editor in the edu-sharing platform (Repository: https://github.com/serlo/ece-as-a-service). [Edu-sharing](https://edu-sharing.com/) is a learning platform which is for example deployed in the LMS of Rheinland-Pfalz. Edu-sharing offers a folder & file structure to organize and to index & search learning content. 
 
 # Usage perspective of the Serlo Editor integration
