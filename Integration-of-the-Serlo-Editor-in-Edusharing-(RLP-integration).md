@@ -41,36 +41,36 @@ The implementation follows closely the LTI specification, see: https://www.imsgl
 ```mermaid
 %%{init: { "sequence": { "wrap": true, "width":500 } } }%%
 sequenceDiagram
-    participant edusharing as edu-sharing Server
+    participant Edusharing as Edusharing Server
     participant Browser as Serlo Editor in Browser
     participant Editor as Serlo Editor Server
 
-    Note over Browser: Trigger: User clicks button "embed content from edu-sharing" within a newly created Serlo Editor plugin. Then, an iframe is created and the following exchange happens within.
-    Browser->>Editor: GET /lti/start-edu-sharing-deeplink-flow<br/>+ltik +{cookies set by lti.js earlier}
+    Note over Browser: Trigger: User clicks button "embed content from edusharing" within a newly created Serlo Editor plugin. Then, an iframe is created and the following exchange happens within.
+    Browser->>Editor: GET /lti/start-edusharing-deeplink-flow<br/>+ltik +{cookies set by lti.js earlier}
     Note over Editor: Checks: <br/>Are ltik & cookies valid? (within lti.js) <br/>Is dataToken set? <br/>Then: <br/>Creates session id (deeplinkFlowId) in database. 
     Editor->>Browser: "Login Request" auto form<br/>+iss, +target_link_uri, +login_hint=editor,<br/> +client_id=editor, +lti_deployment_id=2, +lti_message_hint
     Note over Browser: Sets cookie: deeplinkFlowId
-    Browser->>edusharing: Form is automatically submitted<br/>GET {edu-sharing}/rest/lti/v13/oidc/login_initiations
-    Note over edusharing: Checks: <br/>Is iss & client_id allowed to launch edu-sharing as tool? <br/>Is target_link_uri the correct lti launch uri of this tool?
-    edusharing->>Browser: "Authentication Request" auto form<br/>+nonce, +state, +lti_message_hint,<br/>+redirect_uri={edu-sharing}/rest/lti/v13/lti13, +client_id=editor<br/>
+    Browser->>Edusharing: Form is automatically submitted<br/>GET {edusharing}/rest/lti/v13/oidc/login_initiations
+    Note over Edusharing: Checks: <br/>Is iss & client_id allowed to launch Edusharing as tool? <br/>Is target_link_uri the correct lti launch uri of this tool?
+    Edusharing->>Browser: "Authentication Request" auto form<br/>+nonce, +state, +lti_message_hint,<br/>+redirect_uri={edusharing}/rest/lti/v13/lti13, +client_id=editor<br/>
     Browser->>Editor: Form is automatically submitted<br/>GET /platform/login<br/>+cookie:deeplinkFlowId
     Note over Editor: Checks: <br/>Does login_hint match what was sent? (TODO)<br/>Is this client_id and redirect_uri allowed to launch as a tool on this platform? <br/>Is the deepllinkFlowId cookie matching an entry in the database? <br/>Then: <br/>Creates id_token <br/>Updates database entry for this deeplinkFlowId with nonce and state values. 
     Editor->>Browser: "Authentication Response containing LTI Deep Linking Request" auto form<br/>+id_token, +state
-    Browser->>edusharing: Form is automatically submitted<br/>POST {edu-sharing}/rest/lti/v13/lti13
-    Note over edusharing: Checks: <br/>Does state match what was sent? <br/>Is id_token signature valid? <br/>Does nonce value in id_token match what was sent? <br/>Is iss allowed? 
-    edu-haring->>Editor: GET /platform/keys
-    Editor->>edusharing: Public keys to check it_token signature
-    Note over edusharing: edu-sharing might present the user with possible resources to embed. Blocks until user made a selection. 
-    edusharing->>Browser: "LTI Deep Linking Response" auto form<br/>+jwt, +state
+    Browser->>Edusharing: Form is automatically submitted<br/>POST {edusharing}/rest/lti/v13/lti13
+    Note over Edusharing: Checks: <br/>Does state match what was sent? <br/>Is id_token signature valid? <br/>Does nonce value in id_token match what was sent? <br/>Is iss allowed? 
+    Edusharing->>Editor: GET /platform/keys
+    Editor->>Edusharing: Public keys to check it_token signature
+    Note over Edusharing: Edusharing might present the user with possible resources to embed. Blocks until user made a selection. 
+    Edusharing->>Browser: "LTI Deep Linking Response" auto form<br/>+jwt, +state
     Browser->>Editor: Form is automatically submitted<br/>POST /platform/done<br/>+cookie:deeplinkFlowId
     Note over Editor: Checks: <br/>jwt param is present and valid? <br/>deeplinkFlowId can be found in database session info? <br/>State is valid? <br/>Then: <br/>Delete deeplinkFlowId session in database
-    Editor->>edusharing: GET /edu-sharing/rest/lti/v13/jwks
-    edusharing->>Editor: Public keys to check jwt
+    Editor->>Edusharing: GET /edu-sharing/rest/lti/v13/jwks
+    Edusharing->>Editor: Public keys to check jwt
     Editor->>Browser: HTML containing script that sends repositoryId and nodeId to the parent of the iframe. 
-    Note over Browser: Iframe is closed. Editor plugin frame for edu-sharing resource continues now. 
+    Note over Browser: Iframe is closed. Editor plugin frame for edusharing resource continues now. 
     Browser->>Editor: GET /lti/get-embed-html<br/>+nodeId, +repositoryId<br/>+Authorization: Bearer {ltik}, +cookie:deeplinkFlowId
-    Editor->>edusharing: GET /edu-sharing/rest/lti/v13/details/serlo-edu-sharing/{nodeId}<br/>+displayMode=inline, +jwt
-    edusharing->>Editor: HTML snippet
+    Editor->>Edusharing: GET /edu-sharing/rest/lti/v13/details/serlo-edusharing/{nodeId}<br/>+displayMode=inline, +jwt
+    Edusharing->>Editor: HTML snippet
     Editor->>Browser: HTML snippet
     Note over Browser: HTML snipped is displayed within the editor plugin frame. 
 ```
