@@ -16,7 +16,7 @@ When embedding content coming from the edu-sharing Platform inside the editor, t
 
 ## LTI launch messages
 
-LTI specifies a series of messages that need to be exchanged in order to perform a LTI launch. These are not exchanged directly between the platform and tool server. Instead, the browser acts as middleman in the communication. That means, a series of messages will be sent back and forth within a browser tab or iframe using redirects or auto post forms. When this finished, the browser tab or iframe will contain the requested resource from the tool. 
+LTI specifies a series of messages that need to be exchanged in order to perform a LTI launch. These are not exchanged directly between the platform and tool server. Instead, the browser acts as middleman in the communication. That means, a series of messages will be sent back and forth within a browser tab or iframe using redirects or auto post forms. When this is finished, the browser tab or iframe will contain the requested resource from the tool. 
 
 ## LTI and JWT
 
@@ -24,11 +24,11 @@ Most messages in LTI are going through the browser. In order to verify the authe
 
 ## lti.js
 
-Lti.js handles the entire launch process of opening the Serlo Editor as a LTI tool. 
+[Lti.js](https://cvmcosta.me/ltijs/#/provider) handles the entire launch process of opening the Serlo Editor as a LTI tool. 
 
 When the editor is successfully launched, lti.js will create a signed session cookie in the database and create a JWT called ltik. Both contain information about the platform and user id during the launch. 
 
-Each following request going to endpoints '/lti' or '/lti/...' needs to supply the session cookie and the ltik for authentication. If authentication fails, the request will not be forwarded to the next handler. See: https://cvmcosta.me/ltijs/#/provider?id=request-authentication
+Each following request going to endpoints '/lti' or '/lti/...' needs to supply the session cookie and the ltik for authentication. If authentication fails, the request will not be forwarded to the request handler. See: https://cvmcosta.me/ltijs/#/provider?id=request-authentication
 
 ## Sequence diagram of Deep Linking LTI flow (Platform: Editor, Tool: edu-sharing)
 
@@ -41,7 +41,7 @@ The implementation follows closely the LTI specification, see: https://www.imsgl
 ```mermaid
 %%{init: { "sequence": { "wrap": true, "width":500 } } }%%
 sequenceDiagram
-    participant edu-sharing as edu-sharing Server
+    participant edusharing as edu-sharing Server
     participant Browser as Serlo Editor in Browser
     participant Editor as Serlo Editor Server
 
@@ -50,27 +50,27 @@ sequenceDiagram
     Note over Editor: Checks: <br/>Are ltik & cookies valid? (within lti.js) <br/>Is dataToken set? <br/>Then: <br/>Creates session id (deeplinkFlowId) in database. 
     Editor->>Browser: "Login Request" auto form<br/>+iss, +target_link_uri, +login_hint=editor,<br/> +client_id=editor, +lti_deployment_id=2, +lti_message_hint
     Note over Browser: Sets cookie: deeplinkFlowId
-    Browser->>edu-sharing: Form is automatically submitted<br/>GET {edu-sharing}/rest/lti/v13/oidc/login_initiations
-    Note over edu-sharing: Checks: <br/>Is iss & client_id allowed to launch edu-sharing as tool? <br/>Is target_link_uri the correct lti launch uri of this tool?
-    edu-sharing->>Browser: "Authentication Request" auto form<br/>+nonce, +state, +lti_message_hint,<br/>+redirect_uri={edu-sharing}/rest/lti/v13/lti13, +client_id=editor<br/>
+    Browser->>edusharing: Form is automatically submitted<br/>GET {edu-sharing}/rest/lti/v13/oidc/login_initiations
+    Note over edusharing: Checks: <br/>Is iss & client_id allowed to launch edu-sharing as tool? <br/>Is target_link_uri the correct lti launch uri of this tool?
+    edusharing->>Browser: "Authentication Request" auto form<br/>+nonce, +state, +lti_message_hint,<br/>+redirect_uri={edu-sharing}/rest/lti/v13/lti13, +client_id=editor<br/>
     Browser->>Editor: Form is automatically submitted<br/>GET /platform/login<br/>+cookie:deeplinkFlowId
     Note over Editor: Checks: <br/>Does login_hint match what was sent? (TODO)<br/>Is this client_id and redirect_uri allowed to launch as a tool on this platform? <br/>Is the deepllinkFlowId cookie matching an entry in the database? <br/>Then: <br/>Creates id_token <br/>Updates database entry for this deeplinkFlowId with nonce and state values. 
     Editor->>Browser: "Authentication Response containing LTI Deep Linking Request" auto form<br/>+id_token, +state
-    Browser->>edu-sharing: Form is automatically submitted<br/>POST {edu-sharing}/rest/lti/v13/lti13
-    Note over edu-sharing: Checks: <br/>Does state match what was sent? <br/>Is id_token signature valid? <br/>Does nonce value in id_token match what was sent? <br/>Is iss allowed? 
-    edu-sharing->>Editor: GET /platform/keys
-    Editor->>edu-sharing: Public keys to check it_token signature
-    Note over edu-sharing: edu-sharing might present the user with possible resources to embed. Blocks until user made a selection. 
-    edu-sharing->>Browser: "LTI Deep Linking Response" auto form<br/>+jwt, +state
+    Browser->>edusharing: Form is automatically submitted<br/>POST {edu-sharing}/rest/lti/v13/lti13
+    Note over edusharing: Checks: <br/>Does state match what was sent? <br/>Is id_token signature valid? <br/>Does nonce value in id_token match what was sent? <br/>Is iss allowed? 
+    edu-haring->>Editor: GET /platform/keys
+    Editor->>edusharing: Public keys to check it_token signature
+    Note over edusharing: edu-sharing might present the user with possible resources to embed. Blocks until user made a selection. 
+    edusharing->>Browser: "LTI Deep Linking Response" auto form<br/>+jwt, +state
     Browser->>Editor: Form is automatically submitted<br/>POST /platform/done<br/>+cookie:deeplinkFlowId
     Note over Editor: Checks: <br/>jwt param is present and valid? <br/>deeplinkFlowId can be found in database session info? <br/>State is valid? <br/>Then: <br/>Delete deeplinkFlowId session in database
-    Editor->>edu-sharing: GET /edu-sharing/rest/lti/v13/jwks
-    edu-sharing->>Editor: Public keys to check jwt
+    Editor->>edusharing: GET /edu-sharing/rest/lti/v13/jwks
+    edusharing->>Editor: Public keys to check jwt
     Editor->>Browser: HTML containing script that sends repositoryId and nodeId to the parent of the iframe. 
     Note over Browser: Iframe is closed. Editor plugin frame for edu-sharing resource continues now. 
     Browser->>Editor: GET /lti/get-embed-html<br/>+nodeId, +repositoryId<br/>+Authorization: Bearer {ltik}, +cookie:deeplinkFlowId
-    Editor->>edu-sharing: GET /edu-sharing/rest/lti/v13/details/serlo-edu-sharing/{nodeId}<br/>+displayMode=inline, +jwt
-    edu-sharing->>Editor: HTML snippet
+    Editor->>edusharing: GET /edu-sharing/rest/lti/v13/details/serlo-edu-sharing/{nodeId}<br/>+displayMode=inline, +jwt
+    edusharing->>Editor: HTML snippet
     Editor->>Browser: HTML snippet
     Note over Browser: HTML snipped is displayed within the editor plugin frame. 
 ```
