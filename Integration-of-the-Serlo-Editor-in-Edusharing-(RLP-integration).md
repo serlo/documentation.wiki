@@ -12,7 +12,7 @@ When a user on edu-sharing opens a file using the editor, edu-sharing will launc
 
 LTI is a standard that allows a learning platform and a learning tool to exchange data. See this short [introduction to LTI](https://www.youtube.com/playlist?list=PLb5mG7w3UZkPKHODmz5YCkIqnWQEsjMkd). 
 
-When embedding content coming from the Edusharing Platform inside the editor, the Serlo Editor will launch Edusharing as an LTI tool using a LTI Deep Linking flow. That means, while the Serlo Editor was launched as a LTI Tool first, it now acts as a LTI Platform and launches Edusharing as a LTI tool. 
+When embedding content coming from the edu-sharing Platform inside the editor, the Serlo Editor will launch edu-sharing as an LTI tool using a LTI Deep Linking flow. That means, while the Serlo Editor was launched as a LTI Tool first, it now acts as a LTI Platform and launches edu-sharing as a LTI tool. 
 
 ## LTI launch messages
 
@@ -30,52 +30,52 @@ When the editor is successfully launched, lti.js will create a signed session co
 
 Each following request going to endpoints '/lti' or '/lti/...' needs to supply the session cookie and the ltik for authentication. If authentication fails, the request will not be forwarded to the next handler. See: https://cvmcosta.me/ltijs/#/provider?id=request-authentication
 
-## Sequence diagram of Deep Linking LTI flow (Platform: Editor, Tool: Edusharing)
+## Sequence diagram of Deep Linking LTI flow (Platform: Editor, Tool: edu-sharing)
 
-Before this exchange, the editor was already successfully launched as an LTI tool by Edusharing and the user is currently inside the editor. 
+Before this exchange, the editor was already successfully launched as an LTI tool by edu-sharing and the user is currently inside the editor. 
 
-This flow is initiated when a user wants to embed content from Edusharing within the Serlo Editor. 
+This flow is initiated when a user wants to embed content from edu-sharing within the Serlo Editor. 
 
 The implementation follows closely the LTI specification, see: https://www.imsglobal.org/spec/security/v1p0/#openid_connect_launch_flow, see: https://www.imsglobal.org/spec/lti-dl/v2p0
 
 ```mermaid
 %%{init: { "sequence": { "wrap": true, "width":500 } } }%%
 sequenceDiagram
-    participant Edusharing as Edusharing Server
+    participant edu-sharing as edu-sharing Server
     participant Browser as Serlo Editor in Browser
     participant Editor as Serlo Editor Server
 
-    Note over Browser: Trigger: User clicks button "embed content from edusharing" within a newly created Serlo Editor plugin. Then, an iframe is created and the following exchange happens within.
-    Browser->>Editor: GET /lti/start-edusharing-deeplink-flow<br/>+ltik +{cookies set by lti.js earlier}
+    Note over Browser: Trigger: User clicks button "embed content from edu-sharing" within a newly created Serlo Editor plugin. Then, an iframe is created and the following exchange happens within.
+    Browser->>Editor: GET /lti/start-edu-sharing-deeplink-flow<br/>+ltik +{cookies set by lti.js earlier}
     Note over Editor: Checks: <br/>Are ltik & cookies valid? (within lti.js) <br/>Is dataToken set? <br/>Then: <br/>Creates session id (deeplinkFlowId) in database. 
     Editor->>Browser: "Login Request" auto form<br/>+iss, +target_link_uri, +login_hint=editor,<br/> +client_id=editor, +lti_deployment_id=2, +lti_message_hint
     Note over Browser: Sets cookie: deeplinkFlowId
-    Browser->>Edusharing: Form is automatically submitted<br/>GET {edusharing}/rest/lti/v13/oidc/login_initiations
-    Note over Edusharing: Checks: <br/>Is iss & client_id allowed to launch Edusharing as tool? <br/>Is target_link_uri the correct lti launch uri of this tool?
-    Edusharing->>Browser: "Authentication Request" auto form<br/>+nonce, +state, +lti_message_hint,<br/>+redirect_uri={edusharing}/rest/lti/v13/lti13, +client_id=editor<br/>
+    Browser->>edu-sharing: Form is automatically submitted<br/>GET {edu-sharing}/rest/lti/v13/oidc/login_initiations
+    Note over edu-sharing: Checks: <br/>Is iss & client_id allowed to launch edu-sharing as tool? <br/>Is target_link_uri the correct lti launch uri of this tool?
+    edu-sharing->>Browser: "Authentication Request" auto form<br/>+nonce, +state, +lti_message_hint,<br/>+redirect_uri={edu-sharing}/rest/lti/v13/lti13, +client_id=editor<br/>
     Browser->>Editor: Form is automatically submitted<br/>GET /platform/login<br/>+cookie:deeplinkFlowId
     Note over Editor: Checks: <br/>Does login_hint match what was sent? (TODO)<br/>Is this client_id and redirect_uri allowed to launch as a tool on this platform? <br/>Is the deepllinkFlowId cookie matching an entry in the database? <br/>Then: <br/>Creates id_token <br/>Updates database entry for this deeplinkFlowId with nonce and state values. 
     Editor->>Browser: "Authentication Response containing LTI Deep Linking Request" auto form<br/>+id_token, +state
-    Browser->>Edusharing: Form is automatically submitted<br/>POST {edusharing}/rest/lti/v13/lti13
-    Note over Edusharing: Checks: <br/>Does state match what was sent? <br/>Is id_token signature valid? <br/>Does nonce value in id_token match what was sent? <br/>Is iss allowed? 
-    Edusharing->>Editor: GET /platform/keys
-    Editor->>Edusharing: Public keys to check it_token signature
-    Note over Edusharing: Edusharing might present the user with possible resources to embed. Blocks until user made a selection. 
-    Edusharing->>Browser: "LTI Deep Linking Response" auto form<br/>+jwt, +state
+    Browser->>edu-sharing: Form is automatically submitted<br/>POST {edu-sharing}/rest/lti/v13/lti13
+    Note over edu-sharing: Checks: <br/>Does state match what was sent? <br/>Is id_token signature valid? <br/>Does nonce value in id_token match what was sent? <br/>Is iss allowed? 
+    edu-sharing->>Editor: GET /platform/keys
+    Editor->>edu-sharing: Public keys to check it_token signature
+    Note over edu-sharing: edu-sharing might present the user with possible resources to embed. Blocks until user made a selection. 
+    edu-sharing->>Browser: "LTI Deep Linking Response" auto form<br/>+jwt, +state
     Browser->>Editor: Form is automatically submitted<br/>POST /platform/done<br/>+cookie:deeplinkFlowId
     Note over Editor: Checks: <br/>jwt param is present and valid? <br/>deeplinkFlowId can be found in database session info? <br/>State is valid? <br/>Then: <br/>Delete deeplinkFlowId session in database
-    Editor->>Edusharing: GET /edu-sharing/rest/lti/v13/jwks
-    Edusharing->>Editor: Public keys to check jwt
+    Editor->>edu-sharing: GET /edu-sharing/rest/lti/v13/jwks
+    edu-sharing->>Editor: Public keys to check jwt
     Editor->>Browser: HTML containing script that sends repositoryId and nodeId to the parent of the iframe. 
-    Note over Browser: Iframe is closed. Editor plugin frame for edusharing resource continues now. 
+    Note over Browser: Iframe is closed. Editor plugin frame for edu-sharing resource continues now. 
     Browser->>Editor: GET /lti/get-embed-html<br/>+nodeId, +repositoryId<br/>+Authorization: Bearer {ltik}, +cookie:deeplinkFlowId
-    Editor->>Edusharing: GET /edu-sharing/rest/lti/v13/details/serlo-edusharing/{nodeId}<br/>+displayMode=inline, +jwt
-    Edusharing->>Editor: HTML snippet
+    Editor->>edu-sharing: GET /edu-sharing/rest/lti/v13/details/serlo-edu-sharing/{nodeId}<br/>+displayMode=inline, +jwt
+    edu-sharing->>Editor: HTML snippet
     Editor->>Browser: HTML snippet
     Note over Browser: HTML snipped is displayed within the editor plugin frame. 
 ```
 
-- **ltik**: Created by lti.js after successfully launching the editor as a LTI tool. Contains information like: The user who launched the tool. The platform. The context the tool was opened from: In this case the nodeId of the resource on edusharing that was opened with the editor. The ltik is a JWT signed with a secret key. Secret key is set in Provider.setup(...), see: https://cvmcosta.me/ltijs/#/provider?id=setting-up-ltijs This token is shared with the browser.
+- **ltik**: Created by lti.js after successfully launching the editor as a LTI tool. Contains information like: The user who launched the tool. The platform. The context the tool was opened from: In this case the nodeId of the resource on edu-sharing that was opened with the editor. The ltik is a JWT signed with a secret key. Secret key is set in Provider.setup(...), see: https://cvmcosta.me/ltijs/#/provider?id=setting-up-ltijs This token is shared with the browser.
 
 Example content: 
 ```json
@@ -103,11 +103,11 @@ Example content:
 
 - **login_hint**: Unique identifier created by the editor server. Should come back unmodified when receiving an Authentication Request. 
 
-- **target_link_uri**: Final tool uri for the LTI launch. For edusharing: .../edu-sharing/rest/lti/v13/lti13
+- **target_link_uri**: Final tool uri for the LTI launch. For edu-sharing: .../edu-sharing/rest/lti/v13/lti13
 
-- **dataToken**: Supplied by edusharing during the lti launch of the editor. Sent back to Edusharing in some interactions. Used by edusharing to check for correct sender of messages. Does not have to be processed in any way outside of Edusharing, just send it back when edusharing expects it. 
+- **dataToken**: Supplied by edu-sharing during the lti launch of the editor. Sent back to edu-sharing in some interactions. Used by edu-sharing to check for correct sender of messages. Does not have to be processed in any way outside of edu-sharing, just send it back when edu-sharing expects it. 
 
-- **nodeId**: Id of a file in edusharing. During the launch of the Serlo Editor the nodeId is the file that was opened in edusharing with the editor. Example: 604f62c1-6463-4206-a571-8c57097a54ae. When embedding content from edusharing in the editor, the nodeId will be the id of the file that you embed. Example: 960c48d0-5e01-45ca-aaf6-d648269f0db2
+- **nodeId**: Id of a file in edu-sharing. During the launch of the Serlo Editor the nodeId is the file that was opened in edu-sharing with the editor. Example: 604f62c1-6463-4206-a571-8c57097a54ae. When embedding content from edu-sharing in the editor, the nodeId will be the id of the file that you embed. Example: 960c48d0-5e01-45ca-aaf6-d648269f0db2
 
 - **lti_message_hint**: A hint built from the triplet user, nodeID, dataToken. Checked during /platform/login.
 
@@ -118,7 +118,7 @@ Example content:
 - **nonce**: Value that uniquely identifies this Authentication Request. Coming from the tool server. Needs to be included in the id_token in the response to the Authentication Request. 
 See: https://www.imsglobal.org/spec/security/v1p0/#step-2-authentication-request
 
-- **state**: Used to maintain state between request and callback on the Edusharing server.
+- **state**: Used to maintain state between request and callback on the edu-sharing server.
 See: https://openid.net/specs/openid-connect-core-1_0.html
 
 - **id_token**: JWT that contains information about user, context, ... under which the tool should be launched. Also specifies that this is a deep linking request. 
@@ -155,7 +155,7 @@ Example content:
   "exp": 1673960865
 }
 ```
-- **jwt**: JWT coming from edusharing that contains the deep linking response after the user selected a resource to embed. Array content_items lists all resources on Edusharing that should be embedded. In the example, the nodeID 960c48d0-5e01-45ca-aaf6-d648269f0db2 should be embedded. 
+- **jwt**: JWT coming from edu-sharing that contains the deep linking response after the user selected a resource to embed. Array content_items lists all resources on edu-sharing that should be embedded. In the example, the nodeID 960c48d0-5e01-45ca-aaf6-d648269f0db2 should be embedded. 
 
 Content example: 
 ```json
@@ -170,7 +170,7 @@ Content example:
   "https://purl.imsglobal.org/spec/lti-dl/claim/content_items": [
     {
       "custom": {
-        "repositoryId": "serlo-edusharing",
+        "repositoryId": "serlo-edu-sharing",
         "nodeId": "960c48d0-5e01-45ca-aaf6-d648269f0db2"
       },
       "icon": {
