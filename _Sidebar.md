@@ -3,6 +3,7 @@
 * [Serlo Infrastructure for Non programmers](https://github.com/serlo/documentation/wiki/Serlo-Infrastructure-for-Non-programmers)
 * [Resources for new programmers](https://github.com/serlo/documentation/wiki/Resources-for-new-Programmers)
 * [Setup of the toolchain](https://github.com/serlo/documentation/wiki/Setup-toolchain)
+
 # Backend
   * [RoadMap for new Backend Developers](https://github.com/serlo/documentation/wiki/RoadMap-for-new-Backend-Developers)
   * [Database Layer](https://github.com/serlo/documentation/wiki/Database-Layer)
@@ -15,3 +16,7 @@
     * [Resolvers](https://github.com/serlo/documentation/wiki/Resolvers)
     * [Testing](https://github.com/serlo/documentation/wiki/Testing)
     * [Overview of type system](https://github.com/serlo/documentation/wiki/Overview-of-type-system)
+
+# Serlo Editor
+
+* [How the Serlo Editor is integrated into edu-sharing via LTI](https://github.com/serlo/documentation/wiki/LTI-integration-of-the-Serlo-Editor-in-edu-sharing)
