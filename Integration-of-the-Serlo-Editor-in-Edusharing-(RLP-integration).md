@@ -92,35 +92,21 @@ Example content:
 ```
 
 - **iss**: Issuer. Who is requesting or who created a JWT.
-
 - **iat**: Issued At Time. 
-
 - **exp**: Expiry time. Token becomes invalid at that time. 
-
 - **aud**: Audience. Who are the recipients of this token. 
-
 - **sub**: Subject in LTI. User id. 
-
 - **login_hint**: Unique identifier created by the editor server. Should come back unmodified when receiving an Authentication Request. 
-
 - **target_link_uri**: Final tool uri for the LTI launch. For edu-sharing: .../edu-sharing/rest/lti/v13/lti13
-
 - **dataToken**: Supplied by edu-sharing during the lti launch of the editor. Sent back to edu-sharing in some interactions. Used by edu-sharing to check for correct sender of messages. Does not have to be processed in any way outside of edu-sharing, just send it back when edu-sharing expects it. 
-
 - **nodeId**: Id of a file in edu-sharing. During the launch of the Serlo Editor the nodeId is the file that was opened in edu-sharing with the editor. Example: 604f62c1-6463-4206-a571-8c57097a54ae. When embedding content from edu-sharing in the editor, the nodeId will be the id of the file that you embed. Example: 960c48d0-5e01-45ca-aaf6-d648269f0db2
-
 - **lti_message_hint**: A hint built from the triplet user, nodeID, dataToken. Checked during /platform/login.
-
 - **deeplinkFlowId**: Cookie set in the browser that refers to a session on the editor server during the deep linking flow.
-
-- **lti_deployment_id**: 
-
+- **lti_deployment_id**: The id of the deployment of the Serlo Editor at edu-sharing.
 - **nonce**: Value that uniquely identifies this Authentication Request. Coming from the tool server. Needs to be included in the id_token in the response to the Authentication Request. 
 See: https://www.imsglobal.org/spec/security/v1p0/#step-2-authentication-request
-
 - **state**: Used to maintain state between request and callback on the edu-sharing server.
 See: https://openid.net/specs/openid-connect-core-1_0.html
-
 - **id_token**: JWT that contains information about user, context, ... under which the tool should be launched. Also specifies that this is a deep linking request. 
 
 Example content:
