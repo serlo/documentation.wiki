@@ -99,8 +99,11 @@ The embedding will remove header, footer and sidebars and will focus on the cont
 
 You have to fix the width and height of the content. If you want to resize the content dynamically, we support iframe-resizer. Here is a basic example of how to use it:
 
-```
-<script src="https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.3.2/iframeResizer.min.js" integrity="sha512-dnvR4Aebv5bAtJxDunq3eE8puKAJrY9GBJYl9GC6lTOEC76s1dbDfJFcL9GyzpaDW4vlI/UjR8sKbc1j6Ynx6w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+```html
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.3.2/iframeResizer.min.js"
+  integrity="sha512-dnvR4Aebv5bAtJxDunq3eE8puKAJrY9GBJYl9GC6lTOEC76s1dbDfJFcL9GyzpaDW4vlI/UjR8sKbc1j6Ynx6w=="
+  crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 <iframe src="https://de.serlo.org/1553?contentOnly"></iframe>
 
