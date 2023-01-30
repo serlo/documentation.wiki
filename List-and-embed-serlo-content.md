@@ -33,6 +33,8 @@ With the id, you can embed the content within an iframe:
 
 The embedding will remove header, footer and sidebars and will focus on the content only.
 
-You have to fix the width and height of the content. If you want to resize the content dynamically, we support iframe-resizer, https://github.com/serlo/athene2/wiki/Content-API#content-height gives an example how to use it.
+You have to fix the width and height of the content. If you want to resize the content dynamically, we support iframe-resizer. Here is an example of how to use it:
+
+https://codepen.io/tunk/pen/nrXmNJ?editors=1111
 
 Links are all opened in new tabs. Due to security limitations, the iframe can't navigate the parent frame directly.
