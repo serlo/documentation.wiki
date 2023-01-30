@@ -173,7 +173,7 @@ Example content:
   "exp": 1673960865
 }
 ```
-- **jwt**: JWT coming from edu-sharing that contains the deep linking response after the user selected a resource to embed. Array content_items lists all resources on edu-sharing that should be embedded. In the example, the nodeID 960c48d0-5e01-45ca-aaf6-d648269f0db2 should be embedded. 
+- **jwt**: JWT coming from edu-sharing. Later used to authenticate the access to a certain nodeID on edusharing. Sent within the Deep Linking response. Array content_items lists all resources on edu-sharing that should be embedded. In the example, the nodeID 960c48d0-5e01-45ca-aaf6-d648269f0db2 should be embedded. 
 
 Content example: 
 ```json
