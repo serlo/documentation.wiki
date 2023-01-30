@@ -20,7 +20,67 @@ You use our GraphQL-API to fetch relevant data from our server. Visit the [graph
 The result looks like this:
 
 ```json
-(unfortunately, the playground is currently down)
+{
+  "data": {
+    "uuid": {
+      "id": 134206,
+      "children": {
+        "nodes": [
+          {
+            "id": 126369,
+            "__typename": "Article",
+            "title": "Auditiver Lerntyp"
+          },
+          {
+            "id": 126373,
+            "__typename": "Article",
+            "title": "Kommunikativer Lerntyp"
+          },
+          {
+            "id": 134811,
+            "__typename": "Article",
+            "title": "Was ist die Methodenkiste?"
+          },
+          {
+            "id": 134638,
+            "__typename": "Article",
+            "title": "Was ist die Methodenkiste?"
+          },
+          {
+            "id": 136257,
+            "__typename": "Article",
+            "title": "Mindmap "
+          },
+          {
+            "id": 136677,
+            "__typename": "Article",
+            "title": "Möglichkeit durch das Programm \"Microsoft Power Point\""
+          },
+          {
+            "id": 134952,
+            "__typename": "Article",
+            "title": "Motivierter im Sport"
+          },
+          {
+            "id": 179565,
+            "__typename": "Course",
+            "title": "179565"
+          },
+          {
+            "id": 179566,
+            "__typename": "Course",
+            "title": "Wissenschaftliches Denken"
+          },
+          {
+            "id": 179704,
+            "__typename": "Course",
+            "title": "179704"
+          }
+        ]
+      }
+    }
+  }
+}
 ```
 
 With the id, you can embed the content within an iframe:
