@@ -93,8 +93,16 @@ With the id, you can embed the content within an iframe:
 
 The embedding will remove header, footer and sidebars and will focus on the content only.
 
-You have to fix the width and height of the content. If you want to resize the content dynamically, we support iframe-resizer. Here is an example of how to use it:
+You have to fix the width and height of the content. If you want to resize the content dynamically, we support iframe-resizer. Here is a basic example of how to use it:
 
-https://codepen.io/tunk/pen/nrXmNJ?editors=1111
+```
+<script src="https://cdnjs.cloudflare.com/ajax/libs/iframe-resizer/4.3.2/iframeResizer.min.js" integrity="sha512-dnvR4Aebv5bAtJxDunq3eE8puKAJrY9GBJYl9GC6lTOEC76s1dbDfJFcL9GyzpaDW4vlI/UjR8sKbc1j6Ynx6w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-Links are all opened in new tabs. Due to security limitations, the iframe can't navigate the parent frame directly.
+<iframe src="https://de.serlo.org/1553?contentOnly"></iframe>
+
+<script>
+iFrameResize({ log: true }, 'iframe')
+</script>
+```
+
+Links in the iframe are all opened in a new tab (due to security limitations).
