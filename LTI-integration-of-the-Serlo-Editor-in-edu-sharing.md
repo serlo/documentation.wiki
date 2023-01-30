@@ -36,6 +36,40 @@ This flow is initiated when a user wants to embed content from edu-sharing withi
 
 The implementation follows closely the LTI specification, see: https://www.imsglobal.org/spec/security/v1p0/#openid_connect_launch_flow, see: https://www.imsglobal.org/spec/lti-dl/v2p0
 
+### Only Message Names
+
+```mermaid
+%%{init: { "sequence": { "wrap": true, "width":500 } } }%%
+sequenceDiagram
+    participant Edusharing as Edusharing Server
+    participant Browser as Serlo Editor in Browser
+    participant Editor as Serlo Editor Server
+
+    Note over Browser: Trigger: User clicks button "embed content from edusharing" within a newly created Serlo Editor plugin. Then, an iframe is created and the following exchange happens within.
+    Browser->>Editor: GET /lti/start-edusharing-deeplink-flow
+    Editor->>Browser: "Login Request"
+    Browser->>Edusharing: GET {edusharing}/rest/lti/v13/oidc/login_initiations
+    Edusharing->>Browser: "Authentication Request"
+    Browser->>Editor: GET /platform/login
+    Editor->>Browser: "Authentication Response containing LTI Deep Linking Request"
+    Browser->>Edusharing: POST {edusharing}/rest/lti/v13/lti13
+    Edusharing->>Editor: GET /platform/keys
+    Editor->>Edusharing: Public keys to check it_token signature
+    Edusharing->>Browser: "LTI Deep Linking Response"
+    Browser->>Editor: POST /platform/done
+    Editor->>Edusharing: GET /edu-sharing/rest/lti/v13/jwks
+    Edusharing->>Editor: Public keys to check jwt
+    Editor->>Browser: HTML containing script that sends repositoryId and nodeId to the parent of the iframe. 
+    Note over Browser: Iframe is closed. Editor pGET {edusharing}/rest/lti/v13/oidc/login_initiationslugin frame for edusharing resource continues now. 
+    Browser->>Editor: GET /lti/get-embed-html
+    Editor->>Edusharing: GET /edu-sharing/rest/lti/v13/details/serlo-edusharing/{nodeId}
+    Edusharing->>Editor: HTML snippet
+    Editor->>Browser: HTML snippet
+    Note over Browser: HTML snipped is displayed within the editor plugin frame. 
+```
+
+### Detailed
+
 ```mermaid
 %%{init: { "sequence": { "wrap": true, "width":500 } } }%%
 sequenceDiagram
