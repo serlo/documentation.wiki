@@ -108,7 +108,7 @@ You have to fix the width and height of the content. If you want to resize the c
 <iframe src="https://de.serlo.org/1553?contentOnly"></iframe>
 
 <script>
-iFrameResize({ log: true }, 'iframe')
+  iFrameResize({ log: true }, 'iframe')
 </script>
 ```
 
