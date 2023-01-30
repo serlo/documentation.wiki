@@ -1,3 +1,5 @@
+# List content
+
 You use our GraphQL-API to fetch relevant data from our server. Visit the [graphql playground](https://api.serlo.org/___graphql) to try it out. There is an embedded documentation for the schema, here is an example how you can list all entities within a specific taxonomy term:
 
 ```qgl
@@ -82,6 +84,8 @@ The result looks like this:
   }
 }
 ```
+
+# Embed content
 
 With the id, you can embed the content within an iframe:
 
