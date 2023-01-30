@@ -4,6 +4,10 @@
 * [Resources for new programmers](https://github.com/serlo/documentation/wiki/Resources-for-new-Programmers)
 * [Setup of the toolchain](https://github.com/serlo/documentation/wiki/Setup-toolchain)
 
+# Public APIs
+
+* [How to embed Serlo content via an iframe](https://github.com/serlo/documentation/wiki/Content-API)
+
 # Backend
   * [RoadMap for new Backend Developers](https://github.com/serlo/documentation/wiki/RoadMap-for-new-Backend-Developers)
   * [Database Layer](https://github.com/serlo/documentation/wiki/Database-Layer)
