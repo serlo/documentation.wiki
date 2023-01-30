@@ -29,6 +29,10 @@ With the id, you can embed the content within an iframe:
 <iframe src="https://de.serlo.org/1553?contentOnly"></iframe>
 ```
 
+![grafik](https://user-images.githubusercontent.com/13507950/215427055-7e2a4bc1-08a9-4173-9e94-56f5ef9b9104.png)
+
+The embedding will remove header, footer and sidebars and will focus on the content only.
+
 You have to fix the width and height of the content. If you want to resize the content dynamically, we support iframe-resizer, https://github.com/serlo/athene2/wiki/Content-API#content-height gives an example how to use it.
 
-The embedding will remove header, footer and sidebars and will focus on the content only. Links are all opened in new tabs. Due to security limitations, the iframe can't navigate the parent frame directly.
+Links are all opened in new tabs. Due to security limitations, the iframe can't navigate the parent frame directly.
