@@ -6,7 +6,7 @@
 
 # Public APIs
 
-* [How to embed Serlo content via an iframe](https://github.com/serlo/documentation/wiki/Content-API)
+* [How to embed Serlo content via an iframe](https://github.com/serlo/documentation/wiki/iframe-API)
 * [How to query Serlo content via GraphQL](https://github.com/serlo/documentation/wiki/GraphQL-API)
 
 # Backend
