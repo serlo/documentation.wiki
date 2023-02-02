@@ -137,7 +137,7 @@ Example content:
 - **lti_deployment_id**: The id of the deployment of the Serlo Editor at edu-sharing.
 - **nonce**: Value that uniquely identifies this Authentication Request. Coming from the tool server. Needs to be included in the id_token in the response to the Authentication Request. 
 See: https://www.imsglobal.org/spec/security/v1p0/#step-2-authentication-request
-- **state**: Used to maintain state between request and callback on the edu-sharing server.
+- **state**: Used to maintain state between request and callback on the edu-sharing server. Can be used to set a cookie for edu-sharing to prevent CSRF attacks. Serlo Editor just sends it back as it is.
 See: https://openid.net/specs/openid-connect-core-1_0.html
 - **id_token**: JWT that contains information about user, context, ... under which the tool should be launched. Also specifies that this is a deep linking request. 
 
