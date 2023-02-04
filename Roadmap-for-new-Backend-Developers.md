@@ -22,5 +22,3 @@ If you are new at serlo and want to contribute in the backend, we recommend you 
 4. Other services are also important part of the backend stack, particularly Ory Kratos for user management.  
 4.1. Clone [serlo/local-dev-env](https://github.com/serlo/local-dev-env) and see other relevant services (kratos, rocket chat, hydra...). Take a look at their docs.  
 4.2. We're constantly developing new micro-services, see our active repos for some of them.  
-
-_Please complete and correct our READMEs and wikis when you found something missing/wrong_
