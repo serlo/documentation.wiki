@@ -3,6 +3,8 @@
 * [Serlo Infrastructure for Non programmers](https://github.com/serlo/documentation/wiki/Serlo-Infrastructure-for-Non-programmers)
 * [Resources for new programmers](https://github.com/serlo/documentation/wiki/Resources-for-new-Programmers)
 * [Setup of the toolchain](https://github.com/serlo/documentation/wiki/Setup-toolchain)
+* [Best Practices](https://github.com/serlo/documentation/wiki/BestPractices)
+
 
 # Public APIs
 
