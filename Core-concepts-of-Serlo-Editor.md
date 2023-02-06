@@ -15,7 +15,7 @@ The Serlo editor can be instantiated in two ways:
 1. Standard set-up: one editor instance
 2. Special set-up with multiple editor instances or with multiple views on the same editor (e.g. a column layout with an editor left and a preview of the content on the right)
 
-In Case 1 the [Editor component](https://github.com/edtr-io/edtr-io/blob/5a79f3df760418b64ba31a3c413eb802be1fe033/packages/public/core/src/editor.tsx#L59) (i.e. Serlo editor) is rendered which contains an ```InnerDocument``` with a defined scope. This ```InnerDocument``` contains the ```SubDocument``` component for each plugin.
+In Case 1 the [Editor component](https://github.com/edtr-io/edtr-io/blob/5a79f3df760418b64ba31a3c413eb802be1fe033/packages/public/core/src/editor.tsx#L59) (i.e. Serlo editor) is rendered which contains an `InnerDocument` with a defined scope. This `InnerDocument` contains the `SubDocument` component for each plugin.
 
 ```typescript
 export function Editor<K extends string = string>(props: EditorProps<K>) {
@@ -73,7 +73,7 @@ export function InnerDocument<K extends string = string>({
 }
 ```
 
-In Case 2 an [EditorProvider](https://github.com/edtr-io/edtr-io/blob/5a79f3df760418b64ba31a3c413eb802be1fe033/packages/public/core/src/editor.tsx#L97) is rendered containing ```Documents``` with the same scope. Here ```Document``` serves solely as a wrapper for ```InnerDocument```. The ```InnerDocuments``` contain the ```SubDocument``` components for each plugin. This case was implemented for the SchulCloud.
+In Case 2 an [EditorProvider](https://github.com/edtr-io/edtr-io/blob/5a79f3df760418b64ba31a3c413eb802be1fe033/packages/public/core/src/editor.tsx#L97) is rendered containing `Documents` with the same scope. Here `Document` serves solely as a wrapper for `InnerDocument`. The `InnerDocuments` contain the `SubDocument` components for each plugin. This case was implemented for the SchulCloud.
 
 ```typescript
 export function EditorProvider(props: EditorProviderProps) {
@@ -97,9 +97,9 @@ export function Document<K extends string = string>(
 
   return <InnerDocument scope={scope} {...rest} />
 }
-```
+`
 
-```SubDocument```: Each plugin represents an entity / block which can be rendered independently. Thus we can say that each plugin represents a “sub document” (a child of a document). The sub document is the react component which renders a plugin. It contains the plugin-toolbar and the plugin settings. 
+`SubDocument`: Each plugin represents an entity / block which can be rendered independently. Thus we can say that each plugin represents a “sub document” (a child of a document). The sub document is the react component which renders a plugin. It contains the plugin-toolbar and the plugin settings. 
 
 ## SubDocument, Plugin-Toolbar and Plugin-Settings
 
@@ -117,11 +117,11 @@ Sub-Document (Plugin + Plugin-Toolbar)
 
 ## Plugin
 
-Each plugin describes a content type which can be used in the editor, e.g. single-choice multiple-choice (sc-mc) exercise. A plugin is always defined by a ```PluginState``` and a ```PluginConfig``` and the ```PluginComponent```. 
+Each plugin describes a content type which can be used in the editor, e.g. single-choice multiple-choice (sc-mc) exercise. A plugin is always defined by a `PluginState` and a `PluginConfig` and the `PluginComponent`. 
 
-- ```PluginState```: contains the content of the plugin, e.g. for sc-mc these are answers of the exercise. The content is read from the Redux store or the database. 
-- ```PluginConfig```: contains global configuration options or defaults for the plugin, e.g. default feedback if no feedback defined in PluginState.
-- ```PluginComponent```: The React component rendering the plugin
+- `PluginState`: contains the content of the plugin, e.g. for sc-mc these are answers of the exercise. The content is read from the Redux store or the database. 
+- `PluginConfig`: contains global configuration options or defaults for the plugin, e.g. default feedback if no feedback defined in PluginState.
+- `PluginComponent`: The React component rendering the plugin
 
 ## Serialized / Deserialized state
 
@@ -133,7 +133,7 @@ The redux store handles temporary changes to the documents and undo/redo. Whenev
 ```typescript 
 {action: 'change', pluginId: 'xyz' }
 ```
-where ```pluginId``` refers to the plugin where the change occurred. Actions are resolved by reducers who define how the state is transformed. 
+where `pluginId` refers to the plugin where the change occurred. Actions are resolved by reducers who define how the state is transformed. 
 
 <img width="400" alt="Redux-logic" src="https://user-images.githubusercontent.com/43368821/216997324-081224c7-af73-4dea-b952-b7ee6dc2319c.gif">
 
