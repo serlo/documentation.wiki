@@ -33,11 +33,13 @@ Within the Serlo infrastructure, the editor is embedded in the frontend. To lear
 ## Redux-devtools
 ```Redux-devtools``` is a tool that allows developers to trace all the actions dispatched to the store, inspect the payload, undo and redo the actions to get a better understanding of the redux process. To set it up, replace composeEnhancers [here](https://github.com/edtr-io/edtr-io/blob/5a79f3df760418b64ba31a3c413eb802be1fe033/packages/public/store-devtools/src/index.ts#L15) by
 
-```window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose```
+```typescript 
+window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose
+```
 
 Additionally, switch the trace function on to select an action in the history and see the callstack that triggered it: 
 
-```
+```typescript
 window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__({
      trace: true,
      traceLimit: 25,
