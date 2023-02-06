@@ -27,6 +27,6 @@
 # Serlo Editor
 
 * [Introduction to the Serlo editor](https://github.com/serlo/documentation/wiki/Introduction-to-the-Serlo-Editor)
-* [Core concepts of the Serlo editor](https://github.com/serlo/documentation/wiki/Core-concepts-of-the-Serlo-Editor)
+* [Core concepts of the Serlo editor](https://github.com/serlo/documentation/wiki/Core-concepts-of-Serlo-Editor)
 * [The content format of the Serlo editor](https://github.com/serlo/documentation/wiki/Content-format)
 * [How the Serlo Editor is integrated into edu-sharing via LTI](https://github.com/serlo/documentation/wiki/LTI-integration-of-the-Serlo-Editor-in-edu-sharing)
