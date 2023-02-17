@@ -94,25 +94,211 @@ source code).
 #### Standard elements
 
 * `anchor` – an anchor which can be referenced in a link
+```typescript
+interface Anchor {
+  state: string
+}
+```
+* `box` – a semantic box like an example, a definition, a theorem, a hint, etc.
+```typescript
+interface Box {
+  type: string,
+  title: {
+    plugin: 'text',
+    config: {
+      plugins: {
+        code: true,
+        colors: false,
+        headings: false,
+        katex: true,
+        links: false,
+        lists: false,
+        math: true,
+        paragraphs: false,
+        richText: false,
+        suggestions: false,
+      },
+      noLinebreaks: true,
+    },
+  }
+  anchorId: string,
+  content: {
+    plugin: Rows
+  }
+}
+```
 * `blockquote` – a citation
+```typescript
+interface Blockquote {
+  state: {
+    content: {
+      plugin: Text
+    }
+  }
+}
+```
 * `equations`
+```typescript
+interface Equations {
+  steps: [
+    { 
+      left: string,
+      sign: string,
+      right: string,
+      transform: string,
+      explanation: {
+        plugin: Text
+    }
+  ]
+  firstExplanation: {
+    plugin: Text
+  }
+  transformationTarget: 'equation',
+}
+```
 * `important` – a box with an important message
+```typescript
+interface Important {
+  state: {
+    plugin: Text
+  }
+}
+```
 * `image` – an image
+```typescript
+interface Image {
+  state: {
+    src: upload(''),
+    link?: {
+        href: string,
+        openInNewTab: false
+    },
+    alt?: string,
+    maxWidth?: number(),
+    caption?: {
+      plugin: 'text'
+    }
+  }
+} 
+```
 * `multimedia` – text with an illustration media object (like an image)
+```typescript
+interface Multimedia {
+  state: {
+    explanation: {
+      plugin: Rows
+    },
+    multimedia: {
+      plugin: Image | Video | Geogebra
+    },
+    illustrating: true,
+    width: number
+  },
+}
+```
 * `rows` – an arbitrary list of plugins from a defined list of plugin types
+```typescript 
+interface Rows {
+  state: [
+    {
+      plugin: string, 
+      state: unkwon
+    }
+  ]
+}
+```
 * `separator` – a separator (e.g. `<hr/>` in HTML)
 * `spoiler` – a spoiler
+```typescript
+interface Spoiler {
+  title: string, 
+  content: {
+    plugin: Rows
+  }
+}
+```
 * `table` – a table
+```typescript
+interface Table {
+  state: string
+}
+```
 * `text` – a rich text element
+
 * `video` – an included video
+```typescript
+interface Video {
+  state: {
+    src: string,
+    alt: string
+  }
+} 
+```
 
 #### Educational content plugins
 
 * `geogebra` – an included GeoGebra applet
+```typescript
+interface Geogebra {
+  state: string
+}
+```
 * `inputExercise` – an exercise with an input element
+```typescript
+interface InputExercise {
+  state: {
+    type: string, 
+    unit: string, 
+    answers: [
+      {
+        value: string,
+        isCorrect: boolean,
+        feedback: {
+          plugin: Text
+        }
+      }
+    ]
+  }
+}
+```
 * `scMcExercise` – single or multiple choice exercise
+```typescript
+interface ScMcExercise {
+  isSingleChoice: false, 
+  answers: [
+    {
+      content: {
+        plugin: Text
+      },
+      isCorrect: false,
+      feedback: {
+        plugin: Text
+      }
+    }
+  ]
+} 
+```
 * `serloInjection` – another content of serlo.org which shall be included
+```typescript
+interface SerloInjection {
+  state: string
+} 
+```
 * `solution` – the solution of an exercise
+```typescript
+interface Solution {
+  prerequisite?: {
+      id: string,
+      title: string,
+  },
+  strategy: {
+    plugin: Text
+  },
+  steps: {
+    plugin: Rows
+  }
+}
+```
 * `textExercise` – an exercise
 
 #### Template Plugins
@@ -122,7 +308,6 @@ source code).
 
 ### List of planned features
 
-* `box` – a semantic box like an example, a definition, a theorem, a hint, etc.
 * "Fill the blanks" exercises
 * "Drag and Drop" exercises
 * "Image hotspot" exercises
