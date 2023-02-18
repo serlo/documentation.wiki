@@ -96,6 +96,8 @@ source code).
 * `anchor` – an anchor which can be referenced in a link
 ```typescript
 interface Anchor {
+  plugin: "anchor",
+
   // Name of the anchor
   //
   // The anchor will be rendered as <div id="{plugin.state}"/>,
@@ -105,33 +107,16 @@ interface Anchor {
 }
 ```
 * `box` – a semantic box like an example, a definition, a theorem, a hint, etc.
+
 ```typescript
 interface Box {
   type: string,
-  title: {
-    plugin: 'text',
-    config: {
-      plugins: {
-        code: true,
-        colors: false,
-        headings: false,
-        katex: true,
-        links: false,
-        lists: false,
-        math: true,
-        paragraphs: false,
-        richText: false,
-        suggestions: false,
-      },
-      noLinebreaks: true,
-    },
-  }
+  title: Text,
   anchorId: string,
-  content: {
-    plugin: Rows
-  }
+  content: Row
 }
 ```
+
 * `blockquote` – a citation
 ```typescript
 interface Blockquote {
