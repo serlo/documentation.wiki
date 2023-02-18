@@ -96,6 +96,11 @@ source code).
 * `anchor` – an anchor which can be referenced in a link
 ```typescript
 interface Anchor {
+  // Name of the anchor
+  //
+  // The anchor will be rendered as <div id="{plugin.state}"/>,
+  // so that it can be referenced as http://serlo.org/xyz#{plugin.state}
+  // in links
   state: string
 }
 ```
