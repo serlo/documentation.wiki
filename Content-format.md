@@ -132,21 +132,6 @@ interface Box {
   }
 }
 ```
-
-* [deprecated] `blockquote` – a citation
-```typescript
-interface Blockquote {
-  plugin: "blockquote",
-
-  // The blockquote is rendered as <blockquote/> and contains a text plugin
-  state: {
-    content: {
-      plugin: "text", 
-      state: {}
-    }
-  }
-}
-```
 * `equations`
 ```typescript
 interface Equations {
@@ -174,6 +159,21 @@ interface Equations {
     transformationTarget: 'equation',
   }
 }
+```
+* `highlight` - highlight of programming code
+```typescript
+interface Highlight {
+  plugin: "highlight",
+  
+  // Highlight is rendered as a <textarea>
+  state: {
+    // The programming code
+    code: string,
+    // Choose a programming language
+    language: string,
+    // Option to show line numbers (similar to IDE)
+    showLineNumbers: false,
+  }
 ```
 
 * `image` – an image
@@ -291,15 +291,75 @@ interface SerloTable {
 ```typescript
 interface Text {
   plugin: "text",
+
+  // We use SlateJS for rich-text editing
   state: SlateValue
+}
+
+type SlateValue =
+  | Paragraph
+  | OrderedList
+  | UnorderedList
+  | ListItem
+  | ListItemText
+  | Heading
+  | Link
+  | MathElementType
+
+export interface Heading {
+  type: 'h'
+  level: 1 | 2 | 3
+  children: CustomText[]
+}
+
+export interface Paragraph {
+  type: 'p'
+  children: CustomText[]
+}
+
+export interface Link {
+  type: 'a'
+  href: string
+  children: CustomText[]
+}
+
+export interface UnorderedList {
+  type: 'unordered-list'
+  children: ListItem[]
+}
+
+export interface OrderedList {
+  type: 'ordered-list'
+  children: ListItem[]
+}
+
+export interface ListItem {
+  type: 'list-item'
+  children: ListItemText[]
+}
+
+export interface ListItemText {
+  type: 'list-item-child'
+  children: CustomText[]
+}
+
+interface CustomText {
+  text: string
+  strong?: true
+  em?: true
+  code?: true
+  color?: number
 }
 ```
 
 * `video` – an included video
 ```typescript
 interface Video {
+  plugin: "video",
   state: {
+    // The url to the video's location 
     src: string,
+    // Alternative information for the video if the video cannot be viewed
     alt: string
   }
 } 
@@ -310,6 +370,9 @@ interface Video {
 * `geogebra` – an included GeoGebra applet
 ```typescript
 interface Geogebra {
+  plugin: "geogebra",
+
+  // Id of the geogebra applet
   state: string
 }
 ```
@@ -398,6 +461,20 @@ interface SerloArticleIntroduction {
 }
 ```
 ### List of deprecated features
+* `blockquote` – a citation
+```typescript
+interface Blockquote {
+  plugin: "blockquote",
+
+  // The blockquote is rendered as <blockquote/> and contains a text plugin
+  state: {
+    content: {
+      plugin: "text", 
+      state: {}
+    }
+  }
+}
+```
 * `important` – a box with an important message
 ```typescript
 interface Important {
