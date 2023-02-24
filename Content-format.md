@@ -114,7 +114,7 @@ interface Box {
 
   // The box will be rendered as <figure id="{plugin.state.anchorId}">
   state: {
-    // type of box: blank, example, citation, approach, .
+    // type of box: blank, example, citation, approach, etc.
     type: string,
     // optional title for the box 
     title: {
@@ -379,15 +379,25 @@ interface Geogebra {
 * `inputExercise` – an exercise with an input element
 ```typescript
 interface InputExercise {
+  plugin: "inputExercise",
+
+  // The input exercise contains only the response part of the exercise (the task is a separate content)
   state: {
+    // response type: either text, number or mathematical expression
     type: string, 
+    // option to specifiy unit for answer (e.g. "kg")
     unit: string, 
+    // multiple answers can be entered
     answers: [
-      {
+      { 
+        // the answer as a string
         value: string,
+        // whether the given answer is correct
         isCorrect: boolean,
+        // customizable text feedback for the user, e.g. "Well done!"
         feedback: {
-          plugin: Text
+          plugin: "text",
+          state: {}
         }
       }
     ]
@@ -397,18 +407,30 @@ interface InputExercise {
 * `scMcExercise` – single or multiple choice exercise
 ```typescript
 interface ScMcExercise {
-  isSingleChoice: false, 
-  answers: [
-    {
-      content: {
-        plugin: Text
-      },
-      isCorrect: false,
-      feedback: {
-        plugin: Text
+  plugin: "scMcExercise",
+
+  // // The scmc exercise contains only the response part of the exercise (the task is a separate content)
+  state: {
+    // single or multiple choice
+    isSingleChoice: false, 
+    // multiple answers can be entered
+    answers: [
+      { 
+        // each answer contains a text content
+        content: {
+          plugin: "text", 
+          state: {}
+        },
+        // flag whether answer is correct or false
+        isCorrect: false,
+        // text feedback for the user
+        feedback: {
+          plugin: "text",
+          state: {}
+        }
       }
-    }
-  ]
+    ]
+  }
 } 
 ```
 * `serloInjection` – another content of serlo.org which shall be included
@@ -423,23 +445,86 @@ interface SerloInjection {
 * `solution` – the solution of an exercise
 ```typescript
 interface Solution {
-  prerequisite?: {
+  plugin: "solution",
+  state: {
+    // prerequisites specified for understanding the exercise
+    prerequisite?: {
+      // id of the referenced Serlo article
       id: string,
+      // title of the referenced Serlo article
       title: string,
-  },
-  strategy: {
-    plugin: Text
-  },
-  steps: {
-    plugin: Rows
+    },
+    // solution strategy described textually 
+    strategy: {
+      plugin: "text",
+      state: {}
+    },
+    // the solution is structured into different steps where each step can contain text, images or other content types
+    steps: {
+      plugin: "rows",
+      state: {}
+    }
   }
 }
 ```
 * `textExercise` – an exercise
+```typescript
+interface Exercise {
+  plugin: "exercise",
+
+  // The exercise plugin combines the task description and the responses
+  state: {
+    // The task
+    content: {
+      plugin: "rows",
+      state: {}
+    },
+    // The responses, either of type scMcExercise or inputExercise
+    interactive: {
+      plugin: "scMcExercise",
+      state: {}
+    }
+  }
+}
+```
 
 #### Template Plugins
 
 * `serloArticle` – a basic structure of an article for serlo.org
+```typescript
+interface Article {
+  plugin: "article",
+
+  // 
+  state: {
+    introduction: {
+      plugin: "articleIntroduction", 
+      state: {}
+    },
+    content: {
+      plugin: "rows",
+      state: {}
+    },
+    exercises: [
+      { 
+        plugin: "injection", 
+        state: string
+      }
+    ],
+    exerciseFolder: relatedContentItemState,
+    relatedContent: {
+      articles: []list(relatedContentItemState),
+      courses: []list(relatedContentItemState),
+      videos: []list(relatedContentItemState),
+    }),
+    sources: [
+      {
+        href: string,
+        title: string,
+      }
+    ]
+  ),
+```
 * `serloArticleIntroduction` – the introduction of an article
 ```typescript
 interface SerloArticleIntroduction {
