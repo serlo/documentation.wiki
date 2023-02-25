@@ -112,22 +112,21 @@ interface Anchor {
 interface Box {
   plugin: "box",
 
-  // The box will be rendered as <figure id="{plugin.state.anchorId}">
   state: {
-    // type of box: blank, example, citation, approach, etc.
+    // type of box: "blank", "example", "citation", "approach", etc.
     type: string,
-    // optional title for the box 
+    // optional title for the box (see text plugin) 
     title: {
       plugin: "text",
       state: {}
     },
-    // name of anchor so that the box can be referenced in links (see anchor)
+    // name of anchor so that the box can be referenced in links (similar to anchor plugin)
     anchorId: string,
     // a box can contain text, code, equations, image, multimedia content or a table
     // any of the above is wrapped in a rows plugin
     content: {
       plugin: "rows",
-      state: {}
+      state: [...]
     }
   }
 }
@@ -137,9 +136,10 @@ interface Box {
 interface Equations {
   plugin: "equations",
 
-  // The equations are rendered as <table/>
   state: {
-    // The transformations are saved as steps where each step contains a left-hand side, a sign, a right-hand side, the transformation and a textual explanation (inline)
+    // The transformations are saved as steps where each step contains
+    // a left-hand side, a sign, a right-hand side, the transformation
+    // and a textual explanation (inline)
     steps: [
       { 
         left: string,
@@ -156,6 +156,7 @@ interface Equations {
       plugin: "text",
       state: {}
     }
+    // Whether "equation" or "term" are transformed
     transformationTarget: 'equation',
   }
 }
@@ -165,7 +166,6 @@ interface Equations {
 interface Highlight {
   plugin: "highlight",
   
-  // Highlight is rendered as a <textarea>
   state: {
     // The programming code
     code: string,
@@ -181,7 +181,6 @@ interface Highlight {
 interface Image {
   plugin: "image",
 
-  // An image is rendered as <img src="{plugin.state.src}" alt="{plugin.state.alt?}">
   state: {
     // The url to the image's location 
     src: string,
@@ -209,7 +208,8 @@ interface Image {
 interface Multimedia {
   plugin: "multimedia",
   state: {
-    // The left-hand side of the multimedia object can contain text, a highlight, an anchor, equations, an image or a serloTable
+    // The left-hand side of the multimedia object can contain text,
+    // a highlight, an anchor, equations, an image or a serloTable
     explanation: {
       plugin: "rows",
       state: {}
@@ -235,7 +235,8 @@ interface Rows {
     {
       plugin: "text", 
       state: {}
-    }
+    },
+    ...
   ]
 }
 ```
@@ -282,7 +283,8 @@ interface SerloTable {
         ]
       }
     ],
-    // Specifies whether only column headers or only row headers or both are displayed
+    // Specifies whether only column headers or
+    // only row headers or both are displayed
     tableType: string
   }
 }
@@ -306,39 +308,39 @@ type SlateValue =
   | Link
   | MathElementType
 
-export interface Heading {
+interface Heading {
   type: 'h'
   level: 1 | 2 | 3
   children: CustomText[]
 }
 
-export interface Paragraph {
+interface Paragraph {
   type: 'p'
   children: CustomText[]
 }
 
-export interface Link {
+interface Link {
   type: 'a'
   href: string
   children: CustomText[]
 }
 
-export interface UnorderedList {
+interface UnorderedList {
   type: 'unordered-list'
   children: ListItem[]
 }
 
-export interface OrderedList {
+interface OrderedList {
   type: 'ordered-list'
   children: ListItem[]
 }
 
-export interface ListItem {
+interface ListItem {
   type: 'list-item'
   children: ListItemText[]
 }
 
-export interface ListItemText {
+interface ListItemText {
   type: 'list-item-child'
   children: CustomText[]
 }
@@ -359,7 +361,8 @@ interface Video {
   state: {
     // The url to the video's location 
     src: string,
-    // Alternative information for the video if the video cannot be viewed
+    // Alternative information for the video
+    // if the video cannot be viewed
     alt: string
   }
 } 
@@ -381,7 +384,8 @@ interface Geogebra {
 interface InputExercise {
   plugin: "inputExercise",
 
-  // The input exercise contains only the response part of the exercise (the task is a separate content)
+  // The input exercise contains only the response part of the
+  // exercise (the task is a separate content)
   state: {
     // response type: either text, number or mathematical expression
     type: string, 
@@ -511,11 +515,11 @@ interface Article {
         state: string
       }
     ],
-    exerciseFolder: relatedContentItemState,
+    exerciseFolder: RelatedContent,
     relatedContent: {
-      articles: []list(relatedContentItemState),
-      courses: []list(relatedContentItemState),
-      videos: []list(relatedContentItemState),
+      articles: RelatedContent[],
+      courses: RelatedContent[],
+      videos: RelatedContent[],
     }),
     sources: [
       {
@@ -524,6 +528,15 @@ interface Article {
       }
     ]
   ),
+}
+
+interface RelatedContent {
+  // ID to Serlo content
+  id: string
+  
+  // Name which shall be displayed
+  title: string
+}
 ```
 * `serloArticleIntroduction` – the introduction of an article
 ```typescript
@@ -565,14 +578,15 @@ interface Blockquote {
 interface Important {
   plugin: "important",
 
-  // important is a rendered as a special box and contains the message as a text plugin
+  // important is a rendered as a special box and
+  // contains the message as a text plugin
   state: {
     plugin: "text", 
     state: {}
   }
 }
 ```
-* `table` – a table
+* `table` – a table stored in the markdown format
 ```typescript
 interface Table {
   plugin: "table",
