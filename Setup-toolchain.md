@@ -30,9 +30,7 @@ asdf list all <tool-name>
 asdf install <tool-name> <version>
 ```
 
-Make yourself familiar on how you can [set a version with asdf](https://asdf-vm.com/guide/getting-started.html#_6-set-a-version). When you use the `asdf local` variant make sure, that you have `.tool-versions` in your global `.gitignore` file.
-
-For installing yarn the necessary command might look like:
+Make yourself familiar on how you can [set a version with asdf](https://asdf-vm.com/guide/getting-started.html#_6-set-a-version). For example for installing yarn the necessary command might look like:
 
 ```sh
 asdf plugin add yarn
