@@ -1,6 +1,7 @@
 ## Necessary tools
 You will need the following tools:
 
+* `docker` and `docker-compose`
 * `nodejs` 
 * `yarn`
 * `rust` (when you work on the repo [database-layer](https://github.com/serlo/database-layer))  
