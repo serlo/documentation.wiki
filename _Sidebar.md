@@ -14,7 +14,6 @@
 # Backend
   * [RoadMap for new Backend Developers](https://github.com/serlo/documentation/wiki/RoadMap-for-new-Backend-Developers)
   * [Database Layer](https://github.com/serlo/documentation/wiki/Database-Layer)
-    * [Database Explained](https://github.com/serlo/documentation/wiki/Database-Explained)
   * [api.serlo.org](https://github.com/serlo/documentation/wiki/Introduction-to-api.serlo.org)
     * [Overview of architecture](https://github.com/serlo/documentation/wiki/Architecture)
     * [How a GraphQL request is resolved](https://github.com/serlo/documentation/wiki/How-a-GraphQL-request-is-resolved)
@@ -32,3 +31,8 @@
 * [Redux process in the Serlo editor](https://github.com/serlo/documentation/wiki/Redux-process-of-the-Serlo-Editor)
 * [The content format of the Serlo editor](https://github.com/serlo/documentation/wiki/Content-format)
 * [How the Serlo Editor is integrated into edu-sharing via LTI](https://github.com/serlo/documentation/wiki/LTI-integration-of-the-Serlo-Editor-in-edu-sharing)
+
+# MySQL Database
+
+* [Introduction](https://github.com/serlo/documentation/wiki/Database)
+* [Database Explained](https://github.com/serlo/documentation/wiki/Database-Explained)
