@@ -1,22 +1,23 @@
-## Necessary tools
-You will need the following tools:
+# Overview: Tools we use in development
 
-* `docker` and `docker-compose`
-* `nodejs` 
-* `yarn`
-* `rust` (when you work on the repo [database-layer](https://github.com/serlo/database-layer))  
+Each repository contains a `README.md` which describes the tools needed for development. Those are mainly:
 
-Take the following versions:
+* `docker` and `docker-compose` 
+* `asdf-vm` (for installing and managing different versions of Node.JS, yarn or rust on your computer)
+* `Google cloud CLI` 
 
-* `nodejs`: Use the most recent version of the version which is mentioned in `package.json` in the keyword `engines` (see https://github.com/serlo/cloudflare-worker/blob/1bcbd91ec943daeecb042937b633c437ed7538c8/package.json#L92-L94 for an example which mentioned `16.x`)
-* `yarn`: Use the most recent version
-* `rust`: Use `stable`
+`asdf-vm` is technically not needed but we highly recommend you using this rool.
 
-See how to install each one of these for your OS.
+# Installing `docker` and `docker-compose`
 
-## Installing asdf
+Follow the following instructions
 
-You could use [asdf-vm](https://asdf-vm.com/) for installing the tools you need (like NodeJS or Rust). Follow the instructions to install `asdf` on their site ["Getting started"](https://asdf-vm.com/guide/getting-started.html#getting-started). 
+* `docker`: https://docs.docker.com/engine/install/
+* `docker-compose`: https://docs.docker.com/compose/install/
+
+# Installing `asdf-vm`
+
+We recommend [asdf-vm](https://asdf-vm.com/) for installing the tools you need (like NodeJS or Rust). Follow the instructions to install `asdf` on their site ["Getting started"](https://asdf-vm.com/guide/getting-started.html#getting-started). 
 
 In order to install a tool you need to run the following commands:
 
@@ -37,22 +38,19 @@ Make yourself familiar on how you can [set a version with asdf](https://asdf-vm.
 asdf plugin add yarn
 asdf list all yarn
 asdf install yarn 1.22.18
-asdf global yarn 1.22.18
 ```
 
-## Cloning the repository
+### Which versions shall I use for each tool?
 
-Clone the repository you want to work in. Follow the instructions in the `README.md` for setting up the work environment.
 
-## Setup of editor
+# Setup of editor
 
-### VSCode 
+## VSCode 
 - TypeScript: https://github.com/serlo/frontend/wiki/VS-Code
 - [Rust plugin](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
 - [Git plugin](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
 
-
-### Intellij 
+## Intellij 
 - [Typescript](https://www.jetbrains.com/help/idea/typescript-support.html)  
 - [GraphQL plugin](https://plugins.jetbrains.com/plugin/8097-graphql)  
 - [Rust plugin](https://www.jetbrains.com/rust/)  
