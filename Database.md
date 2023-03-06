@@ -1,0 +1,1 @@
+Almost all data of Serlo is currently stored in a MySQL database. It is 
