@@ -2,7 +2,7 @@ Almost all data of Serlo is currently stored in a MySQL database. The database i
 
 # How to download anonymized dumps of the database
 
-Each day we store an anonymized dump of the database in the [bucket](https://cloud.google.com/storage/docs/json_api/v1/buckets) `gs://anonymous-data`. In order to access it, you need to have `gsutil` installed. You also need to be logged in with your `@serlo.org` account as well as having access to the bucket. Then you can list the available dumps via `gsutil ls gs://anonymous-data`:
+Each day we store an anonymized dump of the database in the [bucket](https://cloud.google.com/storage/docs/json_api/v1/buckets) `gs://anonymous-data`. In order to access it, you need to have `gsutil` installed (see [How to install Google Cloud CLI](https://github.com/serlo/documentation/wiki/Setup-toolchain#gcloud). You also need to be logged in with your `@serlo.org` account as well as having access to the bucket. Then you can list the available dumps via `gsutil ls gs://anonymous-data`:
 
 ```bash
 $ gsutil ls gs://anonymous-data | tail                                                                          
