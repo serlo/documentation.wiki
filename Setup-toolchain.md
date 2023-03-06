@@ -1,4 +1,4 @@
-# Overview: Tools we use in development
+## Overview: Tools we use in development
 
 Each repository contains a `README.md` which describes the tools needed for development. Those are mainly:
 
@@ -8,14 +8,14 @@ Each repository contains a `README.md` which describes the tools needed for deve
 
 `asdf-vm` is technically not needed but we highly recommend you using this rool.
 
-# Installing `docker` and `docker-compose`
+## Installing `docker` and `docker-compose`
 
 Follow the following instructions
 
 * `docker`: https://docs.docker.com/engine/install/
 * `docker-compose`: https://docs.docker.com/compose/install/
 
-# Installing `asdf-vm`
+## Installing `asdf-vm`
 
 We recommend [asdf-vm](https://asdf-vm.com/) for installing the tools you need (like NodeJS or Rust). Follow the instructions to install `asdf` on their site ["Getting started"](https://asdf-vm.com/guide/getting-started.html#getting-started). 
 
@@ -40,7 +40,7 @@ asdf list all yarn
 asdf install yarn 1.22.18
 ```
 
-## Which versions shall I use for each tool?
+### Which versions shall I use for each tool?
 
 Each repository contains a `.tool-versions` file which describes which version of which tool is needed in development. Install the versions of each tool which is defined there. For example when `.tool-versions` is
 
@@ -57,14 +57,18 @@ you need to install `nodejs` in version `18.14.0` and `yarn` in version `1.22.19
 * `yarn`: Use the most recent version
 * `rust`: Use `stable`
 
-# Setup of editor
+## Installing Google Cloud CLI
 
-## VSCode 
+Follow the instructions at https://cloud.google.com/sdk/docs/install to install the Google Cloud CLI. Use [`gcloud auth login`](https://cloud.google.com/sdk/gcloud/reference/auth/login) to login with your `@serlo.org` account.
+
+## Setup of editor
+
+### VSCode 
 - TypeScript: https://github.com/serlo/frontend/wiki/VS-Code
 - [Rust plugin](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
 - [Git plugin](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
 
-## Intellij 
+### Intellij 
 - [Typescript](https://www.jetbrains.com/help/idea/typescript-support.html)  
 - [GraphQL plugin](https://plugins.jetbrains.com/plugin/8097-graphql)  
 - [Rust plugin](https://www.jetbrains.com/rust/)  
