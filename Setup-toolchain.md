@@ -53,6 +53,9 @@ you need to install `nodejs` in version `18.14.0` and `yarn` in version `1.22.19
 
 *Note: We are in the middle of adding `.tool-versions` to the repositories. In case there is no `.tool-versions` file you need to install:*
 
+* `nodejs`: Use the most recent version of the version which is mentioned in `package.json` in the keyword `engines` (see https://github.com/serlo/cloudflare-worker/blob/1bcbd91ec943daeecb042937b633c437ed7538c8/package.json#L92-L94 for an example which mentioned 16.x)
+* `yarn`: Use the most recent version
+* `rust`: Use `stable`
 
 # Setup of editor
 
