@@ -57,7 +57,7 @@ you need to install `nodejs` in version `18.14.0` and `yarn` in version `1.22.19
 * `yarn`: Use the most recent version
 * `rust`: Use `stable`
 
-## Installing Google Cloud CLI <span id="gcloud"></span>
+<h2 id="gcloud">Installing Google Cloud CLI</h2>
 
 Follow the instructions at https://cloud.google.com/sdk/docs/install to install the Google Cloud CLI. Use [`gcloud auth login`](https://cloud.google.com/sdk/gcloud/reference/auth/login) to login with your `@serlo.org` account.
 
