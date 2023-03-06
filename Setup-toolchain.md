@@ -40,7 +40,18 @@ asdf list all yarn
 asdf install yarn 1.22.18
 ```
 
-### Which versions shall I use for each tool?
+## Which versions shall I use for each tool?
+
+Each repository contains a `.tool-versions` file which describes which version of which tool is needed in development. Install the versions of each tool which is defined there. For example when `.tool-versions` is
+
+```
+yarn 1.22.19
+nodejs 18.14.0
+```
+
+you need to install `nodejs` in version `18.14.0` and `yarn` in version `1.22.19`.
+
+*Note: We are in the middle of adding `.tool-versions` to the repositories. In case there is no `.tool-versions` file you need to install:*
 
 
 # Setup of editor
