@@ -15,7 +15,6 @@ The switch has not been made completely yet, so serlo.org is still sticking arou
 * [Frontend](https://github.com/serlo/frontend)
 * [Api](https://github.com/serlo/api.serlo.org)
 * [Cloudflare Worker](https://github.com/serlo/cloudflare-worker)
-* [serlo.org](https://github.com/serlo/serlo.org-legacy)
 * [Database Layer](https://github.com/serlo/database-layer)
 
 # Legacy Infrastructure (not used any more)
