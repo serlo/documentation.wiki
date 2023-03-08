@@ -1,3 +1,14 @@
+## Motivation behind the recommendations
+On the one hand, we want to limit the “default” choices in order to
+
+* enable knowledge sharing
+* make transitions between projects easy
+* retain productivity when involved developers change
+
+On the other hand, we want developers to be able to pick the right tool for the job and don’t feel constrained in their technology choices.
+
+Therefore, we came up with a list of default choices that should be used for new projects (taking the knowledge & interest of the current devs into account). If you want to deviate from that list, you should have valid reasons for that and discuss it with the software team.
+
 ## Backend
 * TypeScript
   * Express as framework
