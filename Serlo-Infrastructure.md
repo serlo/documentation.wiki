@@ -12,10 +12,11 @@ We made this switch for a plethora of reasons:
 The switch has not been made completely yet, so serlo.org is still sticking around for now. Currently, the Cloudfare worker decides which request is routed via serlo.org and which is going through the api. However, we are working on eliminating serlo.org as soon as possible.
 
 # List of repositories belonging to this project
-* [Frontend](https://github.com/serlo/frontend)
-* [Api](https://github.com/serlo/api.serlo.org)
-* [Cloudflare Worker](https://github.com/serlo/cloudflare-worker)
-* [Database Layer](https://github.com/serlo/database-layer)
+
+* [`frontend`](https://github.com/serlo/frontend)
+* [`api.serlo.org`](https://github.com/serlo/api.serlo.org)
+* [`cloudflare-worker`](https://github.com/serlo/cloudflare-worker)
+* [`database-layer`](https://github.com/serlo/database-layer)
 
 # Legacy Infrastructure (not used any more)
 Formerly, all requests would go through a monolith written in php (repo [`serlo.org-legacy`](https://github.com/serlo/serlo.org-legacy)). The path of a request would look like this:
