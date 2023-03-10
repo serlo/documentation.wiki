@@ -97,7 +97,7 @@ export function Document<K extends string = string>(
 
   return <InnerDocument scope={scope} {...rest} />
 }
-`
+```
 
 `SubDocument`: Each plugin represents an entity / block which can be rendered independently. Thus we can say that each plugin represents a “sub document” (a child of a document). The sub document is the react component which renders a plugin. It contains the plugin-toolbar and the plugin settings. 
 
