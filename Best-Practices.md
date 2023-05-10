@@ -8,7 +8,43 @@ Samer Buna
 
 ### Git Messages
 * [Commit messages guideline](https://gist.github.com/robertpainsi/b632364184e70900af4ab688decf6f53)  
-* [conventional messages](https://www.conventionalcommits.org/en/v1.0.0/#summary)  
+* [conventional messages](https://www.conventionalcommits.org/en/v1.0.0/#summary)
+
+### Order source files from abstract to concrete
+
+We follow the coding style that source code should be ordered (when possible) from abstract to concrete. An alternative description for this rules: Start with the most general concepts and go then to the concepts it depends on and then to those dependents. Example:
+
+``` typescript
+/* ✅ Good */
+function main() {
+  do_stuff()
+}
+
+function do_stuff() {
+  do_more_concrete_stuff()
+}
+
+function do_more_concrete_stuff() {
+  partey()
+}
+```
+
+What we do not want to do:
+
+``` typescript
+/* ❌ Bad */
+function do_more_concrete_stuff() {
+  partey()
+}
+
+function do_stuff() {
+  do_more_concrete_stuff()
+}
+
+function main() {
+  do_stuff()
+}
+```
 
 ## TypeScript / JavaScript
 ### Testing
