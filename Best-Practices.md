@@ -12,7 +12,7 @@ Samer Buna
 
 ### Order source files from abstract to concrete
 
-We follow the coding style that source code should be ordered (when possible) from abstract to concrete. An alternative description for this rules: Start with the most general concepts and go then to the concepts it depends on and then to those dependents. Example:
+In the last years the best practice developed at Serlo that we order code in source files from abstract to concrete, from general concepts to more specialized concepts (the general concepts depend on). Here concepts mean software structures like functions, classes, structures, etc. So always start with the most general concept and then go to its dependent concepts. Thus we find the source code more readable and understandable. Example:
 
 ``` typescript
 /* ✅ Good */
