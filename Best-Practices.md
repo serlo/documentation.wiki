@@ -52,6 +52,4 @@ function main() {
 
 ## Rust
 ### Take care that in `assert_eq()` the left value is the expected one
-In order for us to better understand the code we follow the convention that the left value in `assert_eq` is the expected and the right value is the actual one. To quote ChatGPT:
-
-> In Rust, when using the `assert_eq!()` macro, there is no strict convention on which value should be on the left and which should be on the right. However, it is common practice to put the expected value on the left and the actual value on the right. This practice is mainly for readability purposes and to make it clear to other developers what the expected outcome is.
+In order for us to better understand the code we follow the convention that the left value in `assert_eq` and `assert_neq` is the actual and the right value is the expected one.
