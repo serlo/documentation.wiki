@@ -14,7 +14,7 @@ Im Folgenden beschreiben wir, wie das Single Sign-On getestet werden kann.
 3. Auf [serlo-staging.dev](https://serlo-staging.dev) sehen Sie, dass Sie nicht mehr eingeloggt sind.
 
 ## Von NBP-AAI auf Serlo-Webseite 
-1. Loggen Sie sich auf NBP-AAI sich aus.
+1. Loggen Sie sich auf NBP-AAI aus.
 2. Dann sehen Sie auf [serlo-staging.dev](https://serlo-staging.dev), dass Sie nicht mehr eingeloggt sind.
 
 # Anmerkungen:
