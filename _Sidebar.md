@@ -5,7 +5,6 @@
 * [Setup of the toolchain](https://github.com/serlo/documentation/wiki/Setup-toolchain)
 * [Best Practices](https://github.com/serlo/documentation/wiki/Best-Practices)
 
-
 # Public APIs
 
 * [How to embed Serlo content via an iframe](https://github.com/serlo/documentation/wiki/iframe-API)
@@ -36,3 +35,6 @@
 
 * [Introduction](https://github.com/serlo/documentation/wiki/Database)
 * [Database Explained](https://github.com/serlo/documentation/wiki/Database-Explained)
+
+# Single Sign-On
+* [SSO zwischen serlo.org und DigitalerBildungsraum](https://github.com/serlo/documentation/wiki/SSO)
