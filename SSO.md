@@ -1,4 +1,4 @@
-Im Folgenden beschreiben wir, wie unser Prototyp zum Single Sign-On getestet werden kann.
+Im Folgenden beschreiben wir, wie das Single Sign-On getestet werden kann.
 
 # Login
 1. Öffnen Sie [serlo-staging.dev/auth/login](https://serlo-staging.dev/auth/login) in Ihrem Browser und klicken Sie auf "Mit NBP Account anmelden".
