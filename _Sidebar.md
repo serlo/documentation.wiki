@@ -37,4 +37,4 @@
 * [Database Explained](https://github.com/serlo/documentation/wiki/Database-Explained)
 
 # Single Sign-On
-* [SSO zwischen serlo.org und DigitalerBildungsraum](https://github.com/serlo/documentation/wiki/SSO)
+* [SSO zwischen serlo.org und Digitalem Bildungsraum](https://github.com/serlo/documentation/wiki/SSO)
