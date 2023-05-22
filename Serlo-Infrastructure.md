@@ -18,7 +18,7 @@ The switch has not been made completely yet, so serlo.org is still sticking arou
 * [`cloudflare-worker`](https://github.com/serlo/cloudflare-worker)
 * [`database-layer`](https://github.com/serlo/database-layer)
 
-## <span id="changelog">How we publish our services? Where can I find a changelog?</span>
+## How we publish our services? Where can I find a changelog?
 
 ### `frontend` / `cloudflare-worker`
 
