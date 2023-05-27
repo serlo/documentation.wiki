@@ -23,7 +23,7 @@ Im Folgenden beschreiben wir, wie das Single Sign-On getestet werden kann.
 ## Von Serlo-Webseite auf NBP-AAI
 1. Wenn Sie auf [serlo-staging.dev](https://serlo-staging.dev) auf Ihrem Avatar den Mauspointer legen und dann auf "Abmelden" klicken, werden Sie auf NBP-AAI weitergeleitet.
 
-<img width="35%" alt="Serlo Menu mit Abmelden-Button" src="https://github.com/serlo/documentation/assets/45924645/7fbe4fd7-72fe-4c65-8285-680aa5ffbd80">
+<img width="70%" alt="Serlo Menu mit Abmelden-Button" src="https://github.com/serlo/documentation/assets/45924645/e9fc464c-c876-41da-b867-16d3b832163d">
 
 2. Wenn Sie Klicken auf 'Logout' klicken, dann bekommen Sie die Meldung, dass es erfolgreich war.
 
@@ -35,7 +35,7 @@ Im Folgenden beschreiben wir, wie das Single Sign-On getestet werden kann.
 
 ## Von NBP-AAI auf Serlo-Webseite 
 1. Loggen Sie sich auf NBP-AAI aus.
-<img width="35%" alt="Menu bei NBP-AAI mit Logout-Button" src="https://github.com/serlo/documentation/assets/45924645/e9fc464c-c876-41da-b867-16d3b832163d">
+<img width="75%" alt="Menu bei NBP-AAI mit Logout-Button" src="https://github.com/serlo/documentation/assets/45924645/e9fc464c-c876-41da-b867-16d3b832163d">
 
 2. Dann sehen Sie auf [serlo-staging.dev](https://serlo-staging.dev), dass Sie nicht mehr eingeloggt sind.
 
