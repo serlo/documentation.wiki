@@ -1,162 +1,338 @@
-This Wiki page is Work In Progress! 
+# Metadata API
 
-# Metadata Format
+The Metadata API can be accessed via our GraphQl endpoint: `https://api.serlo.org/graphql`. 
 
-We use the specification [Allgemeines Metadatenprofil für Bildungsressourcen (AMB)](https://github.com/dini-ag-kim/amb) to describe our learning resources. It uses [JSON-LD](https://json-ld.org/) as a format with [schema.org](https://schema.org/) as the main vocabulary. For example, the metadata for the article ["Addition"](https://de.serlo.org/mathe/1495/addition) could look like the following:
+## Understanding the Request Payload
+
+The request payload of the underlying RUST service that serves the metadata of our educational resources is structured as follows:
+
+```GraphQl
+type Payload {
+  first: Int!
+  after: Int
+  instance: String
+  modifiedAfter: DateTime
+}
+```
+
+
+Here's a brief explanation of each field:
+
+- `first`: This is the number of records you want to fetch in one request. The maximum value for this field is 10,000.
+- `after`: This is an optional field. If provided, the API will return records after this ID.
+- `instance`: This is also an optional field. If provided, the API will return records for the specified instance.
+- `modified_after`: This is another optional field. If provided, the API will return records that were modified after the specified date and time.
+
+## Querying the API
+
+You can query the API using a GraphQL query. Here's an example of how you can do it using `curl`:
+
+```bash
+curl -X POST \
+-H "Content-Type: application/json" \
+-d '{
+  "query": "query($first: Int, $after: String, $instance: String, $modifiedAfter: String) { metadata { entities(first: $first, after: $after, instance: $instance, modifiedAfter: $modifiedAfter) { nodes } } }",
+  "variables": {
+    "first": 10,
+    "after": "1234",
+    "instance": "de",
+    "modifiedAfter": "2023-05-17T00:00:00Z"
+  }
+}' \
+https://api.serlo.org/graphql
+```
+
+In this example, we're fetching the first 10 records after the record with ID `1234` for the `de` instance that were modified after `2023-05-17T00:00:00Z`.
+
+### Querying in Python
+
+The following shows an example of how a request in Python could look like:
+
+```Python
+import requests
+
+payload = {
+    "first": 10,
+}
+
+response = requests.post(
+    "https://api.serlo.org/graphql",
+    headers={"Content-Type": "application/json"},
+    json={
+        "query": """
+        query($first: Int) {
+            metadata {
+                entities(first: $first) {
+                    nodes
+                }
+            }
+        }
+    """,
+        "variables": {
+            "first": payload["first"],
+        },
+    },
+)
+
+print(response.json())
+```
+
+
+## Tips for API consumer
+
+- Start with a small value for `first` to test your query and then gradually increase it.
+- Use the `after` field to paginate through the records.
+- Use the `instance` and `modified_after` fields to filter the records.
+- Ensure you don't have duplicated records.
+- Store the date of when you queried the database for the last time and have a CRON job run every few weeks with `modified_after` set to said date. That way, you'll only get entities that have changed, or were added since your last request.
+- Always check the API response for errors. If there's an error, the API will return an `errors` field in the response.
+
+## Metadata format and response
+As we wanted to base the Metadata API on a good standard that can be widely adopted by the education community, we helped draft the "Allgemeines Metadatenprofil für Bildungsressourcen" [AMB](https://dini-ag-kim.github.io/amb/draft) standard. It translates to "general metadata profile for educational resources" and is based on schema.org and JSON-LD.
+In summary, it is a metadata standard for learning resources and designed to provide a structured, universal way to describe and categorize learning resources, making them easier to find, parse and use. The following is a brief summary and description of each property in the AMB standard and schema.org that we are returning. 
+
+[@context](https://dini-ag-kim.github.io/amb/draft/#context)
+This property provides the context for interpreting the JSON-LD document. It includes the language, vocabulary, and definitions for the type and id properties.
+
+[id](https://dini-ag-kim.github.io/amb/draft/#id)
+This property is a unique identifier for the learning resource. It is a URL that points to the resource.
+
+[type](https://dini-ag-kim.github.io/amb/draft/#type)
+This property specifies the type of the learning resource. It can be an array of types. It's vocabulary is defined by the [LearningResource](https://schema.org/LearningResource) and classes of (CreativeWork)[https://schema.org/CreativeWork] of schema.org.
+
+[creator](https://dini-ag-kim.github.io/amb/draft/#creator)
+This property describes the creator(s) of the learning resource. Each creator is an object with properties for id, name, type, and affiliation. The [affiliation](https://dini-ag-kim.github.io/amb/draft/#affiliation) is another object that describes the organization the creator is affiliated with. We are always returning the following object here
 
 ```JSON
-"@context": [
-  "https://w3id.org/kim/lrmi-profile/draft/context.jsonld",
-  {
-    "@language": "de",
-    "@vocab": "http://schema.org/",
-    "type": "@type",
-    "id": "@id"
-  }
-],
-"id": "https://serlo.org/1495",
-"type": [ "LearningResource", "Article" ],
-"creator": [
-  {
-    "id": "https://serlo.org/324",
-    "name": "122d486a",
-    "type": "Person",
-    "affiliation": {
-      "id": "https://serlo.org/#organization",
-      "type": "Organization",
-      "name": "Serlo Education e.V.",
-    }
-  },
-  {
-    "id": "https://serlo.org/15491",
-    "name": "125f4a84",
-    "type": "Person",
-    "affiliation": {
-      "id": "https://serlo.org/#organization",
-      "type": "Organization",
-      "name": "Serlo Education e.V.",
-    }
-  },
-  {
-    "id": "https://serlo.org/22573",
-    "name": "12600e93",
-    "type": "Person",
-    "affiliation": {
-      "id": "https://serlo.org/#organization",
-      "type": "Organization",
-      "name": "Serlo Education e.V.",
-    }
-  },
-  {
-    "id": "https://serlo.org/1",
-    "name": "admin",
-    "type": "Person",
-    "affiliation": {
-      "id": "https://serlo.org/#organization",
-      "type": "Organization",
-      "name": "Serlo Education e.V.",
-    }
-  },
-  {
-    "id": "https://serlo.org/6",
-    "name": "12297c72",
-    "type": "Person",
-    "affiliation": {
-      "id": "https://serlo.org/#organization",
-      "type": "Organization",
-      "name": "Serlo Education e.V.",
-    }
-  },
-  {
-    "id": "https://serlo.org/677",
-    "name": "124902c9",
-    "type": "Person",
-    "affiliation": {
-      "id": "https://serlo.org/#organization",
-      "type": "Organization",
-      "name": "Serlo Education e.V.",
-    }
-  },
-  {
-    "id": "https://serlo.org/15473",
-    "name": "125f3e12",
-    "type": "Person",
-    "affiliation": {
-      "id": "https://serlo.org/#organization",
-      "type": "Organization",
-      "name": "Serlo Education e.V.",
-    }
-  },
-  {
-    "id": "https://serlo.org/15478",
-    "name": "125f467c",
-    "type": "Person",
-    "affiliation": {
-      "id": "https://serlo.org/#organization",
-      "type": "Organization",
-      "name": "Serlo Education e.V.",
-    }
-  },
-
-  {
-    "id": "https://serlo.org/27689",
-    "name": "1268a3e2",
-    "type": "Person",
-    "affiliation": {
-      "id": "https://serlo.org/#organization",
-      "type": "Organization",
-      "name": "Serlo Education e.V.",
-    }
-  },
-],
-"dateCreated": "2014-03-01T20:36:44+00:00",
-"dateModified": "2014-10-31T15:56:50+00:00",
-"headline": "Addition",
-"identifier": {
-  "type": "PropertyValue",
-  "propertyID": "UUID",
-  "value": 1495
-},
-"isAccessibleForFree": true,
-"isFamilyFriendly": true,
-"inLanguage": [ "de" ],
-"interactivityType": { "id": "http://purl.org/dcx/lrmi-vocabs/interactivityType/active" },
-"learningResourceType": [
-  { "id": "http://w3id.org/openeduhub/vocabs/learningResourceType/text" },
-  { "id": "http://w3id.org/openeduhub/vocabs/learningResourceType/worksheet" },
-  { "id": "http://w3id.org/openeduhub/vocabs/learningResourceType/course" },
-  { "id": "http://w3id.org/openeduhub/vocabs/learningResourceType/web_page" },
-  { "id": "http://w3id.org/openeduhub/vocabs/learningResourceType/wiki" },
-],
-"license": { "id": "https://creativecommons.org/licenses/by-sa/4.0/" },
-"mainEntityOfPage": {
-  "id": "https://serlo.org/metadata-api",
-  "provider": {
-     "id": "https://serlo.org/#organization",
-     "type": "Organization",
-     "name": "Serlo Education e.V."
-  },
-},
-"maintainer": {
+{
   "id": "https://serlo.org/#organization",
   "type": "Organization",
   "name": "Serlo Education e.V.",
-},
-"name": "Addition",
-"isPartOf": [
-  { "id": "https://serlo.org/1292" },
-  { "id": "https://serlo.org/16072" },
-  { "id": "https://serlo.org/16174" },
-  { "id": "https://serlo.org/33119" },
-  { "id": "https://serlo.org/34743" },
-  { "id": "https://serlo.org/34744" },
-],
-"publisher": [
-  {
+}
+```
+
+[dateCreated](https://dini-ag-kim.github.io/amb/draft/#dateCreated)
+This property specifies the date the learning resource was created.
+
+[dateModified](https://dini-ag-kim.github.io/amb/draft/#dateModified)
+This property specifies the date the learning resource was last modified.
+
+[headline](https://schema.org/headline)
+This schema.org property provides a headline/title for the learning resource.
+
+[identifier](https://schema.org/identifier)
+This schema.org property provides an additional identifier for the learning resource. It is an object with properties for type, propertyID, and value.
+
+[isAccessibleForFree](https://dini-ag-kim.github.io/amb/draft/#isAccessibleForFree)
+This property indicates whether the learning resource is accessible for free. For Serlo content, this will always be true!
+
+[isFamilyFriendly](https://schema.org/isFamilyFriendly)
+This property indicates whether the learning resource is family-friendly. For Serlo content, this will also always be true!
+
+[inLanguage](https://dini-ag-kim.github.io/amb/draft/#inLanguage)
+This property specifies the language(s) of the learning resource as an array.
+
+[learningResourceType](https://dini-ag-kim.github.io/amb/draft/#learningResourceType)
+This property describes the type of learning resource. It is an array of objects, each with an id property that points to a definition of the resource type. The vocabulary for it is defined in the [OpenEduHub resource type](https://vocabs.openeduhub.de/w3id.org/openeduhub/vocabs/learningResourceType/index.html) and [Hochschulcampus resource type](https://skohub.io/dini-ag-kim/hcrt/heads/master/w3id.org/kim/hcrt/scheme.en.html).
+
+[license](https://dini-ag-kim.github.io/amb/draft/#license)
+This property describes the license under which the learning resource is distributed. For the Serlo Metadata API, every entity is licensed under [Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
+
+[mainEntityOfPage](https://dini-ag-kim.github.io/amb/draft/#mainEntityOfPage)
+This property points to the main entity of the page that the learning resource is part of. It is an array of objects, each with an id property that points to the main entity, and a provider property.
+
+[maintainer](https://schema.org/maintainer)
+This property describes the maintainer of the learning resource. In our API, it always has the same structure and content as the `affiliation` of the creator field seen above.
+
+[name](https://dini-ag-kim.github.io/amb/draft/#name)
+This property provides a name for the learning resource. 
+
+[isPartOf](https://dini-ag-kim.github.io/amb/draft/#isPartOf)
+This property describes the larger resource(s) that the learning resource is part of. It is an array of objects, each with an id property that points to the larger resource.
+
+[publisher](https://dini-ag-kim.github.io/amb/draft/#publisher)
+This property describes the publisher(s) of the learning resource. Each publisher is an object with properties for id, type, and name. In our API, it always has the same structure and content as the `affiliation` of the creator field seen above.
+
+[version](https://schema.org/version)
+This property provides a version identifier for the learning resource.
+
+## Sample response
+
+The following shows a complete example of how the response of a query for an article on [Addition](https://serlo.org/1495) could look like.
+
+```JSON
+{
+  "@context": [
+    "https://w3id.org/kim/amb/context.jsonld",
+    {
+      "@language": "de",
+      "@vocab": "http://schema.org/",
+      "type": "@type",
+      "id": "@id"
+    }
+  ],
+  "id": "https://serlo.org/1495",
+  "type": [ "LearningResource", "Article" ],
+  "creator": [
+    {
+      "id": "https://serlo.org/324",
+      "name": "122d486a",
+      "type": "Person",
+      "affiliation": {
+        "id": "https://serlo.org/#organization",
+        "type": "Organization",
+        "name": "Serlo Education e.V.",
+      }
+    },
+    {
+      "id": "https://serlo.org/15491",
+      "name": "125f4a84",
+      "type": "Person",
+      "affiliation": {
+        "id": "https://serlo.org/#organization",
+        "type": "Organization",
+        "name": "Serlo Education e.V.",
+      }
+    },
+    {
+      "id": "https://serlo.org/22573",
+      "name": "12600e93",
+      "type": "Person",
+      "affiliation": {
+        "id": "https://serlo.org/#organization",
+        "type": "Organization",
+        "name": "Serlo Education e.V.",
+      }
+    },
+    {
+      "id": "https://serlo.org/1",
+      "name": "admin",
+      "type": "Person",
+      "affiliation": {
+        "id": "https://serlo.org/#organization",
+        "type": "Organization",
+        "name": "Serlo Education e.V.",
+      }
+    },
+    {
+      "id": "https://serlo.org/6",
+      "name": "12297c72",
+      "type": "Person",
+      "affiliation": {
+        "id": "https://serlo.org/#organization",
+        "type": "Organization",
+        "name": "Serlo Education e.V.",
+      }
+    },
+    {
+      "id": "https://serlo.org/677",
+      "name": "124902c9",
+      "type": "Person",
+      "affiliation": {
+        "id": "https://serlo.org/#organization",
+        "type": "Organization",
+        "name": "Serlo Education e.V.",
+      }
+    },
+    {
+      "id": "https://serlo.org/15473",
+      "name": "125f3e12",
+      "type": "Person",
+      "affiliation": {
+        "id": "https://serlo.org/#organization",
+        "type": "Organization",
+        "name": "Serlo Education e.V.",
+      }
+    },
+    {
+      "id": "https://serlo.org/15478",
+      "name": "125f467c",
+      "type": "Person",
+      "affiliation": {
+        "id": "https://serlo.org/#organization",
+        "type": "Organization",
+        "name": "Serlo Education e.V.",
+      }
+    },
+
+    {
+      "id": "https://serlo.org/27689",
+      "name": "1268a3e2",
+      "type": "Person",
+      "affiliation": {
+        "id": "https://serlo.org/#organization",
+        "type": "Organization",
+        "name": "Serlo Education e.V.",
+      }
+    },
+  ],
+  "dateCreated": "2014-03-01T20:36:44+00:00",
+  "dateModified": "2014-10-31T15:56:50+00:00",
+  "headline": "Addition",
+  "identifier": {
+    "type": "PropertyValue",
+    "propertyID": "UUID",
+    "value": 1495
+  },
+  "isAccessibleForFree": true,
+  "isFamilyFriendly": true,
+  "inLanguage": [ "de" ],
+  "learningResourceType": [
+    { "id": "http://w3id.org/openeduhub/vocabs/learningResourceType/text" },
+    { "id": "http://w3id.org/openeduhub/vocabs/learningResourceType/worksheet" },
+    { "id": "http://w3id.org/openeduhub/vocabs/learningResourceType/course" },
+    { "id": "http://w3id.org/openeduhub/vocabs/learningResourceType/web_page" },
+    { "id": "http://w3id.org/openeduhub/vocabs/learningResourceType/wiki" },
+  ],
+  "license": { "id": "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "mainEntityOfPage": [{
+    "id": "https://serlo.org/metadata-api",
+    "provider": {
+       "id": "https://serlo.org/#organization",
+       "type": "Organization",
+       "name": "Serlo Education e.V."
+    },
+  }],
+  "maintainer": {
     "id": "https://serlo.org/#organization",
     "type": "Organization",
     "name": "Serlo Education e.V.",
-  }
-],
-"version": "https://serlo.org/32614"
+  },
+  "name": "Addition",
+  "isPartOf": [
+    { "id": "https://serlo.org/1292" },
+    { "id": "https://serlo.org/16072" },
+    { "id": "https://serlo.org/16174" },
+    { "id": "https://serlo.org/33119" },
+    { "id": "https://serlo.org/34743" },
+    { "id": "https://serlo.org/34744" },
+  ],
+  "publisher": [
+    {
+      "id": "https://serlo.org/#organization",
+      "type": "Organization",
+      "name": "Serlo Education e.V.",
+    }
+  ],
+  "version": "https://serlo.org/32614"
+}
 ```
+
+
+## License: CC BY-SA 4.0
+
+The metadata API uses the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) license. This is a human-readable summary of the license:
+
+### You are free to
+- **Share** — copy and redistribute the material in any medium or format
+- **Adapt** — remix, transform, and build upon the material for any purpose, even commercially.
+
+The licensor cannot revoke these freedoms as long as you follow the license terms.
+
+### Under the following terms
+
+- **Attribution** — You must give appropriate credit to Serlo Education e.V., provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+- **ShareAlike** — If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.
+- **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
+
+For API consumers, this means that you can use and adapt the data from the API for any purpose, including commercial purposes, as long as you provide appropriate credit and distribute your contributions under the same license. You also cannot apply any additional legal or technological restrictions that would prevent others from doing anything the license permits.
