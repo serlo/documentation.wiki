@@ -24,7 +24,7 @@ Here's a brief explanation of each field:
 - `first`: This is the number of records you want to fetch in one request. The maximum value for this field is 10,000.
 - `after`: This is an optional field. If provided, the API will return records after this ID.
 - `instance`: This is also an optional field. If provided, the API will return records for the specified instance.
-- `modified_after`: This is another optional field. If provided, the API will return records that were modified after the specified date and time. The format must be the in the ISO 8601 datetime format `YYYY-MM-DDTHH:MM:SSZ`
+- `modified_after`: This is another optional field. If provided, the API will return records that were modified after the specified date and time. The string must be the in the ISO 8601 datetime format `YYYY-MM-DDTHH:MM:SSZ`
 
 ## Querying the API
 
