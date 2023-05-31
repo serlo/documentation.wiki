@@ -46,18 +46,16 @@ This object tells you whether there are more records to fetch and provides a cur
 You can query the API using a GraphQL query. Here's an example of how you can do it using `curl`:
 
 ```bash
-curl -X POST \
--H "Content-Type: application/json" \
--d '{
-  "query": "query($first: Int, $after: String, $instance: String, $modifiedAfter: String) { metadata { entities(first: $first, after: $after, instance: $instance, modifiedAfter: $modifiedAfter) { nodes } } }",
-  "variables": {
-    "first": 10,
-    "after": "1234",
-    "instance": "de",
-    "modifiedAfter": "2023-05-17T00:00:00Z"
-  }
-}' \
-https://api.serlo.org/graphql
+curl --location 'https://api.serlo.org/graphql' \
+--header 'Content-Type: application/json' \
+--data '{
+    "query": "query($first: Int, $after: String, $instance: Instance, $modifiedAfter: String) { metadata { entities(first: $first, after: $after, instance: $instance, modifiedAfter: $modifiedAfter) { nodes } } }",
+    "variables": {
+        "first": 10,
+        "instance": "de",
+        "modifiedAfter": "2023-05-17T00:00:00Z"
+    }
+}'
 ```
 
 In this example, we're fetching the first 10 records after the record with ID `1234` for the `de` instance that were modified after `2023-05-17T00:00:00Z`.
