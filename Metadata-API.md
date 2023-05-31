@@ -1,6 +1,9 @@
 # Metadata API
 
-The Metadata API can be accessed via our GraphQl endpoint: `https://api.serlo.org/graphql`. 
+The Metadata API can be accessed via our GraphQL API.
+
+## How to access our GraphQL API  
+TODO (better description): It can be accessed via a POST request at `https://api.serlo.org/graphql` with a GraphQL request as it is described in https://graphql.org/learn/serving-over-http/#post-request. You can test your query at https://api.serlo.org/___graphql.
 
 ## Understanding the Request Payload
 
