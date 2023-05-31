@@ -3,28 +3,43 @@
 The Metadata API can be accessed via our GraphQL API.
 
 ## How to access our GraphQL API  
-TODO (better description): It can be accessed via a POST request at `https://api.serlo.org/graphql` with a GraphQL request as it is described in https://graphql.org/learn/serving-over-http/#post-request. You can test your query at https://api.serlo.org/___graphql.
+The Serlo GraphQL API is a powerful tool that allows you to fetch data of our educational resources. It is accessible via a POST request to `https://api.serlo.org/graphql`. The body of the request should contain a GraphQL query as described in the [official GraphQL documentation](https://graphql.org/learn/serving-over-http/#post-request).
 
-## Understanding the Request Payload
+To test and refine your queries, you can use our interactive GraphQL playground at `https://api.serlo.org/___graphql`. This tool provides a user-friendly interface for building queries, exploring the schema, and viewing the returned data.
+
+## Understanding the Request Payload and Pagination
 
 The request payload of the underlying RUST service that serves the metadata of our educational resources is structured as follows:
 
 ```GraphQl
 type Payload {
   first: Int!
-  after: Int
-  instance: String
-  modifiedAfter: DateTime
+  after: String
+  instance: Instance
+  modifiedAfter: String
 }
 ```
 
+Here's a detailed explanation of each field:
 
-Here's a brief explanation of each field:
+- `first`: This is the number of records you want to fetch in one request. The maximum value for this field is 500 at the time of writing. This field is crucial for implementing pagination in your queries. By adjusting the `first` parameter, you can control the number of records fetched in each request.
 
-- `first`: This is the number of records you want to fetch in one request. The maximum value for this field is 10,000.
-- `after`: This is an optional field. If provided, the API will return records after this ID.
-- `instance`: This is also an optional field. If provided, the API will return records for the specified instance.
-- `modified_after`: This is another optional field. If provided, the API will return records that were modified after the specified date and time. The string must be the in the ISO 8601 datetime format `YYYY-MM-DDTHH:MM:SSZ`
+- `after`: This is an optional field. If provided, the API will return records with a higher id as specified by the `after` property. This is also known as a cursor and in conjunction with `first`, you can implement so called cursor-based pagination. For example, to fetch the first 10 records, you would set `first` to 10. To fetch the next 10 records, you would leave `first`unchanged and set `after` to the id of the last record you fetched.
+
+- `instance`: This is also an optional field. If provided, the API will return records for the specified instance. The `instance` field is of type `Instance` as defined in your GraphQL schema. Specify either `de` | `en` | `es`.
+
+- `modifiedAfter`: This is another optional field. If provided, the API will return records that were modified after the specified date and time. The string must be in the ISO 8601 datetime format `YYYY-MM-DDTHH:MM:SSZ`.
+
+The GraphQL API returns a `hasNextPage` object that helps you navigate through the data. It has the following interface:
+
+```GraphQl
+type HasNextPageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+}
+```
+
+This object tells you whether there are more records to fetch and provides a cursor to the last fetched record (`endCursor`). You can use this cursor as the `after` parameter in your next query to continue fetching records from where you left off. This way, you can efficiently paginate through large sets of data while respecting the limit of `first` and without overloading the server or the client.
 
 ## Querying the API
 
@@ -339,3 +354,52 @@ The licensor cannot revoke these freedoms as long as you follow the license term
 - **No additional restrictions** — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
 
 For API consumers, this means that you can use and adapt the data from the API for any purpose, including commercial purposes, as long as you provide appropriate credit and distribute your contributions under the same license. You also cannot apply any additional legal or technological restrictions that would prevent others from doing anything the license permits.
+
+## Publisher API Documentation
+
+### Overview
+
+The Publisher API is a part of the Metadata API that provides information about the publisher of the content. You can use it to retrieve information about Serlo.
+
+### Querying the Publisher API
+
+You can query the Publisher API using the `publisher` field in your GraphQL query. Here's an example:
+
+```graphql
+query {
+  metadata {
+    publisher
+  }
+}
+```
+
+This query will return an object with metadata about us.
+
+### Response
+The response from the Publisher API includes following constant JSON response.
+
+```json
+{
+  "@context": [
+    "https://w3id.org/kim/lrmi-profile/draft/context.jsonld",
+    { "@language": "de" }
+  ],
+  "id": "https://serlo.org/",
+  "type": ["EducationalOrganization", "NGO"],
+  "name": "Serlo Education e.V.",
+  "alternateName": "Serlo",
+  "url": "https://de.serlo.org/",
+  "description": "Serlo.org bietet einfache Erklärungen, Kurse, Lernvideos, Übungen und Musterlösungen mit denen Schüler*innen und Studierende nach ihrem eigenen Bedarf und in ihrem eigenen Tempo lernen können. Die Lernplattform ist komplett kostenlos und werbefrei.",
+  "image": "https://assets.serlo.org/5ce4082185f5d_5df93b32a2e2cb8a0363e2e2ab3ce4f79d444d11.jpg",
+  "logo": "https://de.serlo.org/_assets/img/serlo-logo.svg",
+  "address": {
+    "type": "PostalAddress",
+    "streetAddress": "Daiserstraße 15 (RGB)",
+    "postalCode": "81371",
+    "addressLocality": "München",
+    "addressRegion": "Bayern",
+    "addressCountry": "Germany"
+  },
+  "email": "de@serlo.org"
+}
+```
