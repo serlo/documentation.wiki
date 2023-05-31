@@ -363,7 +363,7 @@ The Publisher API is a part of the Metadata API that provides information about 
 
 ### Querying the Publisher API
 
-You can query the Publisher API using the `publisher` field in your GraphQL query. Here's an example:
+To query the Publisher API endpoint, use the `publisher` field like this:
 
 ```graphql
 query {
@@ -373,10 +373,10 @@ query {
 }
 ```
 
-This query will return an object with metadata about us.
+This query will return an object with metadata about us. You can see the example response below.
 
 ### Response
-The response from the Publisher API includes following constant JSON response.
+The response from the Publisher API looks like the following:
 
 ```json
 {
