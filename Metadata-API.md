@@ -401,3 +401,27 @@ The response from the Publisher API looks like the following:
   "email": "de@serlo.org"
 }
 ```
+
+## Handling Deleted Data 
+
+When data is deleted from our API, it can impact the state of your local data store or application. To ensure your application data remains consistent with the API, it's crucial to handle these deletions appropriately.
+
+### Refetching and Reconciliation
+
+If data is deleted from the API, the current recommended approach is to refetch all data and reconcile it with your local database. This process involves comparing the newly fetched data with the data in your database and making necessary updates.
+
+Here's a general outline of the steps you'd have to perform:
+
+1. **Fetch All Data**: Make a request to the API to fetch all available data. This data represents the current state of the API after the deletions. You can use a transformation to just keep the entity ids in memory and discard all the other data we are serving.
+
+2. **Compare with Local Data**: Compare the fetched data with the data in your local database. For each item in your database, check if it exists in the fetched data.
+
+3. **Handle Deletions**: If an item in your database does not exist in the fetched data, it means that the item has been deleted in the API. You should then delete this item from your database to keep it in sync with our API.
+
+4. **Update Database**: After all deletions have been handled, don't forget to update your database with the newly fetched data or make an extra request utilizing the `modifiedAfter` parameter. This will ensure that your database has parity with the current state of our API.
+
+### Future outlook
+
+We are evaluating other alternatives to this somewhat cumbersome process of handling entity deletions. We are considering webhooks to inform you when our data has changed, having a distinct API to fetch individual entities based on their id, or an easy way to list recently deleted entities. 
+
+Please get in contact with us and let us know if this is something of interest to you and your team. You can find the email to reach us on the [metadata website](https://www.serlo.org/metadata).  
