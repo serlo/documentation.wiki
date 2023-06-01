@@ -9,7 +9,21 @@ To test and refine your queries, you can use our interactive GraphQL playground 
 
 ## Understanding the Request Payload and Pagination
 
-The MetadataQuery endpoint is a part of the GraphQL API that allows you to fetch metadata about entities. It provides several methods for querying data, including entities, publisher, and version.
+The MetadataQuery endpoint is a part of the GraphQL API and allows you to fetch metadata about entities and [Serlo itself](https://github.com/serlo/documentation/wiki/Metadata-API#publisher-api-documentation). It provides few methods for querying data such as entities, publisher, and the current version of the API.
+
+
+```GraphQL
+query {
+  metadata {
+    entities(first: 10, instance: "de", modifiedAfter: "2023-05-17T00:00:00Z") {
+      nodes
+    }
+    publisher
+    version
+  }
+}
+```
+
 The most important one is entities which serves the actual metadata of our educational resources. It is structured as follows:
 
 ```GraphQl
