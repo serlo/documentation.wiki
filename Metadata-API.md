@@ -120,8 +120,6 @@ fetch("https://api.serlo.org/graphql", {
   .catch((err) => console.error(err));
 ```
 
-This script sends a POST request to the API with the GraphQL query. The response is then printed to the console. Make sure to replace the query and the URL with your actual query and API endpoint.
-
 ### Querying in Python
 
 The following shows an example of how a request in Python could look like:
