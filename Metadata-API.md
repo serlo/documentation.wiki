@@ -75,6 +75,53 @@ curl --location 'https://api.serlo.org/graphql' \
 
 In this example, we're fetching the first 10 records after the record with ID `1234` for the `de` instance that were modified after `2023-05-17T00:00:00Z`.
 
+### Querying in Node.js
+
+Note that following code example requires a Node.js version of 18 or greater to have the `fetch` function available in the global scope without third party packages. If you're on a lower Node.js version, consider using `node-fetch` or similar libraries. Here's how you can query the API:
+
+```javascript
+const gql = require("graphql-tag");
+const { print } = require("graphql/language/printer");
+
+const query = gql`
+  query ($first: Int, $instance: Instance, $modifiedAfter: String) {
+    metadata {
+      entities(
+        first: $first
+        instance: $instance
+        modifiedAfter: $modifiedAfter
+      ) {
+        nodes
+      }
+      publisher
+      version
+    }
+  }
+`;
+
+const variables = {
+  first: 10,
+  instance: "de",
+  modifiedAfter: "2023-05-17T00:00:00Z",
+};
+
+fetch("https://api.serlo.org/graphql", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    query: print(query),
+    variables,
+  }),
+})
+  .then((res) => res.json())
+  .then((res) => console.log(JSON.stringify(res.data)))
+  .catch((err) => console.error(err));
+```
+
+This script sends a POST request to the API with the GraphQL query. The response is then printed to the console. Make sure to replace the query and the URL with your actual query and API endpoint.
+
 ### Querying in Python
 
 The following shows an example of how a request in Python could look like:
