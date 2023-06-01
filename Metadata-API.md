@@ -9,10 +9,11 @@ To test and refine your queries, you can use our interactive GraphQL playground 
 
 ## Understanding the Request Payload and Pagination
 
-The request payload of the underlying RUST service that serves the metadata of our educational resources is structured as follows:
+The MetadataQuery endpoint is a part of the GraphQL API that allows you to fetch metadata about entities. It provides several methods for querying data, including entities, publisher, and version.
+The most important one is entities which serves the actual metadata of our educational resources. It is structured as follows:
 
 ```GraphQl
-type Payload {
+type Entities {
   first: Int!
   after: String
   instance: Instance
