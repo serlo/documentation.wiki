@@ -13,15 +13,19 @@ The MetadataQuery endpoint is a part of the GraphQL API and allows you to fetch 
 
 
 ```GraphQL
-query {
-  metadata {
-    entities(first: 10, instance: "de", modifiedAfter: "2023-05-17T00:00:00Z") {
-      nodes
+  query {
+    metadata {
+      entities(first: 10, instance: "de", modifiedAfter: "2023-05-17T00:00:00Z") {
+        nodes
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+      }
+      publisher
+      version
     }
-    publisher
-    version
   }
-}
 ```
 
 The most important one is entities which serves the actual metadata of our educational resources. It is structured as follows:
