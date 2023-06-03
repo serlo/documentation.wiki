@@ -1,6 +1,6 @@
 # Metadata API
 
-The Metadata API can be accessed via our GraphQL API.
+The Metadata API can be accessed via our [GraphQL API](https://github.com/serlo/documentation/wiki/Introduction-to-api.serlo.org).
 
 ## How to access our GraphQL API  
 The Serlo GraphQL API is a powerful tool that allows you to fetch data of our educational resources. It is accessible via a POST request to `https://api.serlo.org/graphql`. The body of the request should contain a GraphQL query as described in the [official GraphQL documentation](https://graphql.org/learn/serving-over-http/#post-request).
@@ -9,13 +9,13 @@ To test and refine your queries, you can use our interactive GraphQL playground 
 
 ## Understanding the Request Payload and Pagination
 
-The MetadataQuery endpoint is a part of the GraphQL API and allows you to fetch metadata about entities and [Serlo itself](https://github.com/serlo/documentation/wiki/Metadata-API#publisher-api-documentation). It provides few methods for querying data such as entities, publisher, and the current version of the API.
+The MetadataQuery endpoint is a part of the GraphQL API and allows you to fetch metadata about our educational resources and [Serlo itself](https://github.com/serlo/documentation/wiki/Metadata-API#publisher-api-documentation). It provides few methods for querying data such as `resources`, `publisher`, and the current version of the API.
 
 
 ```GraphQL
   query {
     metadata {
-      entities(first: 10, instance: "de", modifiedAfter: "2023-05-17T00:00:00Z") {
+      resources(first: 10, instance: "de", modifiedAfter: "2023-05-17T00:00:00Z") {
         nodes
         pageInfo {
           hasNextPage
@@ -28,7 +28,7 @@ The MetadataQuery endpoint is a part of the GraphQL API and allows you to fetch 
   }
 ```
 
-The most important one is entities which serves the actual metadata of our educational resources. It is structured as follows:
+The most important one is `resources` which serves the actual metadata of our educational content. It is structured as follows:
 
 ```GraphQl
 type Entities {
@@ -41,11 +41,11 @@ type Entities {
 
 Here's a detailed explanation of each field:
 
-- `first`: This is the number of records you want to fetch in one request. The maximum value for this field is 500 at the time of writing. This field is crucial for implementing pagination in your queries. By adjusting the `first` parameter, you can control the number of records fetched in each request.
+- `first`: This is the number of records you want to fetch in one request. The maximum value for this field is 1000 at the time of writing. This field is crucial for implementing pagination in your queries. By adjusting the `first` parameter, you can control the number of records fetched in each request.
 
-- `after`: This is an optional field. If provided, the API will return records with a higher id as specified by the `after` property. This is also known as a cursor and in conjunction with `first`, you can implement so called cursor-based pagination. For example, to fetch the first 10 records, you would set `first` to 10. To fetch the next 10 records, you would leave `first`unchanged and set `after` to the id of the last record you fetched.
+- `after`: This is an optional field. If provided, the API will return records with a higher id as specified by the `after` property. This is also known as a cursor and in conjunction with `first`, you can implement so called cursor-based pagination. For example, to fetch the first 10 records, you would set `first` to 10. To fetch the next 10 records, you would leave `first` unchanged and set `after` to the id of the last record you fetched (see `endCursor` parameter from the `pageInfo` property).
 
-- `instance`: This is also an optional field. If provided, the API will return records for the specified instance. The `instance` field is of type `Instance` as defined in your GraphQL schema. Specify either `de` | `en` | `es`.
+- `instance`: This is also an optional field. If provided, the API will return records for the specified instance. The `instance` field is of type `Instance` as defined in your GraphQL schema. Specify either `"de"` | `"en"` | `"es"` | `"ta"` | `"hi"` | `"fr"`.
 
 - `modifiedAfter`: This is another optional field. If provided, the API will return records that were modified after the specified date and time. The string must be in the ISO 8601 datetime format `YYYY-MM-DDTHH:MM:SSZ`.
 
@@ -67,17 +67,31 @@ You can query the API using a GraphQL query. Here's an example of how you can do
 ```bash
 curl --location 'https://api.serlo.org/graphql' \
 --header 'Content-Type: application/json' \
---data '{
-    "query": "query($first: Int, $after: String, $instance: Instance, $modifiedAfter: String) { metadata { entities(first: $first, after: $after, instance: $instance, modifiedAfter: $modifiedAfter) { nodes } } }",
-    "variables": {
-        "first": 10,
-        "instance": "de",
-        "modifiedAfter": "2023-05-17T00:00:00Z"
-    }
-}'
+--data '{                                                           '\
+'    "query": "query($first: Int, $after: String,                   '\
+'                    $instance: Instance, $modifiedAfter: String) { '\
+'            metadata {                                             '\
+'                entities(first: $first, after: $after,             '\
+'                         instance: $instance,                      '\
+'                         modifiedAfter: $modifiedAfter) {          '\
+'                    nodes                                          '\
+'                    pageInfo {                                     '\
+'                       hasNextPage                                 '\
+'                       endCursor                                   '\
+'                    }                                              '\
+'                }                                                  '\
+'            }                                                      '\
+'        }",                                                        '\
+'    "variables": {                                                 '\
+'        "first": 10,                                               '\
+'        "after": "NjI4Mw==",                                       '\
+'        "instance": "de",                                          '\
+'        "modifiedAfter": "2023-05-17T00:00:00Z"                    '\
+'    }                                                              '\
+'}'
 ```
 
-In this example, we're fetching the first 10 records after the record with ID `1234` for the `de` instance that were modified after `2023-05-17T00:00:00Z`.
+In this example, we're fetching the first 10 records after the record with ID `NjI4Mw==` for the `de` instance that were modified after `2023-05-17T00:00:00Z`.
 
 ### Querying in Node.js
 
@@ -109,7 +123,7 @@ const variables = {
   modifiedAfter: "2023-05-17T00:00:00Z",
 };
 
-fetch("https://api.serlo.org/graphql", {
+const response = await fetch("https://api.serlo.org/graphql", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
@@ -119,9 +133,7 @@ fetch("https://api.serlo.org/graphql", {
     variables,
   }),
 })
-  .then((res) => res.json())
-  .then((res) => console.log(JSON.stringify(res.data)))
-  .catch((err) => console.error(err));
+const metadata = await response.json()
 ```
 
 ### Querying in Python
@@ -163,7 +175,7 @@ print(response.json())
 - Start with a small value for `first` to test your query and then gradually increase it.
 - Use the `after` field to paginate through the records.
 - Use the `instance` and `modified_after` fields to filter the records.
-- Ensure you don't have duplicated records.
+- Ensure you don't have duplicated records. Use the provided `id` for each record to identify the resources.
 - Store the date of when you queried the database for the last time and have a CRON job run every few weeks with `modified_after` set to said date. That way, you'll only get entities that have changed, or were added since your last request.
 - Always check the API response for errors. If there's an error, the API will return an `errors` field in the response.
 
