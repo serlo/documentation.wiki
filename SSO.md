@@ -38,4 +38,4 @@ Im Folgenden beschreiben wir, wie das Single Sign-On getestet werden kann.
 <br><br>
 # Anmerkungen:
 - Ihr Benutzername ist unleserlich (so etwas wie "546asdf4"). Das liegt daran, dass serlo-staging.dev keinen Zugriff auf den ursprünglichen Benutzernamen hat.
-- Ihr Konto wird in der Nacht gelöscht. Der Grund ist: Auf unserer Staging-Umgebung werden die Daten jede Nacht neu von der Produktivumbegung geladen. Wenn SSO in unserer Produktivumgebung freigeschaltet wird, werden die dort angelegten SSO-Konten selbstversändlich weiter funktionieren.
+- Ihr Konto wird in der Nacht gelöscht. Der Grund ist: Auf unserer Staging-Umgebung werden die Daten jede Nacht neu von der Produktivumbegung geladen. Sobald SSO in unserer Produktivumgebung freigeschaltet wird, werden die dort angelegten SSO-Konten selbstversändlich weiter funktionieren.
