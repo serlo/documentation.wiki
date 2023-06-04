@@ -499,3 +499,10 @@ Please get in contact with us and let us know if this is something of interest t
 ### 1.0.0
 
 TODO: Add and describe all recent changes here
+
+#### Breaking Changes
+...
+
+#### Other Changes
+....
+
