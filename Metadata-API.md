@@ -494,7 +494,7 @@ We are evaluating other alternatives to this somewhat cumbersome process of hand
 
 Please get in contact with us and let us know if this is something of interest to you and your team. You can find the email to reach us on the [metadata website](https://www.serlo.org/metadata).  
 
-## Changlelog
+## Changelog
 
 ### 1.0.0
 
