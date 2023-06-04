@@ -193,15 +193,7 @@ This property is a unique identifier for the learning resource. It is a URL that
 This property specifies the type of the learning resource. It can be an array of types. It's vocabulary is defined by the [LearningResource](https://schema.org/LearningResource) and classes of (CreativeWork)[https://schema.org/CreativeWork] of schema.org.
 
 [creator](https://dini-ag-kim.github.io/amb/draft/#creator)
-This property describes the creator(s) of the learning resource. Each creator is an object with properties for id, name, type, and affiliation. The [affiliation](https://dini-ag-kim.github.io/amb/draft/#affiliation) is another object that describes the organization the creator is affiliated with. We are always returning the following object here
-
-```JSON
-{
-  "id": "https://serlo.org/#organization",
-  "type": "Organization",
-  "name": "Serlo Education e.V.",
-}
-```
+This property describes the creator(s) of the learning resource. Each creator is an object with properties for id, name, type, and affiliation. The [affiliation](https://dini-ag-kim.github.io/amb/draft/#affiliation) is another object that describes the organization the creator is affiliated with (containing `id`, `type` and `name`)
 
 [dateCreated](https://dini-ag-kim.github.io/amb/draft/#dateCreated)
 This property specifies the date the learning resource was created.
@@ -219,19 +211,19 @@ This schema.org property provides an additional identifier for the learning reso
 This property indicates whether the learning resource is accessible for free. For Serlo content, this will always be true!
 
 [isFamilyFriendly](https://schema.org/isFamilyFriendly)
-This property indicates whether the learning resource is family-friendly. For Serlo content, this will also always be true!
+This property indicates whether the learning resource is family-friendly. For Serlo content, this will also always be `true`.
 
 [inLanguage](https://dini-ag-kim.github.io/amb/draft/#inLanguage)
 This property specifies the language(s) of the learning resource as an array.
 
 [learningResourceType](https://dini-ag-kim.github.io/amb/draft/#learningResourceType)
-This property describes the type of learning resource. It is an array of objects, each with an id property that points to a definition of the resource type. The vocabulary for it is defined in the [OpenEduHub resource type](https://vocabs.openeduhub.de/w3id.org/openeduhub/vocabs/learningResourceType/index.html) and [Hochschulcampus resource type](https://skohub.io/dini-ag-kim/hcrt/heads/master/w3id.org/kim/hcrt/scheme.en.html).
+This property describes the type of learning resource. It is an array of objects, each with an id property that points to a definition of the resource type. The vocabulary for it is defined in the [OpenEduHub resource type](https://vocabs.openeduhub.de/w3id.org/openeduhub/vocabs/learningResourceType/index.html).
 
 [license](https://dini-ag-kim.github.io/amb/draft/#license)
-This property describes the license under which the learning resource is distributed. For the Serlo Metadata API, every entity is licensed under [Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
+This property describes the license under which the learning resource is distributed.
 
 [mainEntityOfPage](https://dini-ag-kim.github.io/amb/draft/#mainEntityOfPage)
-This property points to the main entity of the page that the learning resource is part of. It is an array of objects, each with an id property that points to the main entity, and a provider property.
+This property contains description about our metadata – with information about the publisher of the metadata (Serlo Education e.V.) and when it was created.
 
 [maintainer](https://schema.org/maintainer)
 This property describes the maintainer of the learning resource. In our API, it always has the same structure and content as the `affiliation` of the creator field seen above.
@@ -413,11 +405,11 @@ The following shows a complete example of how the response of a query for an art
 
 ## License: CC BY-SA 4.0
 
-The metadata API uses the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) license. This is a human-readable summary of the license:
+The metadata API uses the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) license. Note that the content itself has another license (which is also CC-BY-SA in most cases) which can be accessed by the `license` property. This is a human-readable summary of the license:
 
 ### You are free to
-- **Share** — copy and redistribute the material in any medium or format
-- **Adapt** — remix, transform, and build upon the material for any purpose, even commercially.
+- **Share** — copy and redistribute the metadata in any medium or format
+- **Adapt** — remix, transform, and build upon the metadata for any purpose, even commercially.
 
 The licensor cannot revoke these freedoms as long as you follow the license terms.
 
@@ -498,6 +490,6 @@ Here's a general outline of the steps you'd have to perform:
 
 ### Future outlook
 
-We are evaluating other alternatives to this somewhat cumbersome process of handling entity deletions. We are considering webhooks to inform you when our data has changed, having a distinct API to fetch individual entities based on their id, or an easy way to list recently deleted entities. 
+We are evaluating other alternatives to this somewhat cumbersome process of handling entity deletions. We are considering having a distinct API to fetch individual entities based on their id, or an easy way to list recently deleted entities. 
 
 Please get in contact with us and let us know if this is something of interest to you and your team. You can find the email to reach us on the [metadata website](https://www.serlo.org/metadata).  
