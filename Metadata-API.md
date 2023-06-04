@@ -493,3 +493,9 @@ Here's a general outline of the steps you'd have to perform:
 We are evaluating other alternatives to this somewhat cumbersome process of handling entity deletions. We are considering having a distinct API to fetch individual entities based on their id, or an easy way to list recently deleted entities. 
 
 Please get in contact with us and let us know if this is something of interest to you and your team. You can find the email to reach us on the [metadata website](https://www.serlo.org/metadata).  
+
+## Changlelog
+
+### 1.0.0
+
+TODO: Add and describe all recent changes here
