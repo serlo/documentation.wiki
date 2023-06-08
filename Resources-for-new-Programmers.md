@@ -22,7 +22,7 @@ To get a good introduction to React have a look at the [documentation](https://b
  * [This video](https://www.youtube.com/watch?v=AoIfc5NwRks) also contains helpful concepts of TDD
 
 # Git
-The official Atlassian documentation is very helpful. [This section](https://www.atlassian.com/git/tutorials/what-is-version-control) explains the basics for beginners. In addition I really recommend the [the section for advanced programmers](https://www.atlassian.com/de/git/tutorials/advanced-overview).
+The official Atlassian documentation is very helpful. [This section](https://www.atlassian.com/git/tutorials/what-is-version-control) explains the basics for beginners. In addition I really recommend the [the section for advanced programmers](https://www.atlassian.com/git/tutorials/advanced-overview).
 
 # Serlo Ecosystem
 We are in the process of creating a wiki on github for all active repositories in the Serlo ecosystem. Relevant information, tutorials and more will be included.
