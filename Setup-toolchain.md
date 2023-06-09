@@ -59,7 +59,13 @@ you need to install `nodejs` in version `18.14.0` and `yarn` in version `1.22.19
 
 <h2 id="gcloud">Installing Google Cloud CLI</h2>
 
-Follow the instructions at https://cloud.google.com/sdk/docs/install to install the Google Cloud CLI. Use [`gcloud auth login`](https://cloud.google.com/sdk/gcloud/reference/auth/login) to login with your `@serlo.org` account.
+* Follow the instructions at https://cloud.google.com/sdk/docs/install to install the Google Cloud CLI. 
+   * **Note for macOS users**: The [Google Cloud CLI installer](https://cloud.google.com/sdk/docs/downloads-interactive) works better than the the [recommended installation](https://cloud.google.com/sdk/docs/install).
+
+* Run [`gcloud init`](https://cloud.google.com/sdk/gcloud/reference/init) to initialize gcloud. 
+   * **Note for macOS users**: If you run into any network issues during the Network diagnostic step, check the Python version that is installed on your host (Python version `3.9.2` should work).
+
+* Use [`gcloud auth login`](https://cloud.google.com/sdk/gcloud/reference/auth/login) to login with your `@serlo.org` account.
 
 ## Setup of editor
 
