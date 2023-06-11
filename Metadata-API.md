@@ -398,7 +398,7 @@ The following shows a complete example of how the response of a query for an art
       "name": "Serlo Education e.V.",
     }
   ],
-  "version": "https://serlo.org/32614"
+  "version": { "id": "https://serlo.org/32614" },
 }
 ```
 
@@ -498,11 +498,39 @@ Please get in contact with us and let us know if this is something of interest t
 
 ### 1.0.0
 
-TODO: Add and describe all recent changes here
+There were quite some breaking changes from our old Metadata API to the now polished version 1.0.0. Below you'll find a summary. It can also be helpful to compare the old format from [here](https://nbviewer.org/github/serlo/lenabi/blob/20b946ff9f1205444f256995dfd776fd203b6c3c/src/Prototype%20of%20metadata%20API%20for%20serlo.org%20%28LENABI%29.ipynb#graphql) with the new payload described in detail above.
+
+1. The `@context` property has been extended with additional information
+    - `"https://w3id.org/kim/amb/context.jsonld"` has replaced `"https://w3id.org/kim/lrmi-profile/draft/context.jsonld"`
+    - The language specification remains the same `"@language": "de"`, but two new attributes have been added:
+        - `"@vocab": "http://schema.org/"`
+        - `"type": "@type"`
+        - `"id": "@id"`
+
+2. We are not returning a `description` property for entities that do not have a description. 
+
+3. The `creator` property has been added. This is a new array that contains several objects each representing different authors of our entities. Each creator object has an `id`, `name`, `type`, and an `affiliation` object. The latter of which will always point to the Serlo organization that from hereon forward always represents the following object. 
+
+```JSON
+{
+  "id": "https://serlo.org/organization",
+  "type": "Organization",
+  "name": "Serlo Education e.V.",
+}
+```
+
+4. The `learningResourceType` property has changed from a string to an array of objects. Each object has an `id` property whose value maps to a vocabulary defined in the [AMB standard](https://dini-ag-kim.github.io/amb/draft/#learningresourcetype), or more precisely [here](https://vocabs.openeduhub.de/w3id.org/openeduhub/vocabs/learningResourceType/teaching_module.html).
+
+5. The `maintainer` property has been extended from a simple string to an object with `id`, `type`, and `name` fields, linking to the Serlo organization.
+
+6. The `publisher` property has had similar changes, now linking to the Serlo organization.
+
+7. A new property `mainEntityOfPage` has been added, which is an array of objects, that contain  an `id` and a `provider` property. The id will always link to https://serlo.org/metadata while the provider is linking to the Serlo organization. 
+
+8. A new property `isPartOf` has been added. This is an array of objects where each object includes an `id` property. The id is a URL that points to the taxonomy of the entity. 
+
+9. The `version` property has changed from a simple string to an object which includes an `id` field. This will help us to serve and version the most up-to-date revision of an entity.
+
 
 #### Breaking Changes
-...
-
-#### Other Changes
-....
-
+From here on out, we'll document every breaking change to our API. That being said, version 1.0.0 is our most stable version so far and we are not expecting to have breaking changes anytime soon.
