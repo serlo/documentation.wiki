@@ -496,6 +496,8 @@ Please get in contact with us and let us know if this is something of interest t
 
 ## Changelog
 
+From here on out, we'll document every breaking change to our API. That being said, version 1.0.0 is our most stable version so far and we are not expecting to have breaking changes anytime soon.
+
 ### 1.0.0
 
 There were quite some breaking changes from our old Metadata API to the now polished version 1.0.0. Below you'll find a summary. It can also be helpful to compare the old format from [here](https://nbviewer.org/github/serlo/lenabi/blob/20b946ff9f1205444f256995dfd776fd203b6c3c/src/Prototype%20of%20metadata%20API%20for%20serlo.org%20%28LENABI%29.ipynb#graphql) with the new payload described in detail above.
@@ -530,7 +532,3 @@ There were quite some breaking changes from our old Metadata API to the now poli
 8. A new property `isPartOf` has been added. This is an array of objects where each object includes an `id` property. The id is a URL that points to the taxonomy of the entity. 
 
 9. The `version` property has changed from a simple string to an object which includes an `id` field. This will help us to serve and version the most up-to-date revision of an entity.
-
-
-#### Breaking Changes
-From here on out, we'll document every breaking change to our API. That being said, version 1.0.0 is our most stable version so far and we are not expecting to have breaking changes anytime soon.
