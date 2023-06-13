@@ -13,7 +13,7 @@ If you are new at serlo and want to contribute in the backend, we recommend you 
 2.1. Make sure you are confortable developing with Rust and Typescript. Take a look at our [wiki about learning resources](https://github.com/serlo/documentation/wiki/Resources-for-new-Programmers).  
 2.1.1. Setup your development enviroment for Rust and Typescript. Take a look at [Setup toolchain](https://github.com/serlo/documentation/wiki/Setup-toolchain), if you need help.  
 2.2. Take an issue for a new operation/endpoint, if there is any. Start with the database layer. Read our wikis about the [database structure](https://github.com/serlo/documentation/wiki/Database-Explained) and the [DB layer itself](https://github.com/serlo/documentation/wiki/Database-Layer).  
-2.3. When ready with DB layer, go to the API, now you should have a basic understanding of GraphQL.  
+2.3. When ready with DB layer, go to [the API](https://github.com/serlo/documentation/wiki/Introduction-to-api.serlo.org), now you should have a basic understanding of GraphQL.  
 2.4. Read our wikis regarding API  
 
 3. [Cloudflare worker](https://github.com/serlo/cloudflare-worker) is our important reverse proxy to communicate with our backend services.  
