@@ -1,4 +1,4 @@
-If you connect to the database, you're going to see a lot of tables and may be feel lost. We explain here only the most important tables for you. Actually, the others may not be used anymore or will be deprecated soon.
+If you connect to the database, you're going to see a lot of tables and maybe feel lost. We explain here only the most important tables for you. Actually, the others may not be used anymore or will be deprecated soon.
 
 # Instance and Language
 Table `instance` stores data about the subdomains (like https://*de*.serlo.org or https://*es*.serlo.org), while the `language` table has info about language of the instances. 
@@ -219,7 +219,7 @@ SELECT * FROM term_taxonomy_entity LIMIT 5;
 The `position` column determines its order: the higher the position, the later is the order in relation to its siblings.
 
 ## Comment
-The `uuid_id` tells to which repository (entity or taxonomy) it is a comment of (v.g. https://de.serlo.org/15468).
+The `uuid_id` tells to which repository (entity or taxonomy) it is a comment of (v.g. https://de.serlo.org/239758).
 If a comment has a `parent_id` it means it is a comment about a comment (v.g. https://de.serlo.org/239769).
 ```sql
 SELECT id, uuid_id, parent_id, title, content FROM comment LIMIT 4;
