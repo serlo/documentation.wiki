@@ -516,7 +516,7 @@ Our Metadata API has undergone significant changes from the old version to versi
 
 #### Introduction of the `creator` Property
 
-- A new `creator` property has been added, representing an array of objects. Each object in this array corresponds to a different author and includes an `id`, `name`, `type`, and `affiliation`. The `affiliation` object consistently refers to the Serlo organization, represented as follows:
+- A new `creator` property has been added, representing an array of objects. Each object in this array corresponds to a different author and includes an `id`, `name`, `type`, and `affiliation`. The `affiliation` object always refers to the Serlo organization, represented as follows:
 
 ```
 {
@@ -528,7 +528,7 @@ Our Metadata API has undergone significant changes from the old version to versi
 
 #### Changes to the `learningResourceType` Property
 
-- The `learningResourceType` property, previously a string, is now an array of objects. Each object has an `id` property. The value of this property maps to a vocabulary term defined in the AMB standard.
+- The `learningResourceType` property, previously a string, is now an array of objects. Each object has an `id` property. The value of this property maps to a vocabulary term defined in the AMB standard, or more precisely [here](https://vocabs.openeduhub.de/w3id.org/openeduhub/vocabs/learningResourceType/index.html).
 
 #### Changes to the `maintainer` and `publisher` Properties
 
