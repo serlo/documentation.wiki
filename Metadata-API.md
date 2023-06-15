@@ -31,7 +31,7 @@ The MetadataQuery endpoint is a part of the GraphQL API and allows you to fetch 
 The most important one is `resources` which serves the actual metadata of our educational content. It is structured as follows:
 
 ```GraphQl
-type Entities {
+type Resources {
   first: Int!
   after: String
   instance: Instance
@@ -71,7 +71,7 @@ curl --location 'https://api.serlo.org/graphql' \
 '    "query": "query($first: Int, $after: String,                   '\
 '                    $instance: Instance, $modifiedAfter: String) { '\
 '            metadata {                                             '\
-'                entities(first: $first, after: $after,             '\
+'                resources(first: $first, after: $after,             '\
 '                         instance: $instance,                      '\
 '                         modifiedAfter: $modifiedAfter) {          '\
 '                    nodes                                          '\
@@ -104,7 +104,7 @@ const { print } = require("graphql/language/printer");
 const query = gql`
   query ($first: Int, $instance: Instance, $modifiedAfter: String) {
     metadata {
-      entities(
+      resources(
         first: $first
         instance: $instance
         modifiedAfter: $modifiedAfter
@@ -154,7 +154,7 @@ response = requests.post(
         "query": """
         query($first: Int) {
             metadata {
-                entities(first: $first) {
+                resources(first: $first) {
                     nodes
                 }
             }
@@ -494,26 +494,31 @@ We are evaluating other alternatives to this somewhat cumbersome process of hand
 
 Please get in contact with us and let us know if this is something of interest to you and your team. You can find the email to reach us on the [metadata website](https://www.serlo.org/metadata).  
 
-## Changelog
+## Changelog 1.0.0
 
-From here on out, we'll document every breaking change to our API. That being said, version 1.0.0 is our most stable version so far and we are not expecting to have breaking changes anytime soon.
+### Breaking Changes
 
-### 1.0.0
+Our Metadata API has undergone significant changes from the old version to version 1.0.0. Here's a summary of these changes:
 
-There were quite some breaking changes from our old Metadata API to the now polished version 1.0.0. Below you'll find a summary. It can also be helpful to compare the old format from [here](https://nbviewer.org/github/serlo/lenabi/blob/20b946ff9f1205444f256995dfd776fd203b6c3c/src/Prototype%20of%20metadata%20API%20for%20serlo.org%20%28LENABI%29.ipynb#graphql) with the new payload described in detail above.
+#### Changes to the `@context` Property 
 
-1. The `@context` property has been extended with additional information
-    - `"https://w3id.org/kim/amb/context.jsonld"` has replaced `"https://w3id.org/kim/lrmi-profile/draft/context.jsonld"`
-    - The language specification remains the same `"@language": "de"`, but two new attributes have been added:
-        - `"@vocab": "http://schema.org/"`
-        - `"type": "@type"`
-        - `"id": "@id"`
+- The previous context `"https://w3id.org/kim/lrmi-profile/draft/context.jsonld"` has been replaced by `"https://w3id.org/kim/amb/context.jsonld"`.
 
-2. We are not returning a `description` property for entities that do not have a description. 
+- Alongside the existing "@language": "de", three additional attributes have been introduced: 
 
-3. The `creator` property has been added. This is a new array that contains several objects each representing different authors of our entities. Each creator object has an `id`, `name`, `type`, and an `affiliation` object. The latter of which will always point to the Serlo organization that from hereon forward always represents the following object. 
+   - "@vocab": "http://schema.org/"
+   - "type": "@type"
+   - "id": "@id"
 
-```JSON
+#### Changes to Entity Descriptions
+
+- The `description` property is no longer universally available. From now on, it will only be present in entities where a description exists.
+
+#### Introduction of the `creator` Property
+
+- A new `creator` property has been added, representing an array of objects. Each object in this array corresponds to a different author and includes an `id`, `name`, `type`, and `affiliation`. The `affiliation` object consistently refers to the Serlo organization, represented as follows:
+
+```
 {
   "id": "https://serlo.org/organization",
   "type": "Organization",
@@ -521,14 +526,24 @@ There were quite some breaking changes from our old Metadata API to the now poli
 }
 ```
 
-4. The `learningResourceType` property has changed from a string to an array of objects. Each object has an `id` property whose value maps to a vocabulary defined in the [AMB standard](https://dini-ag-kim.github.io/amb/draft/#learningresourcetype), or more precisely [here](https://vocabs.openeduhub.de/w3id.org/openeduhub/vocabs/learningResourceType/teaching_module.html).
+#### Changes to the `learningResourceType` Property
 
-5. The `maintainer` property has been extended from a simple string to an object with `id`, `type`, and `name` fields, linking to the Serlo organization.
+- The `learningResourceType` property, previously a string, is now an array of objects. Each object has an `id` property. The value of this property maps to a vocabulary term defined in the AMB standard.
 
-6. The `publisher` property has had similar changes, now linking to the Serlo organization.
+#### Changes to the `maintainer` and `publisher` Properties
 
-7. A new property `mainEntityOfPage` has been added, which is an array of objects, that contain  an `id` and a `provider` property. The id will always link to https://serlo.org/metadata while the provider is linking to the Serlo organization. 
+- The `maintainer` and `publisher` properties have been expanded from simple strings to objects with `id`, `type`, and `name` fields. Both now link to the Serlo organization.
 
-8. A new property `isPartOf` has been added. This is an array of objects where each object includes an `id` property. The id is a URL that points to the taxonomy of the entity. 
+#### Changes to the `version` Property
 
-9. The `version` property has changed from a simple string to an object which includes an `id` field. This will help us to serve and version the most up-to-date revision of an entity.
+- The `version` property has transitioned from a simple string to an object containing an `id` field. This change supports serving and versioning the most current revision of an entity.
+
+### Minor Changes
+
+#### Introduction of the `isPartOf` Property
+
+- The new `isPartOf` property is an array of objects. Each object includes an `id` property, which is a URL pointing to the taxonomy of the entity.
+
+#### Introduction of the `mainEntityOfPage` Property
+
+- A new `mainEntityOfPage` property has been added, which includes an array of objects. Each object in the array contains an `id` and a `provider` property. The `id` links to "https://serlo.org/metadata", while the `provider` links to the Serlo organization.
