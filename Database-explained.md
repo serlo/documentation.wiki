@@ -2,7 +2,7 @@ If you connect to the database, you're going to see a lot of tables and maybe fe
 
 # General
 
-* [Visualization of the database schema](https://drive.google.com/file/d/1bCc2VOU2QsyXZqo9uMaQdnhDFktwYghE/view?usp=drive_link)
+* [Visualization of the database schema](https://github.com/serlo/documentation/wiki/Database-Schema-Diagram)
 
 # Instance and Language
 Table `instance` stores data about the subdomains (like https://*de*.serlo.org or https://*es*.serlo.org), while the `language` table has info about language of the instances. 
