@@ -1,5 +1,9 @@
 If you connect to the database, you're going to see a lot of tables and maybe feel lost. We explain here only the most important tables for you. Actually, the others may not be used anymore or will be deprecated soon.
 
+# General
+
+* [Visualization of the database schema](https://drive.google.com/file/d/1bCc2VOU2QsyXZqo9uMaQdnhDFktwYghE/view?usp=drive_link)
+
 # Instance and Language
 Table `instance` stores data about the subdomains (like https://*de*.serlo.org or https://*es*.serlo.org), while the `language` table has info about language of the instances. 
 ```sql
