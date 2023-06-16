@@ -500,6 +500,10 @@ Please get in contact with us and let us know if this is something of interest t
 
 Our Metadata API has undergone significant changes from the old version to version 1.0.0. Here's a summary of these changes:
 
+#### Changes to the GraphQl payload
+
+The property `entities` was named to `resources` and is the primary way to fetch metadata from our GraphQL API. 
+
 #### Changes to the `@context` Property 
 
 - The previous context `"https://w3id.org/kim/lrmi-profile/draft/context.jsonld"` has been replaced by `"https://w3id.org/kim/amb/context.jsonld"`.
