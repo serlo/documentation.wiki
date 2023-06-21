@@ -542,7 +542,11 @@ The property `entities` was named to `resources` and is the primary way to fetch
 
 - The `version` property has transitioned from a simple string to an object containing an `id` field. This change supports serving and versioning the most current revision of an entity.
 
-### Minor Changes
+### Other Changes
+
+#### Introduction of the `about` Property
+
+- The new `about` property is an array of subjects the resource belongs to.
 
 #### Introduction of the `isPartOf` Property
 
