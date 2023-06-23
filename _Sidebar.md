@@ -4,6 +4,7 @@
 * [Resources for new programmers](https://github.com/serlo/documentation/wiki/Resources-for-new-Programmers)
 * [Setup of the toolchain](https://github.com/serlo/documentation/wiki/Setup-toolchain)
 * [Best Practices](https://github.com/serlo/documentation/wiki/Best-Practices)
+* [How Tos](https://github.com/serlo/documentation/wiki/How-Tos)
 
 # Public APIs
 
