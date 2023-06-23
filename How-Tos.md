@@ -4,7 +4,7 @@
 
 ### `yarn` dependencies
 
-Use `yarn upgrade-interactively` and update the dependency or a list of dependencies. Run all checks (e.g. via `yarn check:all`) and fix errors which occur. In case of updates in the major version have a look at the changelog of the dependency where breaking changes are defined.
+Use `yarn upgrade-interactively` and update the dependency or a list of dependencies. Run all checks (e.g. via `yarn check:all`) and fix errors which occur. In case of updates in the major version have a look at the changelog of the dependency where breaking changes are defined. Don't forget to run `yarn dedupe` after your updates (deduplicates dependencies with overlapping ranges, see https://yarnpkg.com/cli/dedupe).
 
 It is recommended to make smaller commits / PRs with only some updates instead of always updating everything. Merge the PRs into main when some updates succeed and do not break the CI.
 
