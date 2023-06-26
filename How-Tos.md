@@ -14,6 +14,7 @@ To edit your versions in Cargo.toml, you can use
 $ cargo upgrade
 ```
 if you want also [for a specific dependency](https://docs.rs/crate/cargo-edit/latest) only.
+
 If you only want to update your lock file without editing your Cargo.toml for newer versions, do 
 ```
 $ cargo update
