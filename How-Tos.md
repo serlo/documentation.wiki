@@ -39,3 +39,29 @@ In case the repository has a `.tool-versions` file make sure that you change it 
 
 See https://yarnpkg.com/cli/set/version
 
+## How release a new version of api.serlo.org
+
+The first part consists of bumping the version of api.serlo.org. 
+The bumping of a new version of [serlo/api.serlo.org](https://github.com/serlo/api.serlo.org) and [its packages](https://github.com/serlo/api.serlo.org/tree/main/packages):
+* [@serlo/authorization](https://github.com/serlo/api.serlo.org/tree/main/packages/authorization)
+* [@types/graphql-modules](https://github.com/serlo/api.serlo.org/tree/main/packages/graphql-modules)
+* [@serlo/api.serlo.org](https://github.com/serlo/api.serlo.org/tree/main/packages/server)
+* [@serlo/api](https://github.com/serlo/api.serlo.org/tree/main/packages/types)
+
+is done via the [scripts/update_version.sh](https://github.com/serlo/api.serlo.org/blob/main/scripts/update_version.sh) script. 
+
+To create the new version and release it:
+
+1. Checkout the [serlo/api.serlo.org](https://github.com/serlo/api.serlo.org) repository and create a new branch that will be used for the changes that will be generated to create the new tag version.
+1. Make sure that the [`core.editor` git config](https://git-scm.com/book/en/v2/Appendix-C%3A-Git-Commands-Setup-and-Config) is set in the host where you are running the script.
+1. Run the script `./scripts/update_version.sh`.
+1. You will see that the [scripts/changelog.ts](https://github.com/serlo/api.serlo.org/blob/main/scripts/changelog.ts) file will open in the editor you setup in step 2.
+1. In the [`release`](https://github.com/serlo/api.serlo.org/blob/main/scripts/changelog.ts#L25) property of the [scripts/changelog.ts](https://github.com/serlo/api.serlo.org/blob/main/scripts/changelog.ts) file, add the new `tagName`, `date` and the changes that are included in the new release ([here](https://github.com/inyono/changelog/blob/main/src/release.ts#L5-L13) you can find the different sections that can be included). 
+1. Save the changes in the [scripts/changelog.ts](https://github.com/serlo/api.serlo.org/blob/main/scripts/changelog.ts) file.
+1. Then, you will see the following message: `"Generating CHANGELOG"` in the console output and that the `package.json` files and the `yarn.lock` file will be updated by the [scripts/update_version.sh](https://github.com/serlo/api.serlo.org/blob/main/scripts/update_version.sh) script.
+1. Then `git commit` will be executed for the changes that were updated in the step 7 to be committed. In this step you can write a message such as: `"Release version MAJOR.MINOR.PATCH"`
+1. Push the changes to the remote branch that was created in step 1. and open a PR. 
+1. Verify that all the GitHub Actions checks pass, ask for a review of your changes, and then, merge the PR with the new version changes.
+    * On the merge to the `main` branch, the [Deploy](https://github.com/serlo/api.serlo.org/actions/workflows/deploy.yml) workflow will run, and it will build the new `api-server` and `api-swr-queue-worker` with the tag that was created in the previous steps. The image will also be pushed to the Google Cloud Container Registry.
+   
+
