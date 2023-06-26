@@ -8,9 +8,16 @@ Use `yarn upgrade-interactively` and update the dependency or a list of dependen
 
 It is recommended to make smaller commits / PRs with only some updates instead of always updating everything. Merge the PRs into main when some updates succeed and do not break the CI.
 
-### Rust
-
-<please update the doc here>
+### `cargo` dependencies
+To edit your versions in Cargo.toml, you can use 
+```
+$ cargo upgrade
+```
+if you want also [for a specific dependency](https://docs.rs/crate/cargo-edit/latest) only.
+If you only want to update your lock file without editing your Cargo.toml for newer versions, do 
+```
+$ cargo update
+```
 
 ### Variant 2: Set up and use dependa-bot
 
