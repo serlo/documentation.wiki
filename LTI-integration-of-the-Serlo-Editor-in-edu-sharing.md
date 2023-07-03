@@ -1,16 +1,12 @@
-This wiki page provides documentation for the integration of the Serlo Editor in the edu-sharing platform (Repository: https://github.com/serlo/ece-as-a-service). [Edu-sharing](https://edu-sharing.com/) is a learning platform which is for example deployed in the LMS of Rheinland-Pfalz. Edu-sharing offers a folder & file structure to organize and to index & search learning content. 
-
-# Usage perspective of the Serlo Editor integration
-
-The following user stories describe how the editor will be integrated into edu-sharing: A user on the platform can create a new file or modify an existing one and select the Serlo Editor for editing. This will launch the Serlo Editor in a new browser tab and display the content of the selected resource. There, the user can modify the content using features provided by the editor such as rich text editing. Within the editor, the user can also embed other resources from edu-sharing, like for example an image or H5p files. Finally the content can be saved and is stored on the edu-sharing platform. 
+This wiki page provides technical documentation about the [integration of the Serlo Editor in the edu-sharing platform](https://github.com/serlo/serlo-editor-for-edusharing). See the repository README for general information about the integration. Edu-sharing is a learning platform which is for example deployed in the LMS of Rheinland-Pfalz. Edu-sharing offers a folder & file structure to organize and to index & search learning content. 
 
 # Technical perspective of the Serlo Editor integration
 
-When a user on edu-sharing opens a file using the editor, edu-sharing will launch the Serlo Editor as an LTI tool. edu-sharing acts as a LTI platform in this case. 
+Edu-sharing and the Serlo editor interact by following a protocol called LTI. LTI is a standard that allows a learning platform and a learning tool to exchange data. See this short [introduction to LTI](https://www.youtube.com/playlist?list=PLb5mG7w3UZkPKHODmz5YCkIqnWQEsjMkd). 
 
-LTI is a standard that allows a learning platform and a learning tool to exchange data. See this short [introduction to LTI](https://www.youtube.com/playlist?list=PLb5mG7w3UZkPKHODmz5YCkIqnWQEsjMkd). 
+When a user on edu-sharing opens a file using the Serlo editor, edu-sharing will launch the Serlo Editor as an LTI tool. Edu-sharing acts as a LTI platform in this case. Internally, this launch will be handled by the library lti.js. 
 
-When embedding content coming from the edu-sharing Platform inside the editor, the Serlo Editor will launch edu-sharing as an LTI tool using a LTI Deep Linking flow. That means, while the Serlo Editor was launched as a LTI Tool first, it now acts as a LTI Platform and launches edu-sharing as a LTI tool. 
+A different kind of LTI launch happens when the user want to embed content from edu-sharing (for example an image) into the content within the Serlo editor. In that case, the Serlo editor will launch edu-sharing as an LTI tool. This is called the LTI Deep Linking flow. That means, while the Serlo Editor was launched as a LTI Tool first, it now acts as a LTI Platform and launches edu-sharing as a LTI tool. Internally, no library is used and the necessary endpoints are implemented ourselves. 
 
 ## LTI launch messages
 
