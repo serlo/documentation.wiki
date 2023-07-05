@@ -49,8 +49,8 @@ function main() {
 Reason:
 
 * The most abstract / general constructs tend to also be the most important ones. In the above example `main()` would describe what the script does and thus tells a high level story for new developers about why this is needed.
-* The most concrete / general constructs are also the one which are exported by a module and thus needed to be read more often.
-* The more concrete / specialized constructs can only be understand when you have the overall / high level overview of the code (which is given by the more general constructs)
+* The most abstract / general constructs are also the one which are exported by a module and thus needed to be read more often.
+* The more concrete / specialized constructs can only be understood when you have the overall / high level overview of the code (which is given by the more general constructs)
 
 ## TypeScript / JavaScript
 ### Testing
