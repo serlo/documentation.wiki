@@ -10,7 +10,7 @@ Samer Buna
 * [Commit messages guideline](https://gist.github.com/robertpainsi/b632364184e70900af4ab688decf6f53)  
 * [conventional messages](https://www.conventionalcommits.org/en/v1.0.0/#summary)
 
-### Order source files from abstract to concrete
+### Preference: Order source files from abstract to concrete
 
 In the last years the best practice developed at Serlo that we order code in source files from abstract to concrete, from general concepts to more specialized concepts (the general concepts depend on). Here concepts mean software structures like functions, classes, structures, etc. So always start with the most general concept and then go to its dependent concepts. Thus we find the source code more readable and understandable. Example:
 
@@ -45,6 +45,12 @@ function main() {
   do_stuff()
 }
 ```
+
+Reason:
+
+* The most abstract / general constructs tend to also be the most important ones. In the above example `main()` would describe what the script does and thus tells a high level story for new developers about why this is needed.
+* The most concrete / general constructs are also the one which are exported by a module and thus needed to be read more often.
+* The more concrete / specialized constructs can only be understand when you have the overall / high level overview of the code (which is given by the more general constructs)
 
 ## TypeScript / JavaScript
 ### Testing
