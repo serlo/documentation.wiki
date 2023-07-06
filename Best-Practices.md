@@ -25,12 +25,12 @@ Other open source projects & people might have invested a lot of time to find a 
 Benefits:
 - Tool documentation doubles as documentation for our own code
 - Easier for new developers to understand the codebase / project
-- Many developers probably ran into the same issues we will. Probably some help can be found online.
+- Many developers probably ran into the same issues we will and help can be found online
 - Less nasty issues that take a long time to fix
 
 ✔ Only build custom solutions when you see a large enough benefit in doing so.
 
-Some anecdotal examples (feel free to add yours):
+Some situations where this guideline could have prevented issues (feel free to add yours):
 - In the editor block-level math elements were considered by slate as being inline. This caused the slate normalization to delete nodes. Slate as a tool was not used how it was intended to be used and lead to hard to debug issues. (Lars)
 - A custom built Dockerfile caused some nasty dependency issues. For optimization reasons there was a `yarn add some-dependency` in the Dockerfile. This however caused two different versions of the dependency to be installed. An unconventional solution that caused issues and was hard to debug. (Lars)
   
