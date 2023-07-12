@@ -50,3 +50,15 @@ In order to check which version is currently deployed you can have a look at the
 Formerly, all requests would go through a monolith written in php (repo [`serlo.org-legacy`](https://github.com/serlo/serlo.org-legacy)). The path of a request would look like this:
 
 <img width="554" alt="Bildschirmfoto 2021-03-03 um 15 06 08" src="https://user-images.githubusercontent.com/69151407/109817284-0cce7c80-7c32-11eb-8df3-e6961c34b74f.png">
+
+## Overview of repositories
+
+We have many repositories in our organization. They serve different purposes:
+
+* [Repositories for a service on our infrastructure (tagged with `service`)](https://github.com/orgs/serlo/repositories?q=topic%3Aservice+archived%3Afalse&type=all&language=&sort=)
+* [Repositories for setting up our infrastructure (tagged with `infrastructure`)](https://github.com/orgs/serlo/repositories?q=topic%3Ainfrastructure+archived%3Afalse&type=all&language=&sort=)
+* [Repositories for evaluation / data-analysis (tagged with `data-analysis`)](https://github.com/orgs/serlo/repositories?q=topic%3Adata-analysis+archived%3Afalse&type=all&language=&sort=)
+* [Repositories for project management (tagged with `project-management`)](https://github.com/orgs/serlo/repositories?q=topic%3Aproject-management+archived%3Afalse&type=all&language=&sort=)
+* [Repositories for documentation (tagged with `documentation`)](https://github.com/orgs/serlo/repositories?q=topic%3Adocumentation+archived%3Afalse&type=all&language=&sort=)
+* [Repositories with proof of concepts / prototypes / concepts (tagged with `poc`)](https://github.com/orgs/serlo/repositories?q=topic%3Apoc+archived%3Afalse&type=all&language=&sort=) 
+* [Repositories with tools for development (tagged with `developer-tools`)](https://github.com/orgs/serlo/repositories?q=topic%3Adeveloper-tools+archived%3Afalse&type=all&language=&sort=)
