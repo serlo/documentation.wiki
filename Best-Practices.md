@@ -8,7 +8,10 @@ Samer Buna
 ### Clean code  
 * [Clean code for javascript](https://github.com/ryanmcdermott/clean-code-javascript) (but applicable for any language)  
 
-### Git Messages
+### Git
+For every feature we use a dedicated feature branch. Before merging to staging/production/main, we merge upstage branches into our feature branch, so that there are no conflicts in the "stable" branches. We prefer this over using the Git rebase flow.
+
+#### Git messages
 * [Commit messages guideline](https://gist.github.com/robertpainsi/b632364184e70900af4ab688decf6f53)  
 * [conventional messages](https://www.conventionalcommits.org/en/v1.0.0/#summary)
 
