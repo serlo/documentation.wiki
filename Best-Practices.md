@@ -86,6 +86,47 @@ Reason:
 ### Testing
 * [Javascript testing best practices](https://github.com/goldbergyoni/javascript-testing-best-practices)  
 
+## React
+
+### Inner renderFunctions vs React Components
+
+While defining a function to render JSX inside another component can be a quick way to prototype certain user interfaces, as the inner function has access to the whole closure of the component; however, this method may lead to issues in the long run, especially if you're not aware of how React reconciliation and rendering work. 
+
+Here is an important point for this pattern to consider and what follows is the best practice that we should mostly use instead:
+
+#### Inner functions returning JSX are not regular React Components
+
+A function like `renderInput` defined inside a component is not a regular React component. It doesn't have its own lifecycle or state, and it typically doesn't receive props, and instead accesses closure states & props of the parent component. Most importantly, **it cannot be rendered as a normal React component with angle brackets**. Instead, you **must** always call it as a regular function: `{renderInput()}`.
+If you do exclusively call it as a function, it doesn't lead to any obvious problems, other than readability and has a minimal performance overhead (the function is actually recreated on every render but it's extremely cheap in V8 and other browser engines). The good thing is that upon rendering, the returned JSX gets inlined and no dedicated React id is given to the return values of the inner render functions. However, upon refactoring the inner function to an inner component things get really weird:
+
+If you were to do said refactoring and render the inner `<Input />` component, the React component is recreated upon every render with a new React id. This throws the whole reconciliation process out of whack and causes the component to be unstable which results in a myriad of focus & state management problems.
+
+If you do want to use the render functions, use them sparingly for prototyping, otherwise, let's refactor them to standalone components:
+
+## Refactoring the inner render function to an outside component
+
+The solution here, is to use dedicated components that live on their own and to pass props to them. They should never be defined within another component and do not need access to any closures. They are self contained and deterministically turn the passed props and the state they define into a user interface. Always keep this equation in mind: `UI = fn(state + props)`
+
+There is some overhead in having to move the components out and define + type the props, but ideally we'll slowly migrate away from the `renderComponent` pattern and follow this best practice. 
+
+Consequently, you'd refactor the inner `renderInput` into a standalone component and pass down all the closures as props. ESLint and TypeScript already will make sure of that, but also don't forget to add the types.
+
+```jsx
+function Input({ query, setQuery, ... }: InputProps) {
+  // Component implementation...
+}
+
+// In the parent component:
+<Input 
+  query={query}
+  setQuery={setQuery}
+  ...
+/>
+```
+
+This way, `Input` is a regular React component that can be rendered with angle brackets for more readability, negligible performance gains and the added benefit of each component only having access to the minimum amount of information that they need.
+
+
 ## Rust
 ### Take care that in `assert_eq()` the left value is the expected one
 In order for us to better understand the code we follow the convention that the left value in `assert_eq` and `assert_neq` is the actual and the right value is the expected one.
