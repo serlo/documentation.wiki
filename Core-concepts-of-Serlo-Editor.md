@@ -8,14 +8,9 @@ An editor can mean different things regarding the context. They often refer to r
 - _Plugin editor_: The react component of a plugin used in edit mode, i.e. in the rows plugin there is a RowsEditor component which we call the “editor of the rows plugin”
 - _SubDocument editor_: The react component which is called for each plugin (see term “SubDocument”) in editing mode. It uses the editor of each plugin as a child element. 
 
-## EditorProvider, Document and InnerDocument
+## Editor & InnerDocument
 
-The Serlo editor can be instantiated in two ways:
-
-1. Standard set-up: one editor instance
-2. Special set-up with multiple editor instances or with multiple views on the same editor (e.g. a column layout with an editor left and a preview of the content on the right)
-
-In Case 1 the [Editor component](https://github.com/edtr-io/edtr-io/blob/5a79f3df760418b64ba31a3c413eb802be1fe033/packages/public/core/src/editor.tsx#L59) (i.e. Serlo editor) is rendered which contains an `InnerDocument` with a defined scope. This `InnerDocument` contains the `SubDocument` component for each plugin.
+The [Editor component](https://github.com/edtr-io/edtr-io/blob/5a79f3df760418b64ba31a3c413eb802be1fe033/packages/public/core/src/editor.tsx#L59) (i.e. Serlo editor) is rendered which contains an `InnerDocument` with a defined scope. This `InnerDocument` contains the `SubDocument` component for each plugin.
 
 ```typescript
 export function Editor<K extends string = string>(props: EditorProps<K>) {
@@ -70,32 +65,6 @@ export function InnerDocument<K extends string = string>({
       </React.Fragment>
     )
   }
-}
-```
-
-In Case 2 an [EditorProvider](https://github.com/edtr-io/edtr-io/blob/5a79f3df760418b64ba31a3c413eb802be1fe033/packages/public/core/src/editor.tsx#L97) is rendered containing `Documents` with the same scope. Here `Document` serves solely as a wrapper for `InnerDocument`. The `InnerDocuments` contain the `SubDocument` components for each plugin. This case was implemented for the SchulCloud.
-
-```typescript
-export function EditorProvider(props: EditorProviderProps) {
-  ...
-  const child = <Provider store={store}>{children}</Provider>
-  if (omitDragDropContext) return child
-  return <DndProvider backend={HTML5Backend}>{child}</DndProvider>
-}
-```
-
-```typescript
-export function Document<K extends string = string>(
-  props: Omit<EditorProps<K>, 'initialState'> & {
-    scope: string
-  } & (
-      | { mirror: true; initialState?: unknown }
-      | { mirror?: false; initialState: EditorProps<K>['initialState'] }
-    )
-) {
-  ...
-
-  return <InnerDocument scope={scope} {...rest} />
 }
 ```
 
