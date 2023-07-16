@@ -93,9 +93,9 @@ Reason:
 
 ### Inner renderFunctions vs React Components
 
-While defining a function to render JSX inside another component can be a quick way to prototype certain user interfaces, as the inner function has access to the whole closure of the component; however, this method may lead to issues in the long run, especially if you're not aware of how React reconciliation and rendering work. 
+The pattern of defining a function to render JSX inside another component is quite common across our frontend code base. It can be a quick way to prototype certain user interfaces and is recommended when working with render props (a function that can be passed into another component and renders JSX), as the inner function has access to the whole closure of the component; however, outside of the two use cases, it may lead to issues in the long run, especially if one is not aware of how React reconciliation and rendering works. 
 
-Here is an important point for this pattern to consider and what follows is the best practice that we should mostly use instead:
+Here is an important point to be aware about when using this pattern and what follows is the best practice that we should mostly use instead:
 
 #### Inner functions returning JSX are not regular React Components
 
