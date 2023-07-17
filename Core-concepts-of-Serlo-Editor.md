@@ -46,14 +46,29 @@ Sub-Document (Plugin + Plugin-Toolbar)
 
 ## Plugin
 
-Each plugin describes a content type which can be used in the editor, e.g. single-choice multiple-choice (sc-mc) exercise. A plugin is always defined by a `PluginState` and a `PluginConfig` and the `PluginComponent`. 
+The content in the editor can be divided into a hierarchy of blocks. Every text block, image, geogebra applet and so on is its own block within the content. We call those blocks "plugins". Plugins can be nested within each other. A multimedia plugin for example can contain a text plugin on the left and an image plugin on the right. 
+
+A plugin is always defined by a `PluginState` and a `PluginConfig` and the `PluginComponent`. 
 
 - `PluginState`: contains the content of the plugin, e.g. for sc-mc these are answers of the exercise. The content is read from the Redux store or the database. 
 - `PluginConfig`: contains global configuration options or defaults for the plugin, e.g. default feedback if no feedback defined in PluginState.
 - `PluginComponent`: The React component rendering the plugin
 
+## Plugin configuration
+
+Plugins can be configured to behave & look differently. For each plugin type there is a default configuration which is set in the `config` property at startup and serves as a base configuration for all instantiated plugin components of that type. See `.../serlo-editor/plugins/[plugin type]/index.tsx`. 
+
+Plugins need to be configured differently in certain cases. For example, the text plugin in the header of a box plugin should not allow the user to create lists. 
+
+Ways to customize the configuration: 
+- When a plugins default (state, config, component)-triplet are created at startup, the  state can also contain default configuration for the nested plugins. A box plugin for example can configure its text plugin in the box title to now allow lists in the title. See `createBoxState` in `.../serlo-editor/plugins/box/index.tsx` 
+- You can pass configuration as a prop to the `SubDocument` component using prop `pluginProps.config`. This is usually done through `ChildStateType.render({ config: ... })`. This function is for example called when rendering the box plugin title. It takes a configuration object, merges it with the initial configuration and instantiates a new `SubDocument` component passing the merged configuration.
+
+In the end, a newly instantiated plugin component (for example `BoxEditor`) will receive the resulting configuration as a prop and change its look & behavior accordingly. 
+
 ## Serialized / Deserialized state
 
+<!-- Check if this is correct -->
 - _Serialized_ state: The plugin state as it is saved in the database (tree structure, aka JSON)
 - _Deserialized_ state: The plugin state as it is used in the editor and the redux store (structure with links)
 
