@@ -62,7 +62,7 @@ To create the new version and release it:
 
 1. Checkout the [serlo/api.serlo.org](https://github.com/serlo/api.serlo.org) repository and create a new branch that will be used for the changes that will be generated to create the new tag version.
 1. Make sure that the [`core.editor` git config](https://git-scm.com/book/en/v2/Appendix-C%3A-Git-Commands-Setup-and-Config) is set in the host where you are running the script.
-1. Run `yarn upgrade-version`.
+1. Run `yarn update-version`.
 1. You will see that the [scripts/changelog.ts](https://github.com/serlo/api.serlo.org/blob/main/scripts/changelog.ts) file will open in the editor you setup in step 2.
 1. In the [`release`](https://github.com/serlo/api.serlo.org/blob/main/scripts/changelog.ts#L25) property of the [scripts/changelog.ts](https://github.com/serlo/api.serlo.org/blob/main/scripts/changelog.ts) file, add a new object with the `tagName`, `date` and the changes that are included in the new release ([here](https://github.com/inyono/changelog/blob/main/src/release.ts#L5-L13) you can see the shape of the `release Section`). 
    * To get information on the included changes, you can compare the latest tag (e.g. https://github.com/serlo/api.serlo.org/releases/tag/v0.52.0) with the main branch (e.g. https://github.com/serlo/api.serlo.org/compare/main..v0.52.0) and review the changes that were made between the two versions).
