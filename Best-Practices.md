@@ -129,6 +129,46 @@ function Input({ query, setQuery, ... }: InputProps) {
 
 This way, `Input` is a regular React component that can be rendered with angle brackets for more readability, negligible performance gains and the added benefit of each component only having access to the minimum amount of information that they need.
 
+## Testing
+
+Consistent and efficient testing is crucial for ensuring the reliability of our software.
+
+### 1. QA-Prefixed Classnames
+
+When writing tests that interact with the DOM, we have settled on using class names instead of data-testids or similar. We are prefixing all our classNames with `qa-`. 
+
+In the e2e test repository, a utility helper called `I.clickByQaClassName` exists that will help us to select and click elements by their distinct qa- class name; hence, will prevent tests from breaking when unrelated changes are made in our app (such as using different styles or HTML elements).
+
+
+```typescript
+I.clickByQaClassName('plugin:text-editor');
+```
+
+
+### 2. Make Tests Readable
+
+For better readability and understanding of what each test does, separate different actions and assertions with a newline, as shown here:
+
+```typescript
+I.say('Toggle bold on');
+I.pressKey(['CommandOrControl', 'B']);
+I.seeElement({ css: 'b' });
+
+I.say('Toggle bold off');
+I.pressKey(['CommandOrControl', 'B']);
+I.dontSeeElement({ css: 'b' });
+```
+
+You can use `I.say("Action about to be performed")` to make the terminal output a little bit easier to scan.
+
+### 3. Descriptive Assertions
+
+Use assertions that clearly describe what they're checking. It helps anyone reading the test to understand the intent quickly.
+
+### 4. Test isolation
+
+Each test should be an independent unit. This means one test shouldn't rely on another test or its state. If tests share setup, consider using before hooks to centralize common setup steps.
+
 
 ## Rust
 ### Take care that in `assert_eq()` the left value is the expected one
