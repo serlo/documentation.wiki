@@ -133,11 +133,12 @@ This way, `Input` is a regular React component that can be rendered with angle b
 
 Consistent and efficient testing is crucial for ensuring the reliability of our software.
 
-### 1. QA-Prefixed Classnames
+### 1. Selections based on data-qa attributes
 
 When writing tests that interact with the DOM, we have settled on using data-qa attributes.
 
-In the e2e test repository, a [custom locator](https://codecept.io/plugins/#customlocator) from codecept was enabled. It allows you to select any data-qa attribute simply by prefixing your action or assertion with `$`. E.g [data-qa-quickbar] could be clicked with simply `I.click('$quickbar')`. :tada: Please adhere to clicking elements and selecting them by their data-qa attributes opposed to css classNames or similar, as it will prevent tests from breaking when unrelated changes are made in our app (such as using different styles or HTML elements).
+In the e2e test repository, a [custom locator](https://codecept.io/plugins/#customlocator) from codecept was enabled. It allows you to select any element by their data-qa attribute simply by prefixing your action or assertion with `$`. E.g [data-qa-quickbar] could be clicked by writing `I.click('$quickbar')`. :tada:
+Please adhere to clicking elements and selecting them by their data-qa attributes opposed to css classNames or similar, as it will prevent tests from breaking when unrelated changes are made in our app (such as using different styles or HTML elements).
 
 ### 2. Make Tests Readable
 
