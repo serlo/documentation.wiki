@@ -555,3 +555,8 @@ The property `entities` was named to `resources` and is the primary way to fetch
 #### Introduction of the `mainEntityOfPage` Property
 
 - A new `mainEntityOfPage` property has been added, which includes an array of objects. Each object in the array contains an `id` and a `provider` property. The `id` links to "https://serlo.org/metadata", while the `provider` links to the Serlo organization.
+
+## Changelog 1.1.0
+
+- Add `type` of `WebContent` for `mainEntityOfPage` (see discussion in https://github.com/dini-ag-kim/amb/issues/218 of AMB)
+- Add the vocabulary of https://vocabs.openeduhub.de/w3id.org/openeduhub/vocabs/new_lrt/index.html to `learningResourceType`
