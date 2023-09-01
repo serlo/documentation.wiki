@@ -17,7 +17,7 @@ export enum EditorPluginType {
 
 ## Step 2: Create your plugin config and component
 
-Create a new folder within serlo-editor/plugins and export your component.
+Create a new folder within `serlo-editor/plugins` and export your component.
 
 ```tsx
 export type AudioProps = EditorPluginProps<AudioPluginState>
@@ -64,13 +64,13 @@ export type FrontendAudioNode = EditorAudioPlugin & {
 
 Then add it to the appropriate Node type. As this particular plugin doesn't have to render a slate editor, it is considered a void node `FrontendVoidNode`.
 
-## Step 5: Update Article Renderer (`article-renderer.tsx`)
+## Step 5: Update Frontend Renderer (`article-renderer.tsx`)
 
 Include your plugin in the `src/schema/article-renderer.tsx` file so that it can be properly rendered in articles.
 
 ## Step 6: Serialize Plugin State in `convert-edtr-io-state.tsx`
 
-You'll need to add some code that converts your plugin's state for serialization. Modify the `convert-edtr-io-state.tsx` file as follows:
+You'll need to add some code that converts your plugin's state into the state format the frontend expects. Modify the `convert-edtr-io-state.tsx` file as follows:
 
 ```tsx
 if (node.plugin === EditorPluginType.Audio) {
@@ -92,7 +92,7 @@ if (node.plugin === EditorPluginType.Audio) {
 ```
 
 
-## Step 7: Add to `editor-plugins.ts` to fix type errors
+## Step 7: Add to `editor-plugins.ts`
 
 Finally, add your plugin to the `types/editor-plugins.ts` file to complete its integration into the editor.
 
@@ -108,11 +108,6 @@ export type SupportedEditorPlugin =
   | EditorAudioPlugin
 ```
 
-## Step 8: Integrate with Multimedia Plugins (Optional)
+## Step 8: Allow inside Multimedia Plugin (Optional)
 
-If your plugin should be compatible within the multimedia plugin, add it to `plugins/multimedia/index.ts`.
-
-## Step 9: Update Paste Handling in `paste-hack/editor.tsx` (Optional)
-
-For better user experience, add copy-paste support for your plugin in the `StateDecoder` of `paste-hack/editor.tsx`.
-
+If your plugin makes sense in the explanation part of the multimedia plugin, add it to `plugins/multimedia/index.ts`.
