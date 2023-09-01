@@ -68,7 +68,7 @@ Then add it to the appropriate Node type. As this particular plugin doesn't have
 
 Include your plugin in the `src/schema/article-renderer.tsx` file so that it can be properly rendered in articles.
 
-## Step 6: Serialize Plugin State in `convert-edtr-io-state.tsx`
+## Step 6: Convert Plugin State for Frontend in `convert-edtr-io-state.tsx`
 
 You'll need to add some code that converts your plugin's state into the state format the frontend expects. Modify the `convert-edtr-io-state.tsx` file as follows:
 
