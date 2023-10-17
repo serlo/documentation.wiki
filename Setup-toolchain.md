@@ -69,9 +69,15 @@ you need to install `nodejs` in version `18.14.0` and `yarn` in version `1.22.19
 
 ## Setup of editor
 
-### VSCode 
+### VS Code / VSCodium
 - TypeScript: https://github.com/serlo/frontend/wiki/VS-Code
-- [Rust plugin](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+- [Rust plugin](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer):
+  - Make sure to copy the `DATABASE_URL` env variable from `.env` file to the VS Code Workspace Rust plugin settings, like:
+    ```
+    "rust-analyzer.check.extraEnv": {
+      "DATABASE_URL": "mysql://root:secret@localhost:3306/serlo"
+    }
+    ```
 - [Git plugin](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
 
 ### Intellij 
