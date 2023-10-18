@@ -564,4 +564,4 @@ The property `entities` was named to `resources` and is the primary way to fetch
 ## Changelog 1.2.0
 
 - Add property `image` to all resources pointing to a thumbnail for the learning resource (based on the subject).
-- Fix a bug that for some CC-BY-SA resources the URL to the original author was returned as the license URL. Now in those cases it correctly returns a URL pointing to the CC license and the URL of the original author was added in the list of the creators.
+- Fix [a bug](https://github.com/serlo/backlog/issues/266) that for some CC-BY-SA resources the URL to the original author was returned as the license URL. Now in those cases it correctly returns a URL pointing to the CC license and the URL of the original author was added in the list of the creators.
