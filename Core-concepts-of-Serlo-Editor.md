@@ -54,6 +54,16 @@ A plugin is always defined by a `PluginState` and a `PluginConfig` and the `Plug
 - `PluginConfig`: contains global configuration options or defaults for the plugin, e.g. default feedback if no feedback defined in PluginState.
 - `PluginComponent`: The React component rendering the plugin
 
+
+Plugins usually have at least:
+- `index.tsx` defines the plugin state, config etc.
+- `editor.tsx` renders the editing view and logic
+- `static.tsx` contains only the necessary code to render a component from the static documents format
+- `renderer.tsx` contains only the markup and styling that can be shared between `static` and `editor`
+
+![overview of editor plugin files](https://user-images.githubusercontent.com/1258870/269955989-ba146bba-8f25-4a2c-83fc-e59624c46da6.png)
+
+
 ## Plugin configuration
 
 Plugins can be configured to behave & look differently. For each plugin type there is a default configuration which is set in the `config` property at startup and serves as a base configuration for all instantiated plugin components of that type. See `.../serlo-editor/plugins/[plugin type]/index.tsx`. 
@@ -66,11 +76,10 @@ Ways to customize the configuration:
 
 In the end, a newly instantiated plugin component (for example `BoxEditor`) will receive the resulting configuration as a prop and change its look & behavior accordingly. 
 
-## Serialized / Deserialized state
+## Static / Store state
 
-<!-- Check if this is correct -->
-- _Serialized_ state: The plugin state as it is saved in the database (tree structure, aka JSON)
-- _Deserialized_ state: The plugin state as it is used in the editor and the redux store (structure with links)
+- **Static** state: Editor state as it is saved in the database and that is used by the StaticRenderer (JSON tree structure)
+- **Store** state: Editor state as it is stored in the Redux Store and in the editor (flat structure with ids instead of tree)
 
 ## Store
 The redux store handles temporary changes to the documents and undo/redo. Whenever a change happens in the editor, an event is triggered and a so-called action is dispatched to the store. An action for a change is of the following form: 
