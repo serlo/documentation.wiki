@@ -13,19 +13,8 @@ We use the `redux` library to save the state of the editor. Redux allows us to c
 `SlateJS` is a library for rich-text editing which is key to the text plugin of the editor. To get a first idea, we recommend the walkthroughs in their [documentation](https://docs.slatejs.org/). To see how we use slate in the Serlo editor, have a look at these [slides](
 https://docs.google.com/presentation/d/1gww-KXR9VB8ujCGBGKSP4fgfyl-cqKww1-1b5PyxxN0/edit#slide=id.g195117afa8d_17_53).
 
-## Lerna/Yarn
-[Yarn](https://yarnpkg.com/getting-started) is actually a package manager, but we use it for building packages. Since the repository is a mono-repo, we use [lerna](https://lerna.js.org/) which makes it possible to execute yarn commands in subpackages (each subpackage has its own package.json file).
-
-The most useful commands are:
-
-```
-yarn start # this commands starts and opens the storybook locally
-yarn test # this command runs all the tests using jest
-yarn lint/format # this command runs the linter/formatter
-```
-
-## Storybook
-The storybook is the test environment for the editor which can be run locally using yarn start. For each plugin, an editing and a rendering view is displayed. Changes in the code or functionality of plugins can be thus tested using the storybook. There are no automated tests in the repository. 
+## Yarn / Setup / Dev server
+See the [Frontend Readme](https://github.com/serlo/frontend) for setting up your local environment.
 
 ## Serlo infrastructure
 Within the Serlo infrastructure, the editor is embedded in the frontend. To learn more about the Serlo infrastructure, have a look at this [documentation](https://github.com/serlo/documentation/wiki/Serlo-Infrastructure). 
@@ -33,13 +22,13 @@ Within the Serlo infrastructure, the editor is embedded in the frontend. To lear
 ## Redux-devtools
 `Redux-devtools` is a tool that allows developers to trace all the actions dispatched to the store, inspect the payload, undo and redo the actions to get a better understanding of the redux process. To set it up, replace composeEnhancers [here](https://github.com/edtr-io/edtr-io/blob/5a79f3df760418b64ba31a3c413eb802be1fe033/packages/public/store-devtools/src/index.ts#L15) by
 
-```typescript 
+```ts 
 window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose
 ```
 
 Additionally, switch the trace function on to select an action in the history and see the callstack that triggered it: 
 
-```typescript
+```ts
 window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__({
      trace: true,
      traceLimit: 25,
