@@ -494,31 +494,30 @@ We are evaluating other alternatives to this somewhat cumbersome process of hand
 
 Please get in contact with us and let us know if this is something of interest to you and your team. You can find the email to reach us on the [metadata website](https://www.serlo.org/metadata).  
 
-## Changelog 1.0.0
+## Changelog
+### Changelog 1.0.0
 
-### Breaking Changes
+#### Breaking Changes
 
 Our Metadata API has undergone significant changes from the old version to version 1.0.0. Here's a summary of these changes:
 
-#### Changes to the GraphQl payload
+##### Changes to the GraphQl payload
 
 The property `entities` was named to `resources` and is the primary way to fetch metadata from our GraphQL API. 
 
-#### Changes to the `@context` Property 
+##### Changes to the `@context` Property 
 
 - The previous context `"https://w3id.org/kim/lrmi-profile/draft/context.jsonld"` has been replaced by `"https://w3id.org/kim/amb/context.jsonld"`.
-
-- Alongside the existing "@language": "de", three additional attributes have been introduced: 
-
+- Alongside the existing "@language": "de", three additional attributes have been introduced:
    - "@vocab": "http://schema.org/"
    - "type": "@type"
    - "id": "@id"
 
-#### Changes to Entity Descriptions
+##### Changes to Entity Descriptions
 
 - The `description` property is no longer universally available. From now on, it will only be present in entities where a description exists.
 
-#### Introduction of the `creator` Property
+##### Introduction of the `creator` Property
 
 - A new `creator` property has been added, representing an array of objects. Each object in this array corresponds to a different author and includes an `id`, `name`, `type`, and `affiliation`. The `affiliation` object always refers to the Serlo organization, represented as follows:
 
@@ -530,43 +529,43 @@ The property `entities` was named to `resources` and is the primary way to fetch
 }
 ```
 
-#### Changes to the `learningResourceType` Property
+##### Changes to the `learningResourceType` Property
 
 - The `learningResourceType` property, previously a string, is now an array of objects. Each object has an `id` property. The value of this property maps to a vocabulary term defined in the AMB standard, or more precisely [here](https://vocabs.openeduhub.de/w3id.org/openeduhub/vocabs/learningResourceType/index.html).
 
-#### Changes to the `maintainer` and `publisher` Properties
+##### Changes to the `maintainer` and `publisher` Properties
 
 - The `maintainer` and `publisher` properties have been expanded from simple strings to objects with `id`, `type`, and `name` fields. Both now link to the Serlo organization.
 
-#### Changes to the `version` Property
+##### Changes to the `version` Property
 
 - The `version` property has transitioned from a simple string to an object containing an `id` field. This change supports serving and versioning the most current revision of an entity.
 
-### Other Changes
+#### Other Changes
 
-#### Introduction of the `about` Property
+##### Introduction of the `about` Property
 
 - The new `about` property is an array of subjects the resource belongs to.
 
-#### Introduction of the `isPartOf` Property
+##### Introduction of the `isPartOf` Property
 
 - The new `isPartOf` property is an array of objects. Each object includes an `id` property, which is a URL pointing to the taxonomy of the entity.
 
-#### Introduction of the `mainEntityOfPage` Property
+##### Introduction of the `mainEntityOfPage` Property
 
 - A new `mainEntityOfPage` property has been added, which includes an array of objects. Each object in the array contains an `id` and a `provider` property. The `id` links to "https://serlo.org/metadata", while the `provider` links to the Serlo organization.
 
-## Changelog 1.1.0
+### Changelog 1.1.0
 
 - Add `type` of `WebContent` for `mainEntityOfPage` (see discussion in https://github.com/dini-ag-kim/amb/issues/218 of AMB)
 - Add the vocabulary of https://vocabs.openeduhub.de/w3id.org/openeduhub/vocabs/new_lrt/index.html to `learningResourceType`
 
-## Changelog 1.2.0
+### Changelog 1.2.0
 
 - Add property `image` to all resources pointing to a thumbnail for the learning resource (based on the subject).
 - Fix [a bug](https://github.com/serlo/backlog/issues/266) that for some CC-BY-SA resources the URL to the original author was returned as the license URL. Now in those cases it correctly returns a URL pointing to the CC license and the URL of the original author was added in the list of the creators.
 - Links in `learningResourceType` to the deprecated vocabulary https://vocabs.openeduhub.de/w3id.org/openeduhub/vocabs/learningResourceType/index.html have been deleted.
 
-## Changelog 1.3.0
+### Changelog 1.3.0
 
 - We have added some additional filters to exclude some content like pages from our documententation or articles in construction from our metadata API.
