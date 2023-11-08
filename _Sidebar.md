@@ -12,6 +12,19 @@
 * [How to query Serlo content via GraphQL](https://github.com/serlo/documentation/wiki/GraphQL-API)
 * [Metadata API](https://github.com/serlo/documentation/wiki/Metadata-API)
 
+# Integration with Mein Bildungsraum
+* [SSO](https://github.com/serlo/documentation/wiki/SSO)
+* [Data Wallet](https://github.com/serlo/documentation/wiki/Data-Wallet)
+
+# Serlo Editor
+* [Introduction to the Serlo editor](https://github.com/serlo/documentation/wiki/Introduction-to-the-Serlo-Editor)
+* [Core concepts of the Serlo editor](https://github.com/serlo/documentation/wiki/Core-concepts-of-Serlo-Editor)
+* [Packages of the Serlo editor](https://github.com/serlo/documentation/wiki/Packages-of-the-Serlo-Editor)
+* [Creating a new plugin](https://github.com/serlo/documentation/wiki/Creating-a-new-plugin)
+* [Redux process in the Serlo editor](https://github.com/serlo/documentation/wiki/Redux-process-of-the-Serlo-Editor)
+* [The content format of the Serlo editor](https://github.com/serlo/documentation/wiki/Content-format)
+* [How the Serlo Editor is integrated into edu-sharing via LTI](https://github.com/serlo/documentation/wiki/LTI-integration-of-the-Serlo-Editor-in-edu-sharing)
+
 # Backend
   * [RoadMap for new Backend Developers](https://github.com/serlo/documentation/wiki/RoadMap-for-new-Backend-Developers)
   * [Database Layer](https://github.com/serlo/documentation/wiki/Database-Layer)
@@ -24,21 +37,8 @@
     * [Testing](https://github.com/serlo/documentation/wiki/Testing)
     * [Overview of type system](https://github.com/serlo/documentation/wiki/Overview-of-type-system)
 
-# Serlo Editor
-
-* [Introduction to the Serlo editor](https://github.com/serlo/documentation/wiki/Introduction-to-the-Serlo-Editor)
-* [Core concepts of the Serlo editor](https://github.com/serlo/documentation/wiki/Core-concepts-of-Serlo-Editor)
-* [Packages of the Serlo editor](https://github.com/serlo/documentation/wiki/Packages-of-the-Serlo-Editor)
-* [Creating a new plugin](https://github.com/serlo/documentation/wiki/Creating-a-new-plugin)
-* [Redux process in the Serlo editor](https://github.com/serlo/documentation/wiki/Redux-process-of-the-Serlo-Editor)
-* [The content format of the Serlo editor](https://github.com/serlo/documentation/wiki/Content-format)
-* [How the Serlo Editor is integrated into edu-sharing via LTI](https://github.com/serlo/documentation/wiki/LTI-integration-of-the-Serlo-Editor-in-edu-sharing)
-
 # MySQL Database
 
 * [Introduction](https://github.com/serlo/documentation/wiki/Database)
 * [Database Explained](https://github.com/serlo/documentation/wiki/Database-Explained)
 
-# Integration with Mein Bildungsraum
-* [SSO](https://github.com/serlo/documentation/wiki/SSO)
-* [Data Wallet](https://github.com/serlo/documentation/wiki/Data-Wallet)
