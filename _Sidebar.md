@@ -13,8 +13,8 @@
 * [Metadata API](https://github.com/serlo/documentation/wiki/Metadata-API)
 
 # Integration with Mein Bildungsraum
-* [SSO](https://github.com/serlo/documentation/wiki/SSO)
-* [Data Wallet](https://github.com/serlo/documentation/wiki/Data-Wallet)
+* [Single Sign On](https://github.com/serlo/documentation/wiki/SSO)
+* [Integration with the Data Wallet](https://github.com/serlo/documentation/wiki/Data-Wallet)
 
 # Serlo Editor
 * [Introduction to the Serlo editor](https://github.com/serlo/documentation/wiki/Introduction-to-the-Serlo-Editor)
