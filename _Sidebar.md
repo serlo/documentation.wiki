@@ -41,4 +41,4 @@
 
 # Integration with Mein Bildungsraum
 * [SSO](https://github.com/serlo/documentation/wiki/SSO)
-* [Data Wallet](https://github.com/serlo/documentation/wiki/wallet)
+* [Data Wallet](https://github.com/serlo/documentation/wiki/Data-Wallet)
