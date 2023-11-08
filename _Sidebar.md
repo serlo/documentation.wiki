@@ -39,5 +39,6 @@
 * [Introduction](https://github.com/serlo/documentation/wiki/Database)
 * [Database Explained](https://github.com/serlo/documentation/wiki/Database-Explained)
 
-# Single Sign-On
-* [SSO zwischen Serlo-Webseite und Mein Bildungsraum](https://github.com/serlo/documentation/wiki/SSO)
+# Integration with Mein Bildungsraum
+* [SSO](https://github.com/serlo/documentation/wiki/SSO)
+* [Data Wallet](https://github.com/serlo/documentation/wiki/wallet)
