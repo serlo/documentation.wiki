@@ -111,3 +111,14 @@ export type SupportedEditorPlugin =
 ## Step 8: Allow inside Multimedia Plugin (Optional)
 
 If your plugin makes sense in the explanation part of the multimedia plugin, add it to `plugins/multimedia/index.ts`.
+
+## Last step: Test usual suspects (known sources of bugs)
+
+ - Focus management:
+   - Test if the new plugin works well with all focus management features:
+      - Autofocus the plugin when newly added
+      - Tab and Shift+Tab work as expected within the plugin
+   - Test if general focus management still works as expected:
+      - Title still autofocused on page load
+      - Tab and Shift+Tab work as expected between different plugins
+      - Moving among plugins with Up and Down arrows
