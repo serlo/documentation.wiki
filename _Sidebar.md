@@ -15,6 +15,7 @@
 # Integration with Mein Bildungsraum
 * [Single Sign On](https://github.com/serlo/documentation/wiki/SSO)
 * [Integration with the Data Wallet](https://github.com/serlo/documentation/wiki/Data-Wallet)
+* [User-Journey](https://github.com/serlo/documentation/wiki/User-Journey)
 
 # Serlo Editor
 * [Introduction to the Serlo editor](https://github.com/serlo/documentation/wiki/Introduction-to-the-Serlo-Editor)
