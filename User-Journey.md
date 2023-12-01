@@ -2,7 +2,7 @@ Im Folgenden beschreiben wir, wie den User Journey auf Serlo getestet werden kan
 
 |||
 |-|-|
-|**1. Öffnen Sie [journey.serlo-staging.dev/auth/login](https://journey.serlo-staging.dev/auth/login) in Ihrem Browser und melden Sie sich ein. Sollten Sie keinen Account haben, könnnen Sie sich registrieren** |<img width="300px" alt="Login-Formular" src="https://github.com/serlo/documentation/assets/45924645/2618d352-43da-4cb7-86a0-826023856948">|
+|**1. Öffnen Sie [journey.serlo-staging.dev/auth/login](https://journey.serlo-staging.dev/auth/login) in Ihrem Browser und melden Sie sich über "Anmelden mit Mein Bildungsraum" per Single-Sign-On an.** |<img width="300px" alt="Login-Formular" src="https://github.com/serlo/documentation/assets/45924645/2618d352-43da-4cb7-86a0-826023856948">|
 |**2. Öffnen Sie [journey.serlo-staging.dev/willkommen](https://journey.serlo-staging.dev/willkommen) und klicken Sie auf "Zugriff auf Data-Wallet einrichten".** |<img width="300px" alt="User-Journey-Willkommen-Seite" src="https://github.com/serlo/documentation/assets/45924645/3f843ef3-b857-418b-8c94-a5d481fd2f63">|
 |**3. Scannen Sie den QR-Code mit der App "Mein Bildungsraum: Wallet" in einem neuen Profil.** | <img width="300px" alt="QR-Code" src="https://github.com/serlo/documentation/assets/45924645/dfd754fb-2055-422b-a847-4979addc031b"> |
 |**4. Auf der Wallet-App fügen Sie den Kontakt hinzu.**|<img width="300px" alt="Kontakt auf Wallet App hinzufügen" src="https://github.com/serlo/documentation/assets/45924645/ba204270-7afd-4f62-b527-8af7d91159ed"> |
