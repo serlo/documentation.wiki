@@ -1,1 +1,15 @@
-WIP
+Im Folgenden beschreiben wir, wie den User Journey auf Serlo getestet werden kann:
+
+|||
+|-|-|
+|**1. Öffnen Sie [journey.serlo-staging.dev/auth/login](https://journey.serlo-staging.dev/auth/login) in Ihrem Browser und melden Sie sich ein. Sollten Sie keinen Account haben, könnnen Sie sich registrieren** |<img width="300px" alt="Login-Formular" src="https://github.com/serlo/documentation/assets/45924645/2618d352-43da-4cb7-86a0-826023856948">|
+|**2. Öffnen Sie [journey.serlo-staging.dev/willkommen](https://journey.serlo-staging.dev/willkommen) und klicken Sie auf "Zugriff auf Data-Wallet einrichten".** |<img width="300px" alt="User-Journey-Willkommen-Seite" src="https://github.com/serlo/documentation/assets/45924645/3f843ef3-b857-418b-8c94-a5d481fd2f63">|
+|**3. Scannen Sie den QR-Code mit der App "Mein Bildungsraum: Wallet" in einem neuen Profil.** | <img width="300px" alt="QR-Code" src="https://github.com/serlo/documentation/assets/45924645/dfd754fb-2055-422b-a847-4979addc031b"> |
+|**4. Auf der Wallet-App fügen Sie den Kontakt hinzu.**|<img width="300px" alt="Kontakt auf Wallet App hinzufügen" src="https://github.com/serlo/documentation/assets/45924645/ba204270-7afd-4f62-b527-8af7d91159ed"> |
+|**5. Zurück im Browser klicken Sie auf "Jetzt zum Kurs"**| <img width="300px" alt="Link zum Kurs" src="https://github.com/serlo/documentation/assets/45924645/369be196-5433-42ad-8fd2-71068d4249b8"> |
+|**6. Klicken Sie auf "Weiter", bis Sie auf eine Aufgabe kommen**| <img width="300px" alt="Weiter-Button" src="https://github.com/serlo/documentation/assets/45924645/36e0f4ac-34b7-4c70-9fb1-2f805ede6abb"> |
+|**7. Lösen Sie die Aufgabe und klicken Sie auf "Stimmt's?"**| <img width="300px" alt="Aufgabe" src="https://github.com/serlo/documentation/assets/45924645/7ab2be57-f762-4cd5-acec-8bee14924aa7"> |
+|**8. Klicken Sie auf "In deiner Wallet speichern".**| <img width="300px" alt="Button zum Speichern in der Wallet" src="https://github.com/serlo/documentation/assets/45924645/86dfcea1-78b9-4550-9d49-50e148d691c5"> |
+|**9. Zurück auf der Wallet-App bekommen Sie eine Aktualisierung.**| <img width="300px" alt="Aktualisierung auf Wallet" src="https://github.com/serlo/documentation/assets/45924645/e32bc507-a4ff-4581-8848-72c5de3a452f"> |
+|**10. Klicken Sie auf "Messages" und auf "To Decide: Incoming Request".**| <img width="300px" alt="Messages" src="https://github.com/serlo/documentation/assets/45924645/e32bc507-a4ff-4581-8848-72c5de3a452f"> |
+|**11. Akzeptieren Sie die Aktualisierung.**| <img width="300px" alt="Weiter-Button" src="https://github.com/serlo/documentation/assets/45924645/c9288c29-e3ae-4bb7-b604-d6d27c8fda2f"> |
