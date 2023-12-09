@@ -1,4 +1,4 @@
-Im Folgenden beschreiben wir, wie den User Journey auf Serlo getestet werden kann:
+Wir haben eine User-Journey erstellt, mit der das Zusammenspiel von SSO, Data-Wallet und den Inhalten auf serlo.org getestet werden kann. Im Folgenden beschreiben wir, wie die User Journey auf Serlo getestet werden kann:
 
 |||
 |-|-|
