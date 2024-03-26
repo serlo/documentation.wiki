@@ -37,6 +37,7 @@
     * [Resolvers](https://github.com/serlo/documentation/wiki/Resolvers)
     * [Testing](https://github.com/serlo/documentation/wiki/Testing)
     * [Overview of type system](https://github.com/serlo/documentation/wiki/Overview-of-type-system)
+  * [Metadata API development](https://github.com/serlo/documentation/wiki/Metadata-API-development)
 
 # MySQL Database
 
