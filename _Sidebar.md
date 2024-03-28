@@ -29,6 +29,7 @@
 # Backend
   * [RoadMap for new Backend Developers](https://github.com/serlo/documentation/wiki/RoadMap-for-new-Backend-Developers)
   * [Database Layer](https://github.com/serlo/documentation/wiki/Database-Layer)
+    * [Metadata API development](https://github.com/serlo/documentation/wiki/Metadata-API-development)
   * [api.serlo.org](https://github.com/serlo/documentation/wiki/Introduction-to-api.serlo.org)
     * [Overview of architecture](https://github.com/serlo/documentation/wiki/Architecture)
     * [How a GraphQL request is resolved](https://github.com/serlo/documentation/wiki/How-a-GraphQL-request-is-resolved)
@@ -37,7 +38,7 @@
     * [Resolvers](https://github.com/serlo/documentation/wiki/Resolvers)
     * [Testing](https://github.com/serlo/documentation/wiki/Testing)
     * [Overview of type system](https://github.com/serlo/documentation/wiki/Overview-of-type-system)
-  * [Metadata API development](https://github.com/serlo/documentation/wiki/Metadata-API-development)
+
 
 # MySQL Database
 
