@@ -569,3 +569,10 @@ The property `entities` was named to `resources` and is the primary way to fetch
 ### Changelog 1.3.0
 
 - We have added some additional filters to exclude some content like pages from our documententation or articles in construction from our metadata API.
+
+### Changelog 2.0.0
+
+#### Breaking Changes
+
+* We deleted the `edges` property in the return type of `resources`.
+* We renamed `EntityMetadataConnection` to `ResourceMetadataConnection` (this is the return type if `resources`)
