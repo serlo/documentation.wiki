@@ -15,7 +15,7 @@ The MetadataQuery endpoint is a part of the GraphQL API and allows you to fetch 
 ```GraphQL
   query {
     metadata {
-      resources(first: 10, instance: "de", modifiedAfter: "2023-05-17T00:00:00Z") {
+      resources(first: 10, instance: de, modifiedAfter: "2023-05-17T00:00:00Z") {
         nodes
         pageInfo {
           hasNextPage
@@ -85,7 +85,7 @@ curl --location 'https://api.serlo.org/graphql' \
 '    "variables": {                                                 '\
 '        "first": 10,                                               '\
 '        "after": "NjI4Mw==",                                       '\
-'        "instance": "de",                                          '\
+'        "instance": de,                                          '\
 '        "modifiedAfter": "2023-05-17T00:00:00Z"                    '\
 '    }                                                              '\
 '}'
@@ -95,7 +95,7 @@ In this example, we're fetching the first 10 records after the record with ID `N
 
 ### Querying in Node.js
 
-Note that following code example requires a Node.js version of 18 or greater to have the `fetch` function available in the global scope without third party packages. If you're on a lower Node.js version, consider using `node-fetch` or similar libraries. Here's how you can query the API:
+Note that the following code example requires a Node.js version of 18 or greater to have the `fetch` function available in the global scope without third party packages. If you're on a lower Node.js version, consider using `node-fetch` or similar libraries. Here's how you can query the API:
 
 ```javascript
 const gql = require("graphql-tag");
