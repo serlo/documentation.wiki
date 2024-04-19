@@ -15,7 +15,7 @@ The MetadataQuery endpoint is a part of the GraphQL API and allows you to fetch 
 ```GraphQL
   query {
     metadata {
-      resources(first: 10, instance: de, modifiedAfter: "2023-05-17T00:00:00Z") {
+      resources(first: 10, instance: "de", modifiedAfter: "2023-05-17T00:00:00Z") {
         nodes
         pageInfo {
           hasNextPage
@@ -85,7 +85,7 @@ curl --location 'https://api.serlo.org/graphql' \
 '    "variables": {                                                 '\
 '        "first": 10,                                               '\
 '        "after": "NjI4Mw==",                                       '\
-'        "instance": de,                                          '\
+'        "instance": "de",                                          '\
 '        "modifiedAfter": "2023-05-17T00:00:00Z"                    '\
 '    }                                                              '\
 '}'
