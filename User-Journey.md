@@ -2,8 +2,8 @@ Wir haben eine User-Journey erstellt, mit der das Zusammenspiel von SSO, Data-Wa
 
 |||
 |-|-|
-|**1. Öffnen Sie [journey.serlo-staging.dev/auth/login](https://journey.serlo-staging.dev/auth/login) in Ihrem Browser und melden Sie sich über "Anmelden mit Mein Bildungsraum" per Single-Sign-On an.** |<img width="300px" alt="Login-Formular" src="https://github.com/serlo/documentation/assets/45924645/2618d352-43da-4cb7-86a0-826023856948">|
-|**2. Sie werden auf [journey.serlo-staging.dev/willkommen](https://journey.serlo-staging.dev/willkommen) weitergeleitet. Klicken Sie auf "Zugriff auf Data-Wallet einrichten".** |<img width="300px" alt="User-Journey-Willkommen-Seite" src="https://github.com/serlo/documentation/assets/45924645/3f843ef3-b857-418b-8c94-a5d481fd2f63">|
+|**1. Öffnen Sie [serlo-staging.dev/auth/login](https://serlo-staging.dev/auth/login) in Ihrem Browser und melden Sie sich über "Anmelden mit Mein Bildungsraum" per Single-Sign-On an.** |<img width="300px" alt="Login-Formular" src="https://github.com/serlo/documentation/assets/45924645/2618d352-43da-4cb7-86a0-826023856948">|
+|**2. Sie werden auf [serlo-staging.dev/willkommen](https://serlo-staging.dev/willkommen) weitergeleitet. Klicken Sie auf "Zugriff auf Data-Wallet einrichten".** |<img width="300px" alt="User-Journey-Willkommen-Seite" src="https://github.com/serlo/documentation/assets/45924645/3f843ef3-b857-418b-8c94-a5d481fd2f63">|
 |**3. Klicken Sie in einem neuen Profil auf der App "Mein Bildungsraum: Wallet" auf "Add contact" or "Add device".** | <img width="300px" alt="Add contact or device" src="https://github.com/serlo/documentation/assets/45924645/32898fe3-327b-4559-ad69-d0149f37d848"> |
 |**4. Scannen Sie den QR-Code mit der App "Mein Bildungsraum: Wallet".** | <img width="300px" alt="QR-Code" src="https://github.com/serlo/documentation/assets/45924645/dfd754fb-2055-422b-a847-4979addc031b"> |
 |**5. Auf der Wallet-App fügen Sie den Kontakt hinzu.**|<img width="300px" alt="Kontakt auf Wallet App hinzufügen" src="https://github.com/serlo/documentation/assets/45924645/ce2308a3-e29c-49b6-b840-91b4e52a0918"> |
