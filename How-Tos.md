@@ -91,3 +91,27 @@ To create the new version and release it:
 1. Push the changes to the remote branch that was created in step 1. and open a PR. 
 1. Verify that all the GitHub Actions checks pass, ask for a review of your changes, and then, merge the PR with the new version changes.
     * On the merge to the `main` branch, the [Deploy](https://github.com/serlo/database-layer/actions/workflows/deploy.yml) workflow will run, and it will build the new `serlo-org-database-layer` image and tag it with the version that was created in the previous steps. The image will also be pushed to the Google Cloud Container Registry.
+
+## How to manually run `db-setup` in `staging`
+
+Go to https://console.cloud.google.com/ and make sure, that you have selected `serlo-staging` as a project: 
+
+![2024-05-22-085710_174x56_scrot](https://github.com/serlo/documentation/assets/1327215/cef1a65b-a60e-4253-9b96-170c9d794ebb)
+
+Go to "menu > Kubernetes Engine > Workloads" and select `dbsetup`. The site should look like this:
+
+![2024-05-22-085856_1032x478_scrot](https://github.com/serlo/documentation/assets/1327215/1b579965-d2b3-41cf-9e02-b84b07eab043)
+
+Select "Run now". Wait until in "managed Pods" at the bottom of the page the status becomes "Succeeded". Note that this means, that the DB migration is still running:
+
+![2024-05-22-090252_791x111_scrot](https://github.com/serlo/documentation/assets/1327215/59e9aafd-7c36-46bb-a124-1f21b6b93a37)
+
+## How to rerun db-migrations manually
+
+Prerequisites: If necessary: Run `db-setup` again (see above) – this step is necessary when you have made changes to the DB migration (for example by fixing a bug) and you want to run it again.
+
+Go to https://console.cloud.google.com/ and make sure, that you have selected `serlo-staging` as a project: 
+
+![2024-05-22-085710_174x56_scrot](https://github.com/serlo/documentation/assets/1327215/cef1a65b-a60e-4253-9b96-170c9d794ebb)
+
+Go to "menu > Kubernetes Engine > Workloads" and select `db-migration-cronjob`. Click "Run now" (after `db-setup` succeeded).
