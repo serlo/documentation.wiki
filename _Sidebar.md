@@ -16,6 +16,7 @@
 * [Single Sign On](https://github.com/serlo/documentation/wiki/SSO)
 * [Integration with the Data Wallet](https://github.com/serlo/documentation/wiki/Data-Wallet)
 * [User Journey](https://github.com/serlo/documentation/wiki/User-Journey)
+* [Integration of "Datenraum" into the Serlo Editor](https://github.com/serlo/documentation/wiki/Integration-of-Datenraum-into-Serlo-Editor)
 
 # Serlo Editor
 * [Introduction to the Serlo editor](https://github.com/serlo/documentation/wiki/Introduction-to-the-Serlo-Editor)
