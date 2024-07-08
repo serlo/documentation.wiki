@@ -1,7 +1,8 @@
 # Initial State of Serlo Editor Plugins
 
-If you are integrating the Serlo Editor as npm package or web component and you want to display an initial state when opening the editor, here is a list of plugins and their state that you can copy & paste.
+If you are integrating the [Serlo Editor as npm package in React](https://www.npmjs.com/package/@serlo/editor) or [web component](https://www.npmjs.com/package/@serlo/editor-web-component) in your app, you may want to display a certain initial state when opening the editor. Here is a list of plugins and their state that you can copy & paste.
 
+If you have any questions or want to display the icons of the plugins in your app, please reach out to us in the [contact form](https://en.serlo.org/editor) at the bottom of the linked website. 
 
 ## Multimedia
 
