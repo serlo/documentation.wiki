@@ -25,6 +25,7 @@
 * [Creating a new plugin (outdated)](https://github.com/serlo/documentation/wiki/Creating-a-new-plugin-(outdated))
 * [Redux process in the Serlo editor](https://github.com/serlo/documentation/wiki/Redux-process-of-the-Serlo-Editor)
 * [The content format of the Serlo editor](https://github.com/serlo/documentation/wiki/Content-format)
+* [Serlo Editor Plugin Initial State](https://github.com/serlo/documentation/wiki/Serlo-Editor-Initial-State-of-Plugins)
 * [How the Serlo Editor is integrated into edu-sharing via LTI](https://github.com/serlo/documentation/wiki/LTI-integration-of-the-Serlo-Editor-in-edu-sharing)
 
 # Backend
