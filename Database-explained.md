@@ -1,3 +1,6 @@
+THIS PAGE IS OUTDATED
+
+
 If you connect to the database, you're going to see a lot of tables and maybe feel lost. We explain here only the most important tables for you. Actually, the others may not be used anymore or will be deprecated soon.
 
 # General
