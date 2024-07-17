@@ -14,9 +14,6 @@ If you want to learn more details about how TypeScript works under the hood, hav
 ## React
 To get a good introduction to React have a look at the [documentation](https://beta.reactjs.org/learn).
 
-# Rust
- * [The official Rust landing page](https://www.rust-lang.org/learn) is a great place to get started. It contains a guide ('the book'), a course and examples.
-
 # Test Driven Development
  * [This article](https://medium.com/javascript-scene/tdd-changed-my-life-5af0ce099f80) is a very helpful introduction. I also recommend other articles by the same author.
  * [This video](https://www.youtube.com/watch?v=AoIfc5NwRks) also contains helpful concepts of TDD
