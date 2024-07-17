@@ -83,7 +83,6 @@ you need to install `nodejs` in version `18.14.0` and `yarn` in version `1.22.19
 ### Intellij 
 - [Typescript](https://www.jetbrains.com/help/idea/typescript-support.html)  
 - [GraphQL plugin](https://plugins.jetbrains.com/plugin/8097-graphql)  
-- [Rust plugin](https://www.jetbrains.com/rust/)  
 - [Git plugin](https://plugins.jetbrains.com/plugin/7499-gittoolbox)   
 
 _Note: WebStorm = Intellij + JavaScript plugins out of the box_
