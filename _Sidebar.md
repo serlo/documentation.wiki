@@ -28,6 +28,8 @@
 * [The content format of the Serlo editor](https://github.com/serlo/documentation/wiki/Content-format)
 * [Serlo Editor Plugin Initial State](https://github.com/serlo/documentation/wiki/Serlo-Editor-Initial-State-of-Plugins)
 * [How the Serlo Editor is integrated into edu-sharing via LTI](https://github.com/serlo/documentation/wiki/LTI-integration-of-the-Serlo-Editor-in-edu-sharing)
+* [Learner Events and xAPI](https://github.com/serlo/documentation/wiki/Learner-Events-and-xAPI)
+
 
 # Backend
   * [api.serlo.org](https://github.com/serlo/documentation/wiki/Introduction-to-api.serlo.org)
