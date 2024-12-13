@@ -35,5 +35,12 @@ If you have specific requirements please get in contact or open a PR.
 
 ## Example xAPI implementation 
 
+<img align="right" width="241" alt="image" src="https://github.com/user-attachments/assets/bd36fece-b039-4573-8351-0536247c50d6" />
+
+
 Here you can find a simple example of how to use this system with xAPI:<br/>
 [handleLearnerEvent for xAPI with watershed LRS](https://github.com/serlo/frontend/blob/0adf698b3bb912854dfbd2448a81b7c1a4b23551/apps/web/src/serlo-editor-integration/use-handle-learner-event.tsx)
+
+It creates valid xAPI statements from the editors events and sends them to a demo LRS (watershed) via the `@xapi/xapi` library.
+The learner interactions can then be viewed and evaluated.
+
