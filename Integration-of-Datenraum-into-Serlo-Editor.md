@@ -14,3 +14,11 @@
 | <br>**4. Es erscheint ein Suchfenster, über das der Datenraum durchsucht werden kann. <br><br>Stellen Sie sich vor, eine Lehrende möchte eine Übungsaufgabe zu A1 Vokabeln für den DaF-Unterricht erstellen.<br>Geben Sie den Suchbegriff "A1" ein**<br><br> | <img width="500px" alt="Suchfenster für den Datenraum" src="https://github.com/serlo/documentation/assets/1327215/56ae13d4-7f39-479b-be1a-02a6e2e89997"> |
 | <br>**5. Es erscheinen verschiedene Suchergebnisse aus dem Datenraum. <br>Wählen Sie den Lerninhalt "Lumi – Vokabeln A1 Deutsch als Fremdsprache Lückentext" aus.<br>Das H5P Plugin wird dann in den Lerninhalt eingebettet.**<br><br> | <img width="500px" alt="H5P zum Vokabeltraining" src="https://github.com/serlo/documentation/assets/1327215/86f16fc0-73c1-462d-8d7b-f48931069e48"> |
 | **6. Die Lehrende möchte nun die Aufgabe für ihre Klasse anpassen. Dafür wählen Sie "In ein Serlo-Element umwandeln" auswählen. Dann wird aus dem H5P-Lückentext ein Serlo Editor Lückentext-Plugin und kann weiter bearbeitet werden.**<br><br>**Hinweis: Dieser letzte Schritt ist in diesem Prototypen noch simuliert, diese Konvertierung ist zwar denkbar aber bisher technisch nicht umgesetzt.**<br><br> | <img width="500px" alt="Editor-Modus für die Lückentextaufgabe" src="https://github.com/serlo/documentation/assets/1327215/37a2b319-0368-43df-8e2e-1ac81feeab0d"> |
+
+
+## Förderung
+
+<img src="https://github.com/serlo/.github/blob/main/assets/eu.png?raw=true" alt="Logo Europäische Kommission" title="Europäische Kommission" align="right" height="150" />
+<img src="https://github.com/serlo/.github/blob/main/assets/bmbf.png?raw=true" alt="Logo BMBF" title="BMBF" align="right" height="150" />
+
+Das diesem Bericht zugrunde liegende Vorhaben wurde mit Mitteln des Bundesministeriums für Bildung und Forschung unter dem Förderkennzeichen LENABI2 gefördert. Die Verantwortung für den Inhalt dieser Veröffentlichung liegt bei der Autorin/beim Autor.
