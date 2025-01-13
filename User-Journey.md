@@ -14,3 +14,11 @@ Wir haben eine User-Journey erstellt, mit der das Zusammenspiel von SSO, Data-Wa
 |**10. Zurück auf der Wallet-App bekommen Sie eine Aktualisierung.**| <img width="300px" alt="Aktualisierung auf Wallet" src="https://github.com/serlo/documentation/assets/45924645/40aa59c0-232e-434d-a2e7-81de4b8e5237"> |
 |**11. Klicken Sie auf "Decision Required" in "Messages".**| <img width="300px" alt="Messages" src="https://github.com/serlo/documentation/assets/45924645/40aa59c0-232e-434d-a2e7-81de4b8e5237"> |
 |**12. Akzeptieren Sie die Aktualisierung.**| <img width="300px" alt="Weiter-Button" src="https://github.com/serlo/documentation/assets/45924645/19a83ec7-ff91-4596-8e61-784add7f854a"> |
+
+
+## Förderung
+
+<img src="https://github.com/serlo/.github/blob/main/assets/eu.png?raw=true" alt="Logo Europäische Kommission" title="Europäische Kommission" align="right" height="150" />
+<img src="https://github.com/serlo/.github/blob/main/assets/bmbf.png?raw=true" alt="Logo BMBF" title="BMBF" align="right" height="150" />
+
+Das diesem Bericht zugrunde liegende Vorhaben wurde mit Mitteln des Bundesministeriums für Bildung und Forschung unter dem Förderkennzeichen LENABI2 gefördert. Die Verantwortung für den Inhalt dieser Veröffentlichung liegt bei der Autorin/beim Autor.
