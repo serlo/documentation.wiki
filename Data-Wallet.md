@@ -8,3 +8,11 @@ Im Folgenden beschreiben wir, wie die Data Wallet App von „Mein Bildungsraum�
 |**4. Fügen Sie den Kontakt hinzu.**|<img width="300px" alt="Kontakt auf Wallet App hinzufügen" src="https://github.com/serlo/documentation/assets/45924645/1df73c07-822e-4722-9da0-1d460ad74d64"> |
 |**5. Klicken Sie auf den Kontakt LENABI Demo, sobald es aktiv ist.**|<img width="300px" alt="Kontakt auf Wallet App hinzufügen" src="https://github.com/serlo/documentation/assets/45924645/02847f2b-36fc-466d-8829-34f39e9e4f27"> |
 |**6. Die Kontaktanfrage wird genehmigt. Sie erhalten eine Bestätigungsnachricht von Serlo. Sie können die Anfrage bei 'Decision Required' akzeptieren**|<img width="300px" alt="Messages in Wallet" src="https://github.com/serlo/documentation/assets/45924645/63986df1-034b-4f37-bdc4-2a554f608dd7"> |
+
+
+## Förderung
+
+<img src="https://github.com/serlo/.github/blob/main/assets/eu.png?raw=true" alt="Logo Europäische Kommission" title="Europäische Kommission" align="right" height="150" />
+<img src="https://github.com/serlo/.github/blob/main/assets/bmbf.png?raw=true" alt="Logo BMBF" title="BMBF" align="right" height="150" />
+
+Das diesem Bericht zugrunde liegende Vorhaben wurde mit Mitteln des Bundesministeriums für Bildung und Forschung unter dem Förderkennzeichen LENABI2 gefördert. Die Verantwortung für den Inhalt dieser Veröffentlichung liegt bei der Autorin/beim Autor.
