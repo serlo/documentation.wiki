@@ -10,7 +10,7 @@ https://github.com/user-attachments/assets/30b5e8cc-31db-44ef-8988-6c61e3bdc2bb
 
 <div align="center"><img src="https://github.com/user-attachments/assets/0e56fa1e-7dcd-40f0-a916-762b8879f4f7" width="400px" align=center /></div>
 
-2. Auf dieser Seite können Autor:innen neue Lernmaterialien erstellen. Zum einen haben sie die Möglichkeit, neue Artikel, Kurse und Aufgaben zu erstellen sowie auf Basis von bestehenden OER-Inhalten neue Inhalte zu erstellen. Auch die bisher im Datenraum neu angelegten Inhalte sind einsehbar. Hierfür steht eine Suche im Datenraum zur Verfügung. Gebe beispielsweise den Begriff „Skelett“ in der Suche ein und klicke auf den Artikel „Das menschlich Skelett“.
+2. Auf dieser Seite können Autor:innen neue Lernmaterialien erstellen. Zum einen können sie neue Artikel, Kurse und Aufgaben als auch auf Basis von bestehenden OER-Inhalten neue Inhalte zu erstellen. Hierfür steht eine Suche im Datenraum zur Verfügung. Gebe beispielsweise den Begriff „Skelett“ in der Suche ein und klicke auf den Artikel „Das menschlich Skelett“:
 
 <div align="center"><img src="https://github.com/user-attachments/assets/0941c54c-d0c5-461e-ae66-22bcb24d76c0" width="400" /></div>
 
