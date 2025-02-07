@@ -1,6 +1,10 @@
-## User-Journey
-
 Folgende User-Journey beschreibt, wie mit Hilfe des Datenraums Lerninhalte im Bildungsraum plattformübergreifend erstellt werden können:
+
+## Screencast
+
+https://github.com/user-attachments/assets/30b5e8cc-31db-44ef-8988-6c61e3bdc2bb
+
+## Anleitung
 
 1. Besuche die Seite https://frontend-git-datenraum-prototype-serlo.vercel.app/datenraum-demo:
 
