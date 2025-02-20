@@ -6,7 +6,7 @@ https://github.com/user-attachments/assets/30b5e8cc-31db-44ef-8988-6c61e3bdc2bb
 
 ## Anleitung
 
-1. Besuche die Seite https://frontend-git-datenraum-prototype-serlo.vercel.app/datenraum-demo:
+1. Besuche die Seite https://frontend-git-datenraum-prototype-serlo.vercel.app/datenraum-demo (Die Seite ist passwortgeschützt. Das notwendige Passwort kann über vicky@serlo.org erfragt werden):
 
 <div align="center"><img src="https://github.com/user-attachments/assets/0e56fa1e-7dcd-40f0-a916-762b8879f4f7" width="400px" align=center /></div>
 
