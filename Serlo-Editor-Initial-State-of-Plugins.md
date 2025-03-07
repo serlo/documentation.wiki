@@ -101,19 +101,19 @@ If you have any questions, please reach out to us in the [contact form](https://
 {"plugin":"rows","state":[{"plugin":"exercise","state":{"content":{"plugin":"rows","state":[{"plugin":"text","state":[{"type":"p","children":[{"text":""}]}]}]},"interactive":{"plugin":"blanksExercise","state":{"text":{"plugin":"text","state":[{"type":"p","children":[{"text":""}]}]},"mode":"typing"}}}}]}
 ```
 
-# Image Gallery
+## Image Gallery
 
 ```json
 {"plugin":"rows","state":[{"plugin":"imageGallery","state":{"images":[]}}]}
 ```
 
-# Image dropzones
+## Image dropzones
 
 ```json
 {"plugin":"rows","state":[{"plugin":"exercise","state":{"content":{"plugin":"rows","state":[{"plugin":"text","state":[{"type":"p","children":[{"text":""}]}]}]},"interactive":{"plugin":"dropzoneImage","state":{"answerZones":[],"canvasShape":"","canvasDimensions":{"height":600,"width":600},"backgroundType":"","dropzoneVisibility":"full","extraDraggableAnswers":[]}}}}]}
 ```
 
-# Text Area Exercise
+## Text Area Exercise
 
 ```json
 {"plugin":"rows","state":[{"plugin":"exercise","state":{"content":{"plugin":"rows","state":[{"plugin":"text","state":[{"type":"p","children":[{"text":""}]}]}]},"interactive":{"plugin":"textAreaExercise","state":{}}}}]}
