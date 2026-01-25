@@ -1,6 +1,6 @@
 # How to query Serlo content via GraphQL
 
-We offer a [GraphQL](https://graphql.org/) endpoint at https://api.serlo.orq/graphql in order to query Serlo content. For example to fetch data about the article https://serlo.org/1565 you can use:
+We offer a [GraphQL](https://graphql.org/) endpoint at https://api.serlo.org/graphql in order to query Serlo content. For example to fetch data about the article https://serlo.org/1565 you can use:
 
 ```
 curl -i -H 'Content-Type: application/json' -X POST \
@@ -8,7 +8,7 @@ curl -i -H 'Content-Type: application/json' -X POST \
   https://api.serlo.org/graphql
 ```
 
-You can use the API playgroud at https://api.serlo.orq/___graphql to test your queries. There is also an embedded documentation for the schema.
+You can use the API playgroud at https://api.serlo.org/___graphql to test your queries. There is also an embedded documentation for the schema.
 
 # How to query the content of a taxonomy terms
 
